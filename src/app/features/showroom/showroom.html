@@ -1,1 +1,347 @@
-<p>showroom works!</p>
+<!-- =========================================
+     SHOWROOM HERO
+========================================== -->
+
+<section class="showroom-hero">
+
+    <div class="container hero-container">
+  
+      <nav
+        class="breadcrumbs"
+        aria-label="Breadcrumb">
+  
+        <a routerLink="/">Home</a>
+  
+        <lucide-icon
+          [img]="ChevronRight"
+          [size]="14" />
+  
+        <span aria-current="page">
+          Digital Showroom
+        </span>
+  
+      </nav>
+  
+      <div class="hero-content">
+  
+        <span class="eyebrow">
+  
+          Experience the Difference
+  
+        </span>
+  
+        <h1>
+  
+          Step inside.
+  
+          <em>Imagine your life here.</em>
+  
+        </h1>
+  
+        <p>
+  
+          Explore thoughtfully designed interiors,
+          contemporary living spaces and the details
+          that make a residence feel like home.
+  
+        </p>
+  
+        <div class="hero-actions">
+  
+          <a
+            href="#showroom-collection"
+            class="btn btn-accent">
+  
+            Explore the Showroom
+  
+            <lucide-icon
+              [img]="ArrowDown"
+              [size]="18" />
+  
+          </a>
+  
+          <a
+            routerLink="/residences"
+            class="hero-secondary">
+  
+            Explore Residences
+  
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="18" />
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+      <span
+        class="hero-decoration"
+        aria-hidden="true">
+  
+        02
+  
+      </span>
+  
+    </div>
+  
+  </section>
+  
+  <!-- =========================================
+       SHOWROOM COLLECTION
+  ========================================== -->
+  
+  <section
+    id="showroom-collection"
+    class="section collection-section">
+  
+    <div class="container">
+  
+      <div class="section-introduction">
+  
+        <span class="eyebrow">
+  
+          The Interior Collection
+  
+        </span>
+  
+        <h2>Discover every detail.</h2>
+  
+        <p>
+  
+          From welcoming living spaces to private
+          retreats, explore the different spaces
+          that shape the residential experience.
+  
+        </p>
+  
+      </div>
+  
+      @if (previewMode()) {
+  
+        <div class="preview-notice">
+  
+          <lucide-icon
+            [img]="Images"
+            [size]="24"
+            [strokeWidth]="1.5" />
+  
+          <div>
+  
+            <strong>
+              Showroom preview
+            </strong>
+  
+            <p>
+  
+              Our digital showroom is being prepared.
+              Actual property photographs and confirmed
+              interior specifications will be published
+              once available.
+  
+            </p>
+  
+          </div>
+  
+        </div>
+  
+      }
+  
+      <!-- CATEGORY FILTERS -->
+  
+      <div
+        class="category-filters"
+        role="group"
+        aria-label="Showroom categories">
+  
+        @for (
+          category of categories;
+          track category.value
+        ) {
+  
+          <button
+            type="button"
+            class="filter-button"
+            [class.active]="
+              selectedCategory() === category.value
+            "
+            [attr.aria-pressed]="
+              selectedCategory() === category.value
+            "
+            (click)="selectCategory(category.value)">
+  
+            {{ category.label }}
+  
+            <span class="filter-count">
+  
+              {{ categoryCounts().get(
+                category.value
+              ) ?? 0 }}
+  
+            </span>
+  
+          </button>
+  
+        }
+  
+      </div>
+  
+      <!-- RESULTS SUMMARY -->
+  
+      <div class="results-summary">
+  
+        <p aria-live="polite">
+  
+          Showing
+  
+          <strong>{{ resultCount() }}</strong>
+  
+          of {{ totalItems() }}
+  
+          {{ previewMode()
+            ? 'space previews'
+            : 'showroom spaces' }}
+  
+        </p>
+  
+        @if (selectedCategory() !== 'all') {
+  
+          <button
+            type="button"
+            class="reset-button"
+            (click)="resetFilters()">
+  
+            <lucide-icon
+              [img]="RotateCcw"
+              [size]="16" />
+  
+            Reset Filters
+  
+          </button>
+  
+        }
+  
+      </div>
+  
+      <!-- SHOWROOM GRID -->
+  
+      @if (filteredItems().length) {
+  
+        <div class="showroom-grid">
+  
+          @for (
+            item of filteredItems();
+            track item.id
+          ) {
+  
+            <app-showroom-card
+              [item]="item" />
+  
+          }
+  
+        </div>
+  
+      } @else {
+  
+        <div class="empty-state">
+  
+          <lucide-icon
+            [img]="Images"
+            [size]="56"
+            [strokeWidth]="1" />
+  
+          <h3>No spaces available yet.</h3>
+  
+          <p>
+  
+            Imagery for this category will be
+            published once available.
+  
+          </p>
+  
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="resetFilters()">
+  
+            View All Spaces
+  
+          </button>
+  
+        </div>
+  
+      }
+  
+    </div>
+  
+  </section>
+  
+  <!-- =========================================
+       FLOOR PLAN PREVIEW
+  ========================================== -->
+  
+  <section class="section floor-plan-section">
+  
+    <div class="container floor-plan-grid">
+  
+      <div class="floor-plan-visual">
+  
+        <lucide-icon
+          [img]="DraftingCompass"
+          [size]="72"
+          [strokeWidth]="1" />
+  
+        <span>
+          Architectural floor plans coming soon
+        </span>
+  
+      </div>
+  
+      <div class="floor-plan-content">
+  
+        <span class="eyebrow">
+  
+          Beyond the Interiors
+  
+        </span>
+  
+        <h2>
+  
+          Every space, thoughtfully considered.
+  
+        </h2>
+  
+        <p>
+  
+          Understanding the layout of a residence
+          is just as important as exploring its
+          interiors.
+  
+        </p>
+  
+        <p>
+  
+          Discover individual residence designs
+          and explore their specifications,
+          layouts and available information.
+  
+        </p>
+  
+        <a
+          routerLink="/residences"
+          class="btn btn-primary">
+  
+          Explore Residence Designs
+  
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="18" />
+  
+        </a>
+  
+      </div>
+  
+    </div>
+  
+  </section>

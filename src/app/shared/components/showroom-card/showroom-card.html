@@ -1,0 +1,65 @@
+<article class="showroom-card">
+
+    <div class="showroom-image">
+  
+      @if (imageSrc() && !imageFailed()) {
+  
+        <img
+          [src]="imageSrc()"
+          [alt]="item().title"
+          loading="lazy"
+          decoding="async"
+          (error)="onImageError()">
+  
+      } @else {
+  
+        <div class="image-placeholder">
+  
+          <lucide-icon
+            [img]="categoryIcon()"
+            [size]="52"
+            [strokeWidth]="1"
+            aria-hidden="true" />
+  
+          <span>
+            Photography coming soon
+          </span>
+  
+        </div>
+  
+      }
+  
+      <span class="category-label">
+  
+        {{ categoryLabel() }}
+  
+      </span>
+  
+    </div>
+  
+    <div class="showroom-content">
+  
+      <span class="showroom-eyebrow">
+  
+        Interior Collection
+  
+      </span>
+  
+      <h3>{{ item().title }}</h3>
+  
+      <p>{{ item().description }}</p>
+  
+      @if (item().isPreview) {
+  
+        <span class="preview-label">
+  
+          Design Preview
+  
+        </span>
+  
+      }
+  
+    </div>
+  
+  </article>
+  

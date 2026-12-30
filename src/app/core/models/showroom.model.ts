@@ -1,25 +1,56 @@
-import { PropertyMedia } from './media.model';
-
 export type ShowroomCategory =
   | 'living-room'
-  | 'bedroom'
   | 'kitchen'
+  | 'bedroom'
   | 'bathroom'
   | 'balcony'
-  | 'dining-room'
   | 'exterior'
   | 'common-area';
 
-export interface ShowroomItem {
+export type ShowroomFilter =
+  | 'all'
+  | ShowroomCategory;
+
+export interface ShowroomImage {
+
   readonly id: string;
+
+  readonly src: string;
+
+  readonly alt: string;
+
+  readonly caption?: string;
+
+}
+
+export interface ShowroomItem {
+
+  readonly id: string;
+
   readonly title: string;
+
   readonly description: string;
+
   readonly category: ShowroomCategory;
 
-  readonly unitTypeId?: string;
-  readonly media: PropertyMedia;
+  readonly image?: string;
 
-  readonly featured: boolean;
-  readonly active: boolean;
-  readonly sortOrder: number;
+  readonly images?: readonly ShowroomImage[];
+
+  readonly residenceIds?: readonly string[];
+
+  readonly virtualTourUrl?: string;
+
+  readonly isFeatured?: boolean;
+
+  readonly isPreview?: boolean;
+
+}
+
+export interface ShowroomCategoryOption {
+
+  readonly value: ShowroomFilter;
+
+  readonly label: string;
+
 }
