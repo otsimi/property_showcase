@@ -1,1 +1,232 @@
-<p>header works!</p>
+<header class="site-header">
+
+    <!-- TOP INFORMATION BAR -->
+  
+    <div class="top-bar">
+  
+      <div class="container top-bar-inner">
+  
+        <span class="top-bar-tagline">
+          {{ property.identity.tagline }}
+        </span>
+  
+        <div class="top-bar-contact">
+  
+          @if (property.contact.phone) {
+  
+            <a [href]="'tel:' + property.contact.phone">
+  
+              <lucide-icon
+                [img]="Phone"
+                [size]="14"
+                aria-hidden="true" />
+  
+              {{ property.contact.phone }}
+  
+            </a>
+  
+          }
+  
+          @if (property.contact.email) {
+  
+            <a [href]="'mailto:' + property.contact.email">
+  
+              <lucide-icon
+                [img]="Mail"
+                [size]="14"
+                aria-hidden="true" />
+  
+              {{ property.contact.email }}
+  
+            </a>
+  
+          }
+  
+          <a routerLink="/contact">
+            Contact Us
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+    <!-- MAIN HEADER -->
+  
+    <div class="main-header">
+  
+      <div class="container header-inner">
+  
+        <!-- PROPERTY BRANDING -->
+  
+        <a
+          routerLink="/"
+          class="brand"
+          aria-label="Property homepage"
+          (click)="closeMenu()">
+  
+          @if (property.identity.logo) {
+  
+            <img
+              class="brand-logo"
+              [src]="property.identity.logo"
+              [alt]="property.identity.name">
+  
+          } @else {
+  
+            <span class="brand-icon">
+  
+              <lucide-icon
+                [img]="Building2"
+                [size]="28"
+                [strokeWidth]="1.5"
+                aria-hidden="true" />
+  
+            </span>
+  
+          }
+  
+          <span class="brand-text">
+  
+            <span class="brand-name">
+              {{ property.identity.shortName }}
+            </span>
+  
+            <span class="brand-subtitle">
+              {{ property.identity.name }}
+            </span>
+  
+          </span>
+  
+        </a>
+  
+        <!-- DESKTOP NAVIGATION -->
+  
+        <nav
+          class="desktop-nav"
+          aria-label="Main navigation">
+  
+          @for (item of navigation; track item.path) {
+  
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{
+                exact: item.exact ?? false
+              }"
+              ariaCurrentWhenActive="page">
+  
+              {{ item.label }}
+  
+            </a>
+  
+          }
+  
+        </nav>
+  
+        <!-- DESKTOP CTA -->
+  
+        <div class="header-actions">
+  
+          <a
+            routerLink="/book-viewing"
+            class="btn btn-primary header-cta">
+  
+            Book a Viewing
+  
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="16"
+              aria-hidden="true" />
+  
+          </a>
+  
+        </div>
+  
+        <!-- MOBILE MENU BUTTON -->
+  
+        <button
+          type="button"
+          class="menu-toggle"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="menuOpen()
+            ? 'Close navigation menu'
+            : 'Open navigation menu'"
+          aria-controls="mobile-menu"
+          (click)="toggleMenu()">
+  
+          <lucide-icon
+            [img]="menuOpen() ? X : Menu"
+            [size]="27"
+            aria-hidden="true" />
+  
+        </button>
+  
+      </div>
+  
+    </div>
+  
+    <!-- MOBILE MENU -->
+  
+    @if (menuOpen()) {
+  
+      <nav
+        id="mobile-menu"
+        class="mobile-menu animate-fade-in"
+        aria-label="Mobile menu">
+  
+        <div class="container mobile-menu-inner">
+  
+          @for (item of navigation; track item.path) {
+  
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{
+                exact: item.exact ?? false
+              }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()">
+  
+              {{ item.label }}
+  
+              <lucide-icon
+                [img]="ArrowUpRight"
+                [size]="15"
+                aria-hidden="true" />
+  
+            </a>
+  
+          }
+  
+          <div class="mobile-menu-actions">
+  
+            <a
+              routerLink="/book-viewing"
+              class="btn btn-primary btn-block"
+              (click)="closeMenu()">
+  
+              Book a Viewing
+  
+            </a>
+  
+            <a
+              routerLink="/inquiries"
+              class="btn btn-outline btn-block"
+              (click)="closeMenu()">
+  
+              Check Availability
+  
+            </a>
+  
+          </div>
+  
+        </div>
+  
+      </nav>
+  
+    }
+  
+  </header>
+  

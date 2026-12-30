@@ -1,1 +1,34 @@
-<p>mobile-navigation works!</p>
+<nav
+  class="mobile-navigation"
+  aria-label="Quick navigation">
+
+  @for (item of items; track item.path) {
+
+    <a
+      class="nav-item"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{
+        exact: item.exact
+      }"
+      ariaCurrentWhenActive="page">
+
+      <span class="nav-icon">
+
+        <lucide-icon
+          [img]="item.icon"
+          [size]="22"
+          [strokeWidth]="1.7"
+          aria-hidden="true" />
+
+      </span>
+
+      <span class="nav-label">
+        {{ item.label }}
+      </span>
+
+    </a>
+
+  }
+
+</nav>

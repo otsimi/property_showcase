@@ -1,1 +1,281 @@
-<p>footer works!</p>
+<footer class="site-footer">
+
+    <!-- CONVERSION SECTION -->
+  
+    <section class="footer-cta">
+  
+      <div class="container footer-cta-inner">
+  
+        <div class="footer-cta-content">
+  
+          <span class="eyebrow">
+            Your Next Chapter
+          </span>
+  
+          <h2>
+            Find your perfect residence.
+          </h2>
+  
+          <p>
+            Explore our residences and discover
+            a place you will love to call home.
+          </p>
+  
+        </div>
+  
+        <div class="footer-cta-actions">
+  
+          <a
+            routerLink="/book-viewing"
+            class="btn btn-secondary">
+  
+            Book a Viewing
+  
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="17"
+              aria-hidden="true" />
+  
+          </a>
+  
+          <a
+            routerLink="/inquiries"
+            class="btn footer-outline">
+  
+            Check Availability
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </section>
+  
+    <!-- MAIN FOOTER -->
+  
+    <div class="container">
+  
+      <div class="footer-grid">
+  
+        <!-- BRAND -->
+  
+        <div class="footer-brand">
+  
+          <a routerLink="/" class="footer-logo">
+  
+            @if (property.identity.logo) {
+  
+              <img
+                [src]="property.identity.logo"
+                [alt]="property.identity.name">
+  
+            } @else {
+  
+              <span class="footer-brand-icon">
+  
+                <lucide-icon
+                  [img]="Building2"
+                  [size]="30"
+                  [strokeWidth]="1.5"
+                  aria-hidden="true" />
+  
+              </span>
+  
+            }
+  
+            <span class="footer-brand-text">
+  
+              <span class="footer-brand-name">
+                {{ property.identity.shortName }}
+              </span>
+  
+              <span class="footer-brand-subtitle">
+                {{ property.identity.name }}
+              </span>
+  
+            </span>
+  
+          </a>
+  
+          <p class="footer-description">
+            {{ property.identity.description }}
+          </p>
+  
+          @if (socialLinks.length > 0) {
+  
+            <div class="social-links">
+  
+              @for (social of socialLinks; track social.label) {
+  
+                <a
+                  [href]="social.url"
+                  [attr.aria-label]="social.label"
+                  target="_blank"
+                  rel="noopener noreferrer">
+  
+                  <lucide-icon
+                    [img]="social.icon"
+                    [size]="18"
+                    aria-hidden="true" />
+  
+                </a>
+  
+              }
+  
+            </div>
+  
+          }
+  
+        </div>
+  
+        <!-- EXPLORE LINKS -->
+  
+        <nav
+          class="footer-column"
+          aria-label="Explore property">
+  
+          <h3>Explore</h3>
+  
+          @for (link of exploreLinks; track link.path) {
+  
+            <a [routerLink]="link.path">
+              {{ link.label }}
+            </a>
+  
+          }
+  
+        </nav>
+  
+        <!-- QUICK LINKS -->
+  
+        <nav
+          class="footer-column"
+          aria-label="Footer quick links">
+  
+          <h3>Quick Links</h3>
+  
+          @for (link of quickLinks; track link.path) {
+  
+            <a [routerLink]="link.path">
+              {{ link.label }}
+            </a>
+  
+          }
+  
+        </nav>
+  
+        <!-- CONTACT INFORMATION -->
+  
+        <div class="footer-column footer-contact">
+  
+          <h3>Get in Touch</h3>
+  
+          @if (property.location.address) {
+  
+            <div class="contact-item">
+  
+              <lucide-icon
+                [img]="MapPin"
+                [size]="18"
+                aria-hidden="true" />
+  
+              <span>
+                {{ property.location.address }}
+              </span>
+  
+            </div>
+  
+          }
+  
+          @if (property.contact.phone) {
+  
+            <a
+              class="contact-item"
+              [href]="'tel:' + property.contact.phone">
+  
+              <lucide-icon
+                [img]="Phone"
+                [size]="18"
+                aria-hidden="true" />
+  
+              {{ property.contact.phone }}
+  
+            </a>
+  
+          }
+  
+          @if (property.contact.email) {
+  
+            <a
+              class="contact-item"
+              [href]="'mailto:' + property.contact.email">
+  
+              <lucide-icon
+                [img]="Mail"
+                [size]="18"
+                aria-hidden="true" />
+  
+              {{ property.contact.email }}
+  
+            </a>
+  
+          }
+  
+          @if (property.contact.officeHours) {
+  
+            <div class="contact-item">
+  
+              <lucide-icon
+                [img]="Clock"
+                [size]="18"
+                aria-hidden="true" />
+  
+              {{ property.contact.officeHours }}
+  
+            </div>
+  
+          }
+  
+          <p>
+            Have questions about our residences?
+            We would love to hear from you.
+          </p>
+  
+          <a
+            routerLink="/inquiries"
+            class="footer-inquiry-link">
+  
+            Send an Inquiry
+  
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="16"
+              aria-hidden="true" />
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+      <!-- COPYRIGHT -->
+  
+      <div class="footer-bottom">
+  
+        <p>
+          © {{ currentYear }}
+          {{ property.identity.name }}.
+          All rights reserved.
+        </p>
+  
+        <span>
+          {{ property.identity.tagline }}
+        </span>
+  
+      </div>
+  
+    </div>
+  
+  </footer>
+  
