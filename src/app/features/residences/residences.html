@@ -1,1 +1,425 @@
-<p>residences works!</p>
+<!-- ============================================
+     PAGE HERO
+============================================= -->
+
+<section class="residences-hero">
+
+    <div class="container">
+  
+      <nav
+        class="breadcrumbs"
+        aria-label="Breadcrumb">
+  
+        <a routerLink="/">Home</a>
+  
+        <lucide-icon
+          [img]="ChevronRight"
+          [size]="14"
+          aria-hidden="true" />
+  
+        <span aria-current="page">
+          Residences
+        </span>
+  
+      </nav>
+  
+      <div class="hero-content">
+  
+        <span class="eyebrow">
+          The Residence Collection
+        </span>
+  
+        <h1>
+          Find your perfect
+          <em>space.</em>
+        </h1>
+  
+        <p>
+          Explore thoughtfully designed residences
+          that bring together contemporary
+          architecture, comfort and everyday living.
+        </p>
+  
+      </div>
+  
+      <span
+        class="hero-decoration"
+        aria-hidden="true">
+  
+        02
+  
+      </span>
+  
+    </div>
+  
+  </section>
+  
+  <!-- ============================================
+       RESIDENCE CATALOGUE
+  ============================================= -->
+  
+  <section
+    class="section catalogue-section"
+    aria-labelledby="catalogue-heading">
+  
+    <div class="container">
+  
+      <div class="catalogue-heading">
+  
+        <span class="eyebrow">
+          Discover Your Next Home
+        </span>
+  
+        <h2 id="catalogue-heading">
+          Explore our residences.
+        </h2>
+  
+        <p>
+          Find a residence that complements
+          your lifestyle and aspirations.
+        </p>
+  
+      </div>
+  
+      @if (previewMode) {
+  
+        <div class="preview-notice">
+  
+          <lucide-icon
+            [img]="Building2"
+            [size]="22"
+            aria-hidden="true" />
+  
+          <div>
+  
+            <strong>Residence design preview</strong>
+  
+            <p>
+              Apartment concepts are illustrative.
+              Final specifications, pricing and
+              availability are subject to confirmation.
+            </p>
+  
+          </div>
+  
+        </div>
+  
+      }
+  
+      <!-- FILTER PANEL -->
+  
+      <div class="filter-panel">
+  
+        <div class="filter-header">
+  
+          <div class="filter-title">
+  
+            <lucide-icon
+              [img]="SlidersHorizontal"
+              [size]="20"
+              aria-hidden="true" />
+  
+            <h3>Find a residence</h3>
+  
+          </div>
+  
+          @if (hasActiveFilters()) {
+  
+            <button
+              type="button"
+              class="reset-button"
+              (click)="resetFilters()">
+  
+              <lucide-icon
+                [img]="RotateCcw"
+                [size]="15"
+                aria-hidden="true" />
+  
+              Reset filters
+  
+            </button>
+  
+          }
+  
+        </div>
+  
+        <div class="filter-grid">
+  
+          <!-- PURPOSE -->
+  
+          <div class="filter-field">
+  
+            <label for="purpose">
+              Property Purpose
+            </label>
+  
+            <select
+              id="purpose"
+              #purposeSelect
+              [value]="filters().purpose"
+              (change)="setPurpose(purposeSelect.value)">
+  
+              <option value="all">
+                Buy or Rent
+              </option>
+  
+              <option value="buy">
+                Buy a Residence
+              </option>
+  
+              <option value="rent">
+                Rent a Residence
+              </option>
+  
+            </select>
+  
+          </div>
+  
+          <!-- BEDROOMS -->
+  
+          <div class="filter-field">
+  
+            <label for="bedrooms">
+              Bedrooms
+            </label>
+  
+            <select
+              id="bedrooms"
+              #bedroomSelect
+              [value]="filters().bedrooms ?? 'all'"
+              (change)="setBedrooms(bedroomSelect.value)">
+  
+              <option value="all">
+                All Bedrooms
+              </option>
+  
+              @for (
+                bedrooms of bedroomOptions();
+                track bedrooms
+              ) {
+  
+                <option [value]="bedrooms">
+  
+                  {{ bedrooms }}
+                  {{ bedrooms === 1
+                    ? 'Bedroom'
+                    : 'Bedrooms' }}
+  
+                </option>
+  
+              }
+  
+            </select>
+  
+          </div>
+  
+          <!-- AVAILABILITY -->
+  
+          <div class="filter-field">
+  
+            <label for="availability">
+              Availability
+            </label>
+  
+            <select
+              id="availability"
+              #availabilitySelect
+              [value]="filters().availability"
+              [disabled]="previewMode"
+              (change)="setAvailability(
+                availabilitySelect.value
+              )">
+  
+              <option value="all">
+                All Residences
+              </option>
+  
+              <option value="available">
+                Available
+              </option>
+  
+              <option value="limited">
+                Limited Availability
+              </option>
+  
+              <option value="on-request">
+                Inquire for Availability
+              </option>
+  
+            </select>
+  
+          </div>
+  
+          <!-- SORT -->
+  
+          <div class="filter-field">
+  
+            <label for="sort">
+              Sort By
+            </label>
+  
+            <select
+              id="sort"
+              #sortSelect
+              [value]="filters().sort"
+              (change)="setSort(sortSelect.value)">
+  
+              <option value="default">
+                Recommended
+              </option>
+  
+              <option value="bedrooms-asc">
+                Bedrooms: Low to High
+              </option>
+  
+              <option value="bedrooms-desc">
+                Bedrooms: High to Low
+              </option>
+  
+              @if (
+                !previewMode &&
+                filters().purpose !== 'all'
+              ) {
+  
+                <option value="price-asc">
+                  Price: Low to High
+                </option>
+  
+                <option value="price-desc">
+                  Price: High to Low
+                </option>
+  
+              }
+  
+            </select>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- RESULTS SUMMARY -->
+  
+      <div
+        class="results-summary"
+        aria-live="polite">
+  
+        <p>
+  
+          Showing
+          <strong>{{ resultCount() }}</strong>
+          of {{ totalResidences() }}
+          {{ previewMode
+            ? 'residence designs'
+            : 'residences' }}
+  
+        </p>
+  
+      </div>
+  
+      <!-- RESIDENCE GRID -->
+  
+      @if (resultCount() > 0) {
+  
+        <div class="residences-grid">
+  
+          @for (
+            residence of filteredResidences();
+            track residence.id
+          ) {
+  
+            <app-residence-card
+              [residence]="residence" />
+  
+          }
+  
+        </div>
+  
+      } @else {
+  
+        <!-- EMPTY STATE -->
+  
+        <div class="empty-state">
+  
+          <span class="empty-icon">
+  
+            <lucide-icon
+              [img]="SearchX"
+              [size]="42"
+              [strokeWidth]="1.2"
+              aria-hidden="true" />
+  
+          </span>
+  
+          @if (totalResidences() === 0) {
+  
+            <h3>Residences coming soon.</h3>
+  
+            <p>
+              Property information will be
+              published once confirmed.
+            </p>
+  
+          } @else {
+  
+            <h3>No matching residences.</h3>
+  
+            <p>
+              Try adjusting your filters to
+              discover more residence designs.
+            </p>
+  
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="resetFilters()">
+  
+              Reset Filters
+  
+            </button>
+  
+          }
+  
+        </div>
+  
+      }
+  
+      <!-- INQUIRY CTA -->
+  
+      <div class="catalogue-cta">
+  
+        <div>
+  
+          <span class="eyebrow">
+            Personalised Assistance
+          </span>
+  
+          <h3>Need help finding your ideal home?</h3>
+  
+          <p>
+            Get in touch to learn more about
+            our residences.
+          </p>
+  
+        </div>
+  
+        <a
+          routerLink="/contact"
+          class="btn btn-primary">
+  
+          Contact Us
+  
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="18"
+            aria-hidden="true" />
+  
+        </a>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  

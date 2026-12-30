@@ -29,11 +29,11 @@
 
     }
 
-    @if (residences.length > 0) {
+    @if (residences().length > 0) {
 
       <div class="residences-grid">
 
-        @for (residence of residences; track residence.id) {
+        @for (residence of residences(); track residence.id) {
 
           <app-residence-card
             [residence]="residence" />

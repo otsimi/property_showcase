@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject
+} from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 
 import {
@@ -11,17 +16,12 @@ import {
 } from '../../../../shared/components/residence-card/residence-card';
 
 import {
-  ResidenceCardData
-} from '../../../../core/models/residence-card.model';
+  ResidenceCatalogue
+} from '../../../../core/services/residence-catalogue';
 
 import {
-  HOMEPAGE_CONTENT,
-  PREVIEW_RESIDENCES
+  HOMEPAGE_CONTENT
 } from '../../../../core/data/homepage.data';
-
-import {
-  PROPERTY_CONFIG
-} from '../../../../core/config/property.config';
 
 @Component({
   selector: 'app-featured-residences',
@@ -35,20 +35,19 @@ import {
 })
 export class FeaturedResidences {
 
-  readonly content = HOMEPAGE_CONTENT.residences;
+  private readonly catalogue =
+    inject(ResidenceCatalogue);
+
+  readonly content =
+    HOMEPAGE_CONTENT.residences;
 
   readonly ArrowUpRight = ArrowUpRight;
 
   readonly previewMode =
-    PROPERTY_CONFIG.development.previewMode;
+    this.catalogue.previewMode;
 
-  readonly residences: readonly ResidenceCardData[] =
-    this.previewMode
-      ? PREVIEW_RESIDENCES.map(item => ({
-          ...item,
-          availability: 'on-request',
-          isPreview: true
-        }))
-      : [];
+  readonly residences = computed(
+    () => this.catalogue.residences().slice(0, 3)
+  );
 
 }
