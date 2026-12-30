@@ -1,0 +1,100 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'Property Showcase | Exceptional Residences',
+    loadComponent: () =>
+      import('./features/home/home').then(m => m.Home)
+  },
+
+  {
+    path: 'about',
+    title: 'About the Development | Property Showcase',
+    loadComponent: () =>
+      import('./features/about/about').then(m => m.About)
+  },
+
+  {
+    path: 'residences',
+    title: 'Explore Residences | Property Showcase',
+    loadComponent: () =>
+      import('./features/residences/residences')
+        .then(m => m.Residences)
+  },
+
+  {
+    path: 'residences/:slug',
+    title: 'Apartment Details | Property Showcase',
+    loadComponent: () =>
+      import('./features/unit-details/unit-details')
+        .then(m => m.UnitDetails)
+  },
+
+  {
+    path: 'showroom',
+    title: 'Digital Showroom | Property Showcase',
+    loadComponent: () =>
+      import('./features/showroom/showroom')
+        .then(m => m.Showroom)
+  },
+
+  {
+    path: 'amenities',
+    title: 'Property Amenities | Property Showcase',
+    loadComponent: () =>
+      import('./features/amenities/amenities')
+        .then(m => m.Amenities)
+  },
+
+  {
+    path: 'location',
+    title: 'Location | Property Showcase',
+    loadComponent: () =>
+      import('./features/location/location')
+        .then(m => m.Location)
+  },
+
+  {
+    path: 'pricing',
+    title: 'Apartment Pricing | Property Showcase',
+    loadComponent: () =>
+      import('./features/pricing/pricing')
+        .then(m => m.Pricing)
+  },
+
+  {
+    path: 'inquiries',
+    title: 'Check Availability | Property Showcase',
+    loadComponent: () =>
+      import('./features/inquiries/inquiries')
+        .then(m => m.Inquiries)
+  },
+
+  {
+    path: 'book-viewing',
+    title: 'Book a Viewing | Property Showcase',
+    loadComponent: () =>
+      import('./features/book-viewing/book-viewing')
+        .then(m => m.BookViewing)
+  },
+
+  {
+    path: 'contact',
+    title: 'Contact Us | Property Showcase',
+    loadComponent: () =>
+      import('./features/contact/contact')
+        .then(m => m.Contact)
+  },
+
+  {
+    path: '**',
+    title: 'Page Not Found | Property Showcase',
+    loadComponent: () =>
+      import('./features/not-found/not-found')
+        .then(m => m.NotFound)
+  }
+
+];

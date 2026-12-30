@@ -1,0 +1,23 @@
+:host {
+    display: block;
+  }
+  
+  .preview-image {
+    display: grid;
+    place-items: center;
+  
+    background: linear-gradient(
+      135deg,
+      #e8e4da,
+      #c8d2c9
+    );
+  
+    color: var(--color-primary);
+  
+    span {
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+  

@@ -1,0 +1,164 @@
+<section class="section">
+
+    <div class="container">
+  
+      <div class="section-heading">
+  
+        <span class="eyebrow">
+          Exceptional Living
+        </span>
+  
+        <h1>
+          Discover your next home.
+        </h1>
+  
+        <p class="text-lead">
+          Contemporary residences, thoughtfully designed
+          spaces and exceptional lifestyles.
+        </p>
+  
+      </div>
+  
+      <div class="flex flex-wrap gap-4">
+  
+        <button type="button" class="btn btn-primary">
+          Explore Residences
+        </button>
+  
+        <button type="button" class="btn btn-secondary">
+          Book a Viewing
+        </button>
+  
+        <button type="button" class="btn btn-outline">
+          View Floor Plans
+        </button>
+  
+        <button type="button" class="btn btn-text">
+          Discover More
+        </button>
+  
+      </div>
+  
+      <div class="flex flex-wrap gap-2 mt-8">
+  
+        <span class="badge badge-status badge-available">
+          Available
+        </span>
+  
+        <span class="badge badge-status badge-reserved">
+          Reserved
+        </span>
+  
+        <span class="badge badge-status badge-sold">
+          Sold
+        </span>
+  
+        <span class="badge badge-status badge-occupied">
+          Occupied
+        </span>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  <section class="section section-white">
+  
+    <div class="container">
+  
+      <div class="section-heading section-heading--center">
+  
+        <span class="eyebrow">
+          Our Residences
+        </span>
+  
+        <h2>
+          Spaces designed around you.
+        </h2>
+  
+        <p>
+          Explore a collection of contemporary apartment
+          designs for different lifestyles.
+        </p>
+  
+      </div>
+  
+      <div class="grid-3">
+  
+        @for (unit of ['One Bedroom', 'Two Bedroom',
+                      'Three Bedroom']; track unit) {
+  
+          <article class="card card-interactive">
+  
+            <div class="card-image preview-image">
+              <span>Property Image</span>
+            </div>
+  
+            <div class="card-body">
+  
+              <span class="eyebrow">
+                Residence Collection
+              </span>
+  
+              <h3 class="mt-4">
+                {{ unit }}
+              </h3>
+  
+              <p class="text-muted mt-4">
+                Contemporary interiors and thoughtfully
+                designed living spaces.
+              </p>
+  
+            </div>
+  
+            <div class="card-footer">
+  
+              <button
+                type="button"
+                class="btn btn-outline btn-block">
+  
+                View Residence
+  
+              </button>
+  
+            </div>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  <section class="section section-dark">
+  
+    <div class="container text-center">
+  
+      <span class="eyebrow">
+        Your New Beginning
+      </span>
+  
+      <h2 class="mt-4">
+        Experience exceptional living.
+      </h2>
+  
+      <p class="text-lead mt-4">
+        Discover a residence that complements your lifestyle.
+      </p>
+  
+      <button
+        type="button"
+        class="btn btn-secondary btn-lg mt-8">
+  
+        Schedule a Viewing
+  
+      </button>
+  
+    </div>
+  
+  </section>
+  

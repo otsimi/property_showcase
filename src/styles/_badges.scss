@@ -1,0 +1,54 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+  
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  
+  .badge-status {
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+  
+  .badge-available {
+    background: #e5f2e9;
+    color: #287a50;
+  }
+  
+  .badge-reserved {
+    background: #fff0d5;
+    color: #b45309;
+  }
+  
+  .badge-sold {
+    background: #fde8e8;
+    color: #b91c1c;
+  }
+  
+  .badge-occupied {
+    background: #e7eeff;
+    color: #2563eb;
+  }
+  
+  .badge-unavailable {
+    background: #e5e7eb;
+    color: #4b5563;
+  }
+  
+  .badge-featured {
+    background: var(--color-accent);
+    color: var(--color-primary-dark);
+  }
+  

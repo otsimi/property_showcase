@@ -1,0 +1,128 @@
+// =============================================
+// COLOUR PALETTE
+// =============================================
+
+$primary: #142d27;
+$primary-dark: #0c201b;
+$primary-light: #23483d;
+
+$accent: #c5a46d;
+$accent-dark: #8b6d38;
+$accent-light: #e8d8bc;
+
+$white: #ffffff;
+$background: #f7f5f0;
+$surface: #ffffff;
+$surface-muted: #f0ede6;
+
+$text-primary: #222222;
+$text-secondary: #6b7280;
+$text-muted: #757575;
+
+$border: #e5e2da;
+
+$success: #287a50;
+$warning: #b45309;
+$danger: #b91c1c;
+$info: #2563eb;
+
+// =============================================
+// TYPOGRAPHY
+// =============================================
+
+$font-heading: 'Playfair Display', Georgia, serif;
+$font-body: 'Inter', Arial, sans-serif;
+
+// =============================================
+// RESPONSIVE BREAKPOINTS
+// =============================================
+
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-xxl: 1536px;
+
+// =============================================
+// LAYOUT
+// =============================================
+
+$container-width: 1320px;
+$header-height: 88px;
+$mobile-header-height: 68px;
+$mobile-navigation-height: 68px;
+
+// =============================================
+// CSS CUSTOM PROPERTIES
+// =============================================
+
+:root {
+  color-scheme: light;
+
+  --color-primary: #{$primary};
+  --color-primary-dark: #{$primary-dark};
+  --color-primary-light: #{$primary-light};
+
+  --color-accent: #{$accent};
+  --color-accent-dark: #{$accent-dark};
+  --color-accent-light: #{$accent-light};
+
+  --color-white: #{$white};
+  --color-background: #{$background};
+  --color-surface: #{$surface};
+  --color-surface-muted: #{$surface-muted};
+
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-text-muted: #{$text-muted};
+
+  --color-border: #{$border};
+
+  --color-success: #{$success};
+  --color-warning: #{$warning};
+  --color-danger: #{$danger};
+  --color-info: #{$info};
+
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgb(20 45 39 / 5%);
+  --shadow-md: 0 8px 24px rgb(20 45 39 / 8%);
+  --shadow-lg: 0 16px 48px rgb(20 45 39 / 12%);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  --container-width: #{$container-width};
+  --header-height: #{$header-height};
+  --mobile-header-height: #{$mobile-header-height};
+  --mobile-navigation-height: #{$mobile-navigation-height};
+
+  --z-dropdown: 100;
+  --z-header: 200;
+  --z-mobile-navigation: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+}
