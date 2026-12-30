@@ -1,1 +1,447 @@
-<p>amenities works!</p>
+<!-- ============================================
+     AMENITIES HERO
+============================================= -->
+
+<section
+  class="amenities-hero"
+  aria-labelledby="amenities-page-heading">
+
+  <!-- HERO BACKGROUND -->
+
+  <div class="hero-background">
+
+    @if (heroImageAvailable()) {
+
+      <img
+        class="hero-image"
+        [src]="heroImage"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        (error)="onHeroImageError()">
+
+    }
+
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-inner">
+
+    <!-- BREADCRUMBS -->
+
+    <nav
+      class="breadcrumbs"
+      aria-label="Breadcrumb">
+
+      <a routerLink="/">
+        Home
+      </a>
+
+      <lucide-icon
+        [img]="ChevronRight"
+        [size]="14"
+        aria-hidden="true" />
+
+      <span aria-current="page">
+        Amenities
+      </span>
+
+    </nav>
+
+    <!-- HERO CONTENT -->
+
+    <div class="hero-content">
+
+      <span class="eyebrow hero-eyebrow">
+
+        Beyond Your Front Door
+
+      </span>
+
+      <h1 id="amenities-page-heading">
+
+        A lifestyle beyond
+
+        <span class="hero-highlight">
+          the ordinary.
+        </span>
+
+      </h1>
+
+      <p class="hero-description">
+
+        Discover spaces designed around wellness,
+        relaxation, convenience and the pleasures
+        of everyday living.
+
+      </p>
+
+    </div>
+
+  </div>
+
+  @if (previewMode && heroImageAvailable()) {
+
+    <span class="hero-disclaimer">
+
+      Illustrative lifestyle imagery
+
+    </span>
+
+  }
+
+</section>
+
+
+<!-- ============================================
+     AMENITIES INTRODUCTION
+============================================= -->
+
+<section
+  class="section amenities-section"
+  aria-labelledby="amenities-heading">
+
+  <div class="container">
+
+    <div class="section-intro">
+
+      <span class="eyebrow">
+
+        The Residential Experience
+
+      </span>
+
+      <h2 id="amenities-heading">
+
+        Designed for everyday living.
+
+      </h2>
+
+      <p>
+
+        From moments of relaxation to an active
+        and balanced lifestyle, explore the spaces
+        and facilities that can complement a
+        thoughtfully designed residential community.
+
+      </p>
+
+    </div>
+
+    <!-- ========================================
+         PREVIEW NOTICE
+    ========================================= -->
+
+    @if (previewMode) {
+
+      <div class="preview-notice">
+
+        <lucide-icon
+          [img]="Building2"
+          [size]="25"
+          [strokeWidth]="1.4"
+          aria-hidden="true" />
+
+        <div>
+
+          <strong>
+            Lifestyle & Amenity Concepts
+          </strong>
+
+          <p>
+
+            The facilities and photographs shown
+            are illustrative concepts for demonstration.
+            Actual amenities, specifications and
+            availability are subject to final
+            property confirmation.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- ========================================
+         CATEGORY FILTERS
+    ========================================= -->
+
+    <div class="filter-panel">
+
+      <div class="filter-heading">
+
+        <lucide-icon
+          [img]="SlidersHorizontal"
+          [size]="20"
+          [strokeWidth]="1.5"
+          aria-hidden="true" />
+
+        <span>Explore by category</span>
+
+      </div>
+
+      <div
+        class="category-filters"
+        role="group"
+        aria-label="Filter amenities by category">
+
+        @for (
+          category of categories;
+          track category.value
+        ) {
+
+          <button
+            type="button"
+            class="category-button"
+            [class.active]="
+              selectedCategory() === category.value
+            "
+            [attr.aria-pressed]="
+              selectedCategory() === category.value
+            "
+            (click)="selectCategory(category.value)">
+
+            <span>
+
+              {{ category.label }}
+
+            </span>
+
+            <span class="category-count">
+
+              {{ categoryCounts().get(category.value) ?? 0 }}
+
+            </span>
+
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================
+         RESULTS TOOLBAR
+    ========================================= -->
+
+    <div class="results-toolbar">
+
+      <div
+        class="results-info"
+        role="status"
+        aria-live="polite">
+
+        <lucide-icon
+          [img]="LayoutGrid"
+          [size]="18"
+          aria-hidden="true" />
+
+        <span>
+
+          Showing
+
+          <strong>{{ filteredCount() }}</strong>
+
+          of
+
+          <strong>{{ totalAmenities() }}</strong>
+
+          @if (previewMode) {
+
+            amenity concepts
+
+          } @else {
+
+            amenities
+
+          }
+
+        </span>
+
+      </div>
+
+      @if (hasActiveFilter()) {
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="resetFilters()">
+
+          <lucide-icon
+            [img]="RotateCcw"
+            [size]="15"
+            aria-hidden="true" />
+
+          Reset filters
+
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- ========================================
+         AMENITIES GRID
+    ========================================= -->
+
+    @if (filteredAmenities().length > 0) {
+
+      <div class="amenities-grid">
+
+        @for (
+          amenity of filteredAmenities();
+          track amenity.id
+        ) {
+
+          <app-amenity-card
+            [amenity]="amenity"
+            [compact]="false"
+            [showHighlights]="true" />
+
+        }
+
+      </div>
+
+    } @else {
+
+      <!-- ======================================
+           EMPTY STATE
+      ======================================= -->
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+
+          <lucide-icon
+            [img]="Building2"
+            [size]="48"
+            [strokeWidth]="1"
+            aria-hidden="true" />
+
+        </div>
+
+        @if (hasActiveFilter()) {
+
+          <h3>No amenities found</h3>
+
+          <p>
+
+            There are currently no amenities listed
+            under {{ selectedCategoryLabel() }}.
+
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-outline"
+            (click)="resetFilters()">
+
+            View All Amenities
+
+          </button>
+
+        } @else {
+
+          <h3>Amenities coming soon</h3>
+
+          <p>
+
+            Confirmed property facilities will
+            be published once available.
+
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+
+<!-- ============================================
+     EXPLORE MORE
+============================================= -->
+
+<section
+  class="section explore-section"
+  aria-labelledby="explore-heading">
+
+  <!-- ============================================
+     LIFESTYLE EXPERIENCE
+============================================= -->
+
+<app-lifestyle-experience
+[featuredOnly]="false"
+headingId="amenities-lifestyle-heading" />
+
+  <div class="container explore-inner">
+
+    <div class="explore-content">
+
+      <span class="eyebrow">
+
+        Discover More
+
+      </span>
+
+      <h2 id="explore-heading">
+
+        Find your perfect space.
+
+      </h2>
+
+      <p>
+
+        Explore the residence collection and step
+        inside our digital showroom to discover
+        the possibilities of contemporary living.
+
+      </p>
+
+    </div>
+
+    <div class="explore-actions">
+
+      <a
+        routerLink="/residences"
+        class="btn btn-primary">
+
+        Explore Residences
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+      <a
+        routerLink="/showroom"
+        class="btn btn-outline">
+
+        Digital Showroom
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

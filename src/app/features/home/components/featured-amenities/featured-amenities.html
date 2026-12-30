@@ -4,52 +4,77 @@
 
   <div class="container">
 
+    <!-- ========================================
+         SECTION INTRODUCTION
+    ========================================= -->
+
     <div class="section-intro">
 
       <span class="eyebrow">
+
         {{ content.eyebrow }}
+
       </span>
 
       <h2 id="amenities-heading">
+
         {{ content.heading }}
+
       </h2>
 
       <p>
+
         {{ content.description }}
+
       </p>
 
     </div>
 
+
+    <!-- ========================================
+         PREVIEW DISCLOSURE
+    ========================================= -->
+
     @if (previewMode) {
 
-      <p class="preview-notice">
-        Illustrative amenities.
-        Actual facilities are subject to confirmation.
-      </p>
+      <div class="preview-notice">
+
+        <lucide-icon
+          [img]="Building2"
+          [size]="16"
+          [strokeWidth]="1.5"
+          aria-hidden="true" />
+
+        <span>
+
+          Illustrative lifestyle concepts.
+          Actual facilities and specifications
+          are subject to confirmation.
+
+        </span>
+
+      </div>
 
     }
 
-    @if (amenities.length > 0) {
+
+    <!-- ========================================
+         FEATURED AMENITIES GRID
+    ========================================= -->
+
+    @if (hasAmenities()) {
 
       <div class="amenities-grid">
 
-        @for (amenity of amenities; track amenity.id) {
+        @for (
+          amenity of amenities();
+          track amenity.id
+        ) {
 
-          <article class="amenity-card">
-
-            <span class="amenity-icon">
-
-              <lucide-icon
-                [img]="amenity.icon"
-                [size]="36"
-                [strokeWidth]="1.3"
-                aria-hidden="true" />
-
-            </span>
-
-            <h3>{{ amenity.name }}</h3>
-
-          </article>
+          <app-amenity-card
+            [amenity]="amenity"
+            [compact]="true"
+            [showHighlights]="false" />
 
         }
 
@@ -57,19 +82,73 @@
 
     } @else {
 
-      <p class="empty-state">
-        Confirmed property amenities will be published soon.
-      </p>
+      <!-- ======================================
+           EMPTY STATE
+      ======================================= -->
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+
+          <lucide-icon
+            [img]="Building2"
+            [size]="42"
+            [strokeWidth]="1"
+            aria-hidden="true" />
+
+        </div>
+
+        <h3>
+
+          Discover the residential experience.
+
+        </h3>
+
+        <p>
+
+          Featured property facilities will
+          be published once available.
+
+        </p>
+
+      </div>
 
     }
 
+
+    <!-- ========================================
+         SECTION ACTION
+    ========================================= -->
+
     <div class="section-action">
+
+      @if (hasAmenities()) {
+
+        <p class="collection-caption">
+
+          Explore the complete collection of
+
+          {{ totalAmenities() }}
+
+          @if (previewMode) {
+
+            amenity concepts.
+
+          } @else {
+
+            property amenities.
+
+          }
+
+        </p>
+
+      }
 
       <a
         routerLink="/amenities"
         class="btn amenities-button">
 
-        Discover All Amenities
+        Explore All Amenities
 
         <lucide-icon
           [img]="ArrowUpRight"

@@ -1,58 +1,105 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject
+} from '@angular/core';
+
 import { RouterLink } from '@angular/router';
 
 import {
   LucideAngularModule,
-  Waves,
-  Dumbbell,
-  ShieldCheck,
-  Car,
-  Trees,
-  ArrowUpDown,
-  ArrowUpRight
+  ArrowUpRight,
+  Building2
 } from 'lucide-angular';
 
 import {
-  HOMEPAGE_CONTENT,
-  PREVIEW_AMENITIES
+  HOMEPAGE_CONTENT
 } from '../../../../core/data/homepage.data';
 
 import {
-  PROPERTY_CONFIG
-} from '../../../../core/config/property.config';
+  AmenityCatalogue
+} from '../../../../core/services/amenity-catalogue';
+
+import {
+  AmenityCard
+} from '../../../../shared/components/amenity-card/amenity-card';
 
 @Component({
   selector: 'app-featured-amenities',
+
   imports: [
     RouterLink,
-    LucideAngularModule
+    LucideAngularModule,
+    AmenityCard
   ],
+
   templateUrl: './featured-amenities.html',
+
   styleUrl: './featured-amenities.scss'
 })
 export class FeaturedAmenities {
 
-  readonly content = HOMEPAGE_CONTENT.amenities;
+  // =============================================
+  // SERVICES
+  // =============================================
+
+  private readonly catalogue =
+    inject(AmenityCatalogue);
+
+  // =============================================
+  // SECTION CONTENT
+  // =============================================
+
+  readonly content =
+    HOMEPAGE_CONTENT.amenities;
+
+  // =============================================
+  // ICONS
+  // =============================================
 
   readonly ArrowUpRight = ArrowUpRight;
 
+  readonly Building2 = Building2;
+
+  // =============================================
+  // CONFIGURATION
+  // =============================================
+
   readonly previewMode =
-    PROPERTY_CONFIG.development.previewMode;
+    this.catalogue.previewMode;
 
-  private readonly icons = {
-    waves: Waves,
-    dumbbell: Dumbbell,
-    'shield-check': ShieldCheck,
-    car: Car,
-    trees: Trees,
-    'arrow-up-down': ArrowUpDown
-  } as const;
+  readonly maxFeaturedAmenities = 4;
 
-  readonly amenities = this.previewMode
-    ? PREVIEW_AMENITIES.map(item => ({
-        ...item,
-        icon: this.icons[item.icon]
-      }))
-    : [];
+  // =============================================
+  // FEATURED AMENITIES
+  // =============================================
+
+  readonly amenities = computed(() =>
+
+    this.catalogue
+      .getAmenitiesByCategory('all')
+      .filter(amenity => amenity.featured)
+      .slice(0, this.maxFeaturedAmenities)
+
+  );
+
+  // =============================================
+  // AMENITY COUNTS
+  // =============================================
+
+  readonly totalAmenities =
+    this.catalogue.totalAmenities;
+
+  readonly featuredCount = computed(() =>
+
+    this.amenities().length
+
+  );
+
+  readonly hasAmenities = computed(() =>
+
+    this.featuredCount() > 0
+
+  );
 
 }

@@ -1,1 +1,164 @@
-<p>amenity-card works!</p>
+<article
+  class="amenity-card"
+  [class.amenity-card-compact]="compact()">
+
+  <!-- ========================================
+       AMENITY PHOTOGRAPHY
+  ========================================= -->
+
+  <div class="amenity-media">
+
+    @if (hasImage()) {
+
+      <img
+        class="amenity-image"
+        [src]="imageSrc()"
+        [alt]="imageAlt()"
+        loading="lazy"
+        decoding="async"
+        (error)="onImageError()">
+
+    } @else {
+
+      <!-- IMAGE FALLBACK -->
+
+      <div
+        class="amenity-placeholder"
+        aria-hidden="true">
+
+        <div class="placeholder-decoration"></div>
+
+        <span class="placeholder-icon">
+
+          <lucide-icon
+            [img]="amenityIcon()"
+            [size]="64"
+            [strokeWidth]="1" />
+
+        </span>
+
+        <span class="placeholder-label">
+
+          {{ amenity().name }}
+
+        </span>
+
+      </div>
+
+    }
+
+    <div class="amenity-image-overlay"></div>
+
+    <!-- PREVIEW BADGE -->
+
+    @if (amenity().isPreview) {
+
+      <span class="preview-badge">
+
+        Design Preview
+
+      </span>
+
+    }
+
+  </div>
+
+  <!-- ========================================
+       AMENITY CONTENT
+  ========================================= -->
+
+  <div class="amenity-content">
+
+    <!-- CATEGORY AND ICON -->
+
+    <div class="amenity-meta">
+
+      <span class="amenity-icon">
+
+        <lucide-icon
+          [img]="amenityIcon()"
+          [size]="23"
+          [strokeWidth]="1.5"
+          aria-hidden="true" />
+
+      </span>
+
+      <span class="amenity-category">
+
+        {{ categoryLabel() }}
+
+      </span>
+
+    </div>
+
+    <!-- AMENITY NAME -->
+
+    <h3 class="amenity-title">
+
+      {{ amenity().name }}
+
+    </h3>
+
+    <!-- AMENITY DESCRIPTION -->
+
+    <p class="amenity-description">
+
+      {{ amenity().description }}
+
+    </p>
+
+    <!-- ======================================
+         FACILITY HIGHLIGHTS
+    ======================================= -->
+
+    @if (
+      showHighlights() &&
+      visibleHighlights().length > 0
+    ) {
+
+      <div class="amenity-highlights">
+
+        <span class="highlights-heading">
+
+          @if (amenity().isPreview) {
+
+            Concept Highlights
+
+          } @else {
+
+            Facility Highlights
+
+          }
+
+        </span>
+
+        <ul class="highlights-list">
+
+          @for (
+            highlight of visibleHighlights();
+            track highlight
+          ) {
+
+            <li>
+
+              <lucide-icon
+                [img]="Check"
+                [size]="15"
+                [strokeWidth]="1.8"
+                aria-hidden="true" />
+
+              <span>{{ highlight }}</span>
+
+            </li>
+
+          }
+
+        </ul>
+
+      </div>
+
+    }
+
+  </div>
+
+</article>

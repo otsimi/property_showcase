@@ -405,45 +405,45 @@ readonly ResidenceCardData[] = [
 ];
   
   
-  export const PREVIEW_AMENITIES = [
+//   export const PREVIEW_AMENITIES = [
   
-    {
-      id: 'pool',
-      name: 'Swimming Pool',
-      icon: 'waves'
-    },
+//     {
+//       id: 'pool',
+//       name: 'Swimming Pool',
+//       icon: 'waves'
+//     },
   
-    {
-      id: 'gym',
-      name: 'Fitness Centre',
-      icon: 'dumbbell'
-    },
+//     {
+//       id: 'gym',
+//       name: 'Fitness Centre',
+//       icon: 'dumbbell'
+//     },
   
-    {
-      id: 'security',
-      name: 'Security',
-      icon: 'shield-check'
-    },
+//     {
+//       id: 'security',
+//       name: 'Security',
+//       icon: 'shield-check'
+//     },
   
-    {
-      id: 'parking',
-      name: 'Parking',
-      icon: 'car'
-    },
+//     {
+//       id: 'parking',
+//       name: 'Parking',
+//       icon: 'car'
+//     },
   
-    {
-      id: 'garden',
-      name: 'Landscaped Gardens',
-      icon: 'trees'
-    },
+//     {
+//       id: 'garden',
+//       name: 'Landscaped Gardens',
+//       icon: 'trees'
+//     },
   
-    {
-      id: 'lift',
-      name: 'Elevator Access',
-      icon: 'arrow-up-down'
-    }
+//     {
+//       id: 'lift',
+//       name: 'Elevator Access',
+//       icon: 'arrow-up-down'
+//     }
   
-  ] as const;
+//   ] as const;
 
 
 export const PREVIEW_SHOWROOM = [

@@ -13,6 +13,7 @@ import { FeaturedAmenities } from './components/featured-amenities/featured-amen
 import { ShowroomPreview } from './components/showroom-preview/showroom-preview';
 
 import { LocationPreview } from './components/location-preview/location-preview';
+import { LifestyleExperience } from '../../shared/components/lifestyle-experience/lifestyle-experience';
 
 @Component({
   selector: 'app-home',
@@ -23,7 +24,8 @@ import { LocationPreview } from './components/location-preview/location-preview'
     FeaturedResidences,
     FeaturedAmenities,
     ShowroomPreview,
-    LocationPreview
+    LocationPreview,
+    LifestyleExperience,
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss'

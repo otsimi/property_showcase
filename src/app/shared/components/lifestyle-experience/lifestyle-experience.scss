@@ -1,0 +1,486 @@
+// =============================================
+// HOST
+// =============================================
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  
+  // =============================================
+  // SECTION
+  // =============================================
+  
+  .lifestyle-section {
+    overflow: hidden;
+  
+    background: #f7f5f0;
+    color: #142d27;
+  }
+  
+  // =============================================
+  // SECTION INTRODUCTION
+  // =============================================
+  
+  .section-intro {
+    max-width: 740px;
+  
+    margin-inline: auto;
+    margin-bottom: 72px;
+  
+    text-align: center;
+  
+    .eyebrow {
+      color: #947440;
+    }
+  
+    h2 {
+      margin: 18px 0 22px;
+  
+      color: #142d27;
+    }
+  
+    p {
+      max-width: 620px;
+  
+      margin-inline: auto;
+  
+      color: #646161;
+  
+      line-height: 1.9;
+    }
+  }
+  
+  // =============================================
+  // STORY COLLECTION
+  // =============================================
+  
+  .lifestyle-stories {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 100px;
+  }
+  
+  // =============================================
+  // STORY LAYOUT
+  // =============================================
+  
+  .lifestyle-story {
+    display: grid;
+  
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  
+    align-items: center;
+  
+    gap: clamp(40px, 7vw, 100px);
+  }
+  
+  .story-reversed {
+  
+    .story-visual {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  
+    .story-content {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  
+  // =============================================
+  // STORY VISUAL
+  // =============================================
+  
+  .story-visual {
+    position: relative;
+  
+    min-width: 0;
+  
+    padding: 0 18px 18px 0;
+  
+    &::before {
+      position: absolute;
+  
+      inset: 18px 0 0 18px;
+  
+      border: 1px solid #c5a46d;
+  
+      content: '';
+    }
+  }
+  
+  .image-frame {
+    position: relative;
+  
+    width: 100%;
+    aspect-ratio: 5 / 4;
+  
+    overflow: hidden;
+  
+    background: #142d27;
+  }
+  
+  .story-image {
+    display: block;
+  
+    width: 100%;
+    height: 100%;
+  
+    object-fit: cover;
+  
+    transition: transform 650ms ease;
+  }
+  
+  // =============================================
+  // IMAGE FALLBACK
+  // =============================================
+  
+  .story-placeholder {
+    position: absolute;
+    inset: 0;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 24px;
+  
+    padding: 24px;
+  
+    background: radial-gradient(
+      ellipse at top right,
+      #35554a,
+      #142d27
+    );
+  
+    color: #c5a46d;
+  
+    span {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  }
+  
+  // =============================================
+  // IMAGE DISCLOSURE
+  // =============================================
+  
+  .image-disclaimer {
+    position: absolute;
+  
+    right: 12px;
+    bottom: 12px;
+  
+    padding: 7px 10px;
+  
+    background: rgb(20 45 39 / 85%);
+    color: #ffffff;
+  
+    font-size: 0.65rem;
+  }
+  
+  // =============================================
+  // STORY NUMBER
+  // =============================================
+  
+  .story-number {
+    position: absolute;
+  
+    top: 0;
+    left: 0;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 62px;
+    height: 62px;
+  
+    background: #142d27;
+    color: #c5a46d;
+  
+    font-family: Georgia, serif;
+    font-size: 1.65rem;
+  }
+  
+  // =============================================
+  // STORY CONTENT
+  // =============================================
+  
+  .story-content {
+    min-width: 0;
+  
+    padding-block: 24px;
+  }
+  
+  .story-eyebrow {
+    display: flex;
+    align-items: center;
+  
+    gap: 12px;
+  
+    color: #947440;
+  
+    font-size: 0.72rem;
+    font-weight: 600;
+  
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+  
+  .eyebrow-line {
+    flex-shrink: 0;
+  
+    width: 28px;
+    height: 1px;
+  
+    background: #c5a46d;
+  }
+  
+  .story-content h3 {
+    margin: 22px 0;
+  
+    color: #142d27;
+  
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  
+  .story-description {
+    margin: 0;
+  
+    color: #646161;
+  
+    font-size: 0.95rem;
+    line-height: 1.95;
+  }
+  
+  // =============================================
+  // STORY HIGHLIGHTS
+  // =============================================
+  
+  .story-highlights {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 14px;
+  
+    margin: 28px 0 0;
+    padding: 0;
+  
+    list-style: none;
+  
+    li {
+      display: flex;
+      align-items: center;
+  
+      gap: 12px;
+  
+      color: #142d27;
+  
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+  }
+  
+  .highlight-icon {
+    display: grid;
+    place-items: center;
+  
+    flex-shrink: 0;
+  
+    width: 28px;
+    height: 28px;
+  
+    background: #ece6d9;
+    color: #947440;
+  }
+  
+  // =============================================
+  // STORY ACTION
+  // =============================================
+  
+  .story-action {
+    display: inline-flex;
+    align-items: center;
+  
+    gap: 14px;
+  
+    margin-top: 32px;
+    padding-block: 10px;
+  
+    border-bottom: 1px solid #c5a46d;
+  
+    color: #142d27;
+  
+    font-size: 0.85rem;
+    font-weight: 600;
+  
+    text-decoration: none;
+  
+    transition: color 200ms ease;
+  
+    lucide-icon {
+      color: #947440;
+  
+      transition: transform 200ms ease;
+    }
+  
+    &:hover {
+      color: #947440;
+  
+      lucide-icon {
+        transform: translate(3px, -3px);
+      }
+    }
+  
+    &:focus-visible {
+      outline: 2px solid #947440;
+      outline-offset: 4px;
+    }
+  }
+  
+  // =============================================
+  // SECTION DISCLOSURE
+  // =============================================
+  
+  .section-disclaimer {
+    max-width: 720px;
+  
+    margin: 60px auto 0;
+    padding-top: 24px;
+  
+    border-top: 1px solid #e2ddd2;
+  
+    color: #646161;
+  
+    font-size: 0.75rem;
+    line-height: 1.8;
+    text-align: center;
+  }
+  
+  // =============================================
+  // HOVER
+  // =============================================
+  
+  @media (hover: hover) and (pointer: fine) {
+  
+    .story-visual:hover .story-image {
+      transform: scale(1.045);
+    }
+  }
+  
+  // =============================================
+  // TABLET RESPONSIVENESS
+  // =============================================
+  
+  @media (max-width: 991px) {
+  
+    .section-intro {
+      margin-bottom: 48px;
+    }
+  
+    .lifestyle-stories {
+      gap: 64px;
+    }
+  
+    .lifestyle-story {
+      gap: 32px;
+    }
+  
+    .story-content h3 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+  }
+  
+  // =============================================
+  // MOBILE RESPONSIVENESS
+  // =============================================
+  
+  @media (max-width: 767px) {
+  
+    .lifestyle-story {
+      grid-template-columns: minmax(0, 1fr);
+  
+      gap: 20px;
+    }
+  
+    .story-reversed {
+  
+      .story-visual {
+        grid-column: auto;
+        grid-row: auto;
+      }
+  
+      .story-content {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+  
+    .story-content {
+      padding-block: 8px;
+    }
+  
+    .story-visual {
+      padding: 0 12px 12px 0;
+  
+      &::before {
+        inset: 12px 0 0 12px;
+      }
+    }
+  
+    .story-number {
+      width: 48px;
+      height: 48px;
+  
+      font-size: 1.3rem;
+    }
+  
+    .lifestyle-stories {
+      gap: 48px;
+    }
+  
+    .story-description {
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+  
+    .story-highlights {
+      margin-top: 22px;
+    }
+  
+    .story-action {
+      margin-top: 24px;
+    }
+  
+    .section-disclaimer {
+      margin-top: 36px;
+    }
+  }
+  
+  // =============================================
+  // REDUCED MOTION
+  // =============================================
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .story-image,
+    .story-action,
+    .story-action lucide-icon {
+      transition: none;
+    }
+  
+    .story-visual:hover .story-image,
+    .story-action:hover lucide-icon {
+      transform: none;
+    }
+  }

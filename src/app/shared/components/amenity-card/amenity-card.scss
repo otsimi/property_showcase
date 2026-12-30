@@ -1,0 +1,381 @@
+// =============================================
+// HOST
+// =============================================
+
+:host {
+    display: block;
+    height: 100%;
+    min-width: 0;
+  }
+  
+  // =============================================
+  // AMENITY CARD
+  // =============================================
+  
+  .amenity-card {
+    display: flex;
+    flex-direction: column;
+  
+    height: 100%;
+    min-width: 0;
+  
+    overflow: hidden;
+  
+    background: var(--color-white, #ffffff);
+  
+    border: 1px solid #e6e2d9;
+  
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease,
+      border-color 250ms ease;
+  }
+  
+  // =============================================
+  // MEDIA
+  // =============================================
+  
+  .amenity-media {
+    position: relative;
+  
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  
+    overflow: hidden;
+  
+    background: #142d27;
+  }
+  
+  .amenity-image {
+    display: block;
+  
+    width: 100%;
+    height: 100%;
+  
+    object-fit: cover;
+  
+    transition: transform 650ms ease;
+  }
+  
+  .amenity-image-overlay {
+    position: absolute;
+    inset: 0;
+  
+    pointer-events: none;
+  
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 12%),
+      transparent 40%,
+      rgb(0 0 0 / 12%)
+    );
+  }
+  
+  // =============================================
+  // IMAGE FALLBACK
+  // =============================================
+  
+  .amenity-placeholder {
+    position: absolute;
+    inset: 0;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 18px;
+  
+    overflow: hidden;
+  
+    background: radial-gradient(
+      ellipse at top right,
+      #35554a,
+      #142d27 75%
+    );
+  
+    color: #c5a46d;
+  }
+  
+  .placeholder-decoration {
+    position: absolute;
+  
+    width: 65%;
+    aspect-ratio: 1;
+  
+    border: 1px solid rgb(197 164 109 / 15%);
+  
+    transform: rotate(45deg);
+  
+    pointer-events: none;
+  }
+  
+  .placeholder-icon {
+    position: relative;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 104px;
+    height: 104px;
+  
+    border: 1px solid rgb(197 164 109 / 30%);
+  }
+  
+  .placeholder-label {
+    position: relative;
+  
+    padding-inline: 16px;
+  
+    color: rgb(255 255 255 / 65%);
+  
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  
+  // =============================================
+  // PREVIEW BADGE
+  // =============================================
+  
+  .preview-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  
+    z-index: 1;
+  
+    padding: 7px 11px;
+  
+    background: rgb(20 45 39 / 92%);
+    color: #ffffff;
+  
+    border: 1px solid rgb(197 164 109 / 35%);
+  
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  
+  // =============================================
+  // CONTENT
+  // =============================================
+  
+  .amenity-content {
+    display: flex;
+    flex-direction: column;
+  
+    flex: 1;
+  
+    padding: 28px;
+  
+    color: #142d27;
+  }
+  
+  .amenity-meta {
+    display: flex;
+    align-items: center;
+  
+    gap: 12px;
+  
+    margin-bottom: 18px;
+  }
+  
+  .amenity-icon {
+    display: grid;
+    place-items: center;
+  
+    flex-shrink: 0;
+  
+    width: 44px;
+    height: 44px;
+  
+    background: #f0ebe1;
+    color: #142d27;
+  
+    border: 1px solid #e8dfcf;
+  }
+  
+  .amenity-category {
+    color: #80683f;
+  
+    font-size: 0.68rem;
+    font-weight: 600;
+  
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  
+  // =============================================
+  // TITLE AND DESCRIPTION
+  // =============================================
+  
+  .amenity-title {
+    margin: 0 0 12px;
+  
+    color: #142d27;
+  
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  
+  .amenity-description {
+    margin: 0;
+  
+    color: #646161;
+  
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  
+  // =============================================
+  // HIGHLIGHTS
+  // =============================================
+  
+  .amenity-highlights {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  
+  .highlights-heading {
+    display: block;
+  
+    padding-top: 18px;
+    margin-bottom: 14px;
+  
+    border-top: 1px solid #e6e2d9;
+  
+    color: #142d27;
+  
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  
+  .highlights-list {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 10px;
+  
+    padding: 0;
+    margin: 0;
+  
+    list-style: none;
+  
+    li {
+      display: flex;
+      align-items: flex-start;
+  
+      gap: 10px;
+  
+      color: #646161;
+  
+      font-size: 0.8rem;
+      line-height: 1.5;
+  
+      lucide-icon {
+        flex-shrink: 0;
+  
+        margin-top: 2px;
+  
+        color: #9b7c42;
+      }
+    }
+  }
+  
+  // =============================================
+  // HOVER INTERACTIONS
+  // =============================================
+  
+  @media (hover: hover) and (pointer: fine) {
+  
+    .amenity-card:hover {
+      transform: translateY(-5px);
+  
+      border-color: #c5a46d;
+  
+      box-shadow: 0 16px 36px rgb(20 45 39 / 10%);
+  
+      .amenity-image {
+        transform: scale(1.055);
+      }
+    }
+  }
+  
+  // =============================================
+  // COMPACT MODE
+  // =============================================
+  
+  .amenity-card-compact {
+  
+    .amenity-media {
+      aspect-ratio: 16 / 10;
+    }
+  
+    .amenity-content {
+      padding: 22px;
+    }
+  
+    .amenity-title {
+      font-size: 1.3rem;
+    }
+  
+    .amenity-description {
+      font-size: 0.85rem;
+    }
+  
+    .amenity-highlights {
+      padding-top: 18px;
+    }
+  }
+  
+  // =============================================
+  // MOBILE RESPONSIVENESS
+  // =============================================
+  
+  @media (max-width: 575px) {
+  
+    .amenity-content {
+      padding: 22px;
+    }
+  
+    .amenity-title {
+      font-size: 1.4rem;
+    }
+  
+    .amenity-meta {
+      gap: 10px;
+    }
+  
+    .preview-badge {
+      top: 12px;
+      left: 12px;
+    }
+  
+    .placeholder-icon {
+      width: 88px;
+      height: 88px;
+    }
+  }
+  
+  // =============================================
+  // REDUCED MOTION ACCESSIBILITY
+  // =============================================
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .amenity-card,
+    .amenity-image {
+      transition: none;
+    }
+  
+    .amenity-card:hover,
+    .amenity-card:hover .amenity-image {
+      transform: none;
+    }
+  }
