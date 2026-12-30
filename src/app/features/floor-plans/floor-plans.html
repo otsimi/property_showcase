@@ -1,0 +1,380 @@
+<!-- HERO -->
+
+<section class="plans-hero">
+
+    <div class="container">
+  
+      <nav
+        class="breadcrumbs"
+        aria-label="Breadcrumb">
+  
+        <a routerLink="/">Home</a>
+  
+        <lucide-icon
+          [img]="ChevronRight"
+          [size]="14" />
+  
+        <a routerLink="/showroom">
+          Showroom
+        </a>
+  
+        <lucide-icon
+          [img]="ChevronRight"
+          [size]="14" />
+  
+        <span aria-current="page">
+          Floor Plans
+        </span>
+  
+      </nav>
+  
+      <div class="hero-content">
+  
+        <span class="eyebrow">
+          Designed Around You
+        </span>
+  
+        <h1>
+  
+          Thoughtful layouts.
+  
+          <em>Inspired living.</em>
+  
+        </h1>
+  
+        <p>
+  
+          Explore residence layouts and discover
+          spaces designed to complement your
+          lifestyle.
+  
+        </p>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  <!-- FLOOR PLAN COLLECTION -->
+  
+  <section class="section plans-section">
+  
+    <div class="container">
+  
+      <div class="section-introduction">
+  
+        <span class="eyebrow">
+          Architectural Collection
+        </span>
+  
+        <h2>Find a space that fits.</h2>
+  
+        <p>
+  
+          Discover residence layouts, room
+          arrangements and architectural
+          information as they become available.
+  
+        </p>
+  
+      </div>
+  
+      @if (totalPlans() > 0) {
+  
+        <div
+          class="plan-filters"
+          role="group"
+          aria-label="Filter floor plans">
+
+          <p class="concept-notice">
+
+            The following floor plans are illustrative
+            design concepts. Final layouts, dimensions
+            and specifications are subject to property
+            confirmation.
+          
+          </p>
+  
+          <button
+            type="button"
+            [class.active]="
+              selectedBedrooms() === null
+            "
+            [attr.aria-pressed]="
+              selectedBedrooms() === null
+            "
+            (click)="selectBedrooms(null)">
+  
+            All Residences
+  
+          </button>
+  
+          @for (
+            bedrooms of bedroomOptions();
+            track bedrooms
+          ) {
+  
+            <button
+              type="button"
+              [class.active]="
+                selectedBedrooms() === bedrooms
+              "
+              [attr.aria-pressed]="
+                selectedBedrooms() === bedrooms
+              "
+              (click)="selectBedrooms(bedrooms)">
+  
+              {{ bedrooms === 0
+                ? 'Studio'
+                : bedrooms + ' Bedroom' }}
+  
+            </button>
+  
+          }
+  
+        </div>
+  
+        <p
+          class="results-summary"
+          aria-live="polite">
+  
+          {{ filteredPlans().length }}
+          floor plans available
+  
+        </p>
+  
+        <div class="plans-grid">
+  
+          @for (
+            plan of filteredPlans();
+            track plan.id
+          ) {
+  
+            <article class="plan-card">
+  
+              <div class="plan-image">
+  
+                @if (plan.image) {
+  
+                  <img
+                    [src]="plan.image"
+                    [alt]="plan.title"
+                    loading="lazy">
+  
+                } @else {
+  
+                  <div class="plan-placeholder">
+  
+                    <lucide-icon
+                      [img]="DraftingCompass"
+                      [size]="60"
+                      [strokeWidth]="1" />
+  
+                    <span>
+                      Floor plan coming soon
+                    </span>
+  
+                  </div>
+  
+                }
+  
+              </div>
+  
+              <div class="plan-content">
+  
+                <span class="eyebrow">
+                  Residence Layout
+                </span>
+  
+                <h3>{{ plan.title }}</h3>
+  
+                <p>{{ plan.description }}</p>
+  
+                <div class="plan-specifications">
+  
+                  @if (
+                    plan.bedrooms !== undefined
+                  ) {
+  
+                    <span>
+  
+                      <lucide-icon
+                        [img]="BedDouble"
+                        [size]="18" />
+  
+                      {{ plan.bedrooms === 0
+                        ? 'Studio'
+                        : plan.bedrooms + ' Beds' }}
+  
+                    </span>
+  
+                  }
+  
+                  @if (
+                    plan.bathrooms !== undefined
+                  ) {
+  
+                    <span>
+  
+                      <lucide-icon
+                        [img]="Bath"
+                        [size]="18" />
+  
+                      {{ plan.bathrooms }} Baths
+  
+                    </span>
+  
+                  }
+  
+                  @if (
+                    plan.areaSqm !== undefined
+                  ) {
+  
+                    <span>
+  
+                      <lucide-icon
+                        [img]="Ruler"
+                        [size]="18" />
+  
+                      {{ plan.areaSqm }} m²
+  
+                    </span>
+  
+                  }
+  
+                </div>
+  
+                @if (plan.isPreview) {
+  
+                  <small>Design Preview</small>
+  
+                }
+  
+                <div class="plan-actions">
+  
+                  @if (plan.image) {
+  
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      (click)="openPlan(plan)">
+  
+                      <lucide-icon
+                        [img]="Maximize"
+                        [size]="16" />
+  
+                      View Floor Plan
+  
+                    </button>
+  
+                  }
+  
+                  @if (plan.documentUrl) {
+  
+                    <a
+                      [href]="plan.documentUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="document-link">
+  
+                      <lucide-icon
+                        [img]="Download"
+                        [size]="18" />
+  
+                      View PDF
+  
+                    </a>
+  
+                  }
+  
+                </div>
+  
+                @if (plan.residenceId) {
+  
+                  <a
+                    [routerLink]="[
+                      '/residences',
+                      plan.residenceId
+                    ]"
+                    class="residence-link">
+  
+                    Explore Residence
+  
+                    <lucide-icon
+                      [img]="ArrowUpRight"
+                      [size]="16" />
+  
+                  </a>
+  
+                }
+  
+              </div>
+  
+            </article>
+  
+          } @empty {
+  
+            <p>
+              No floor plans match this selection.
+            </p>
+  
+          }
+  
+        </div>
+  
+      } @else {
+  
+        <div class="empty-state">
+  
+          <div class="empty-icon">
+  
+            <lucide-icon
+              [img]="DraftingCompass"
+              [size]="64"
+              [strokeWidth]="1" />
+  
+          </div>
+  
+          <span class="eyebrow">
+            Coming Soon
+          </span>
+  
+          <h3>
+            Architectural plans are being prepared.
+          </h3>
+  
+          <p>
+  
+            Confirmed floor plans and architectural
+            documents will be published here once
+            available.
+  
+            In the meantime, explore our residence
+            collection.
+  
+          </p>
+  
+          <a
+            routerLink="/residences"
+            class="btn btn-primary">
+  
+            Explore Residences
+  
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="18" />
+  
+          </a>
+  
+        </div>
+  
+      }
+  
+    </div>
+  
+  </section>
+  
+  <app-image-lightbox
+    title="Architectural Floor Plan" />
+  

@@ -417,4 +417,27 @@
     }
   
   }
+  .floor-plan-preview-image {
+    display: block;
+  
+    width: 100%;
+    height: auto;
+  
+    max-height: 460px;
+  
+    object-fit: contain;
+  }
+  
+  .floor-plan-preview-label {
+    display: block;
+  
+    padding: 12px;
+  
+    color: #646b65;
+  
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
   

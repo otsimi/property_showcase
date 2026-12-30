@@ -14,3 +14,7 @@
 @use 'styles/animations';
 @use 'styles/utilities';
 
+body:has(dialog.lightbox[open]) {
+    overflow: hidden;
+  }
+

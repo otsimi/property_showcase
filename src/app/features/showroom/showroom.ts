@@ -2,7 +2,8 @@ import {
   Component,
   computed,
   inject,
-  signal
+  signal,
+  viewChild
 } from '@angular/core';
 
 import {
@@ -36,12 +37,25 @@ import {
   ShowroomCard
 } from '../../shared/components/showroom-card/showroom-card';
 
+import {
+  ImageLightbox
+} from '../../shared/components/image-lightbox/image-lightbox';
+
+import {
+  GalleryImage
+} from '../../core/models/gallery-image.model';
+
+import {
+  FloorPlanCatalogue
+} from '../../core/services/floor-plan-catalogue';
+
 @Component({
   selector: 'app-showroom',
   imports: [
     RouterLink,
     LucideAngularModule,
-    ShowroomCard
+    ShowroomCard,
+    ImageLightbox
   ],
   templateUrl: './showroom.html',
   styleUrl: './showroom.scss'
@@ -101,6 +115,32 @@ export class Showroom {
     return counts;
 
   });
+
+  readonly lightbox =
+  viewChild.required(ImageLightbox);
+
+openGallery(
+  images: readonly GalleryImage[]
+): void {
+
+  this.lightbox().open(images);
+
+}
+
+private readonly floorPlanCatalogue =
+  inject(FloorPlanCatalogue);
+
+readonly featuredFloorPlan = computed(() => {
+
+  const plans = this.floorPlanCatalogue.plans();
+
+  return plans.find(
+    plan => plan.bedrooms === 2 && !!plan.image
+  ) ?? plans.find(
+    plan => !!plan.image
+  ) ?? null;
+
+});
 
   selectCategory(
     category: ShowroomFilter

@@ -28,12 +28,32 @@
         </div>
   
       }
+
+
   
       <span class="category-label">
   
         {{ categoryLabel() }}
   
       </span>
+
+      @if (hasGallery() && !imageFailed()) {
+
+        <button
+          type="button"
+          class="expand-image-button"
+          [attr.aria-label]="
+            'Enlarge ' + item().title
+          "
+          (click)="openGallery()">
+      
+          <lucide-icon
+            [img]="Maximize"
+            [size]="20" />
+      
+        </button>
+      
+      }
   
     </div>
   
@@ -57,6 +77,51 @@
   
         </span>
   
+      }
+
+      @if (hasGallery()) {
+
+        <button
+          type="button"
+          class="gallery-button"
+          (click)="openGallery()">
+      
+          <lucide-icon
+            [img]="Images"
+            [size]="18" />
+      
+          View Gallery
+      
+          <span class="gallery-count">
+      
+            {{ galleryImages().length }}
+      
+          </span>
+      
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="16" />
+      
+        </button>
+      
+      }
+
+      @if (virtualTourUrl(); as tourUrl) {
+
+        <a
+          [href]="tourUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="virtual-tour-link">
+      
+          Explore Virtual Tour
+      
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="16" />
+      
+        </a>
+      
       }
   
     </div>

@@ -4,6 +4,10 @@
 
   <div class="container">
 
+    <!-- ========================================
+         SHOWROOM SECTION HEADER
+    ========================================= -->
+
     <div class="showroom-header">
 
       <div class="section-intro">
@@ -37,28 +41,47 @@
 
     </div>
 
+    <!-- ========================================
+         DEMONSTRATION NOTICE
+    ========================================= -->
+
     @if (previewMode) {
 
       <p class="preview-notice">
-        Showroom photography and interior designs coming soon.
+        Explore illustrative interiors and design concepts.
+        Photography is for demonstration purposes and is
+        subject to final property confirmation.
       </p>
 
     }
 
-    @if (gallery.length > 0) {
+    <!-- ========================================
+         SHOWROOM GALLERY
+    ========================================= -->
+
+    @if (gallery().length > 0) {
 
       <div class="showroom-grid">
 
-        @for (item of gallery; track item.id; let first = $first) {
+        @for (
+          item of gallery();
+          track item.id;
+          let first = $first
+        ) {
 
           <a
             routerLink="/showroom"
-            [queryParams]="{ category: item.id }"
+            [queryParams]="{ category: item.category }"
             class="gallery-item"
             [class.gallery-featured]="first"
             [attr.aria-label]="'Explore ' + item.title">
 
-            @if (!failedImages().has(item.id)) {
+            <!-- GALLERY IMAGE -->
+
+            @if (
+              item.image &&
+              !failedImages().has(item.id)
+            ) {
 
               <img
                 class="gallery-image"
@@ -70,6 +93,8 @@
 
             } @else {
 
+              <!-- IMAGE FALLBACK -->
+
               <div class="gallery-placeholder">
 
                 <lucide-icon
@@ -78,13 +103,19 @@
                   [strokeWidth]="1"
                   aria-hidden="true" />
 
-                <span>Photography coming soon</span>
+                <span>
+                  Photography currently unavailable
+                </span>
 
               </div>
 
             }
 
+            <!-- IMAGE OVERLAY -->
+
             <div class="gallery-overlay"></div>
+
+            <!-- GALLERY CONTENT -->
 
             <div class="gallery-content">
 
@@ -114,6 +145,10 @@
       </div>
 
     } @else {
+
+      <!-- ======================================
+           EMPTY STATE
+      ======================================= -->
 
       <div class="empty-state">
         Property showroom photography will be available soon.

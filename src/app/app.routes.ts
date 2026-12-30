@@ -109,6 +109,14 @@ export const routes: Routes = [
   },
 
   {
+    path: 'floor-plans',
+    loadComponent: () =>
+      import('./features/floor-plans/floor-plans')
+        .then(m => m.FloorPlans),
+    title: 'Architectural Floor Plans | Property Showcase'
+  },
+
+  {
     path: '**',
     title: 'Page Not Found | Property Showcase',
     loadComponent: () =>

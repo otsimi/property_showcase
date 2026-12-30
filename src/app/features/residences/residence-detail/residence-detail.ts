@@ -2,7 +2,8 @@ import {
   Component,
   computed,
   inject,
-  linkedSignal
+  linkedSignal,
+  viewChild
 } from '@angular/core';
 
 import {
@@ -52,6 +53,14 @@ import {
   ResidenceCard
 } from '../../../shared/components/residence-card/residence-card';
 
+import {
+  ImageLightbox
+} from '../../../shared/components/image-lightbox/image-lightbox';
+
+import {
+  GalleryImage
+} from '../../../core/models/gallery-image.model';
+
 @Component({
   selector: 'app-residence-detail',
   imports: [
@@ -59,7 +68,8 @@ import {
     CurrencyPipe,
     LucideAngularModule,
     ResidenceGallery,
-    ResidenceCard
+    ResidenceCard,
+    ImageLightbox
   ],
   templateUrl: './residence-detail.html',
   styleUrl: './residence-detail.scss'
@@ -77,6 +87,18 @@ export class ResidenceDetail {
       initialValue: this.route.snapshot.paramMap
     }
   );
+
+  readonly lightbox =
+  viewChild.required(ImageLightbox);
+
+openGallery(
+  images: readonly GalleryImage[],
+  index = 0
+): void {
+
+  this.lightbox().open(images, index);
+
+}
 
   readonly ArrowUpRight = ArrowUpRight;
   readonly ArrowLeft = ArrowLeft;

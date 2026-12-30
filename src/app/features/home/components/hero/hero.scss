@@ -248,4 +248,33 @@
     }
   
   }
+
+  .hero-image-disclaimer {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2;
+  
+    padding: 8px 12px;
+  
+    background: rgb(0 0 0 / 55%);
+    color: rgb(255 255 255 / 90%);
+  
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  
+    backdrop-filter: blur(6px);
+  }
+  
+  @media (max-width: 575px) {
+  
+    .hero-image-disclaimer {
+      top: 12px;
+      right: 12px;
+      bottom: auto;
+  
+      font-size: 0.6rem;
+    }
+  
+  }
   

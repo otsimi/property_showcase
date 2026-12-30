@@ -118,35 +118,40 @@
   
       </div>
   
-      @if (previewMode()) {
+      
+@if (previewMode()) {
+
+    <div class="preview-notice">
   
-        <div class="preview-notice">
+      <lucide-icon
+        [img]="Images"
+        [size]="24"
+        [strokeWidth]="1.5" />
   
-          <lucide-icon
-            [img]="Images"
-            [size]="24"
-            [strokeWidth]="1.5" />
+      <div>
   
-          <div>
+        <strong>
+          Concept Showroom
+        </strong>
   
-            <strong>
-              Showroom preview
-            </strong>
+        <p>
   
-            <p>
+          Explore illustrative interior designs
+          and architectural concepts showcasing
+          the proposed residential experience.
   
-              Our digital showroom is being prepared.
-              Actual property photographs and confirmed
-              interior specifications will be published
-              once available.
+          Images and specifications are for
+          demonstration purposes and are
+          subject to final property confirmation.
   
-            </p>
+        </p>
   
-          </div>
+      </div>
   
-        </div>
+    </div>
   
-      }
+  }
+  
   
       <!-- CATEGORY FILTERS -->
   
@@ -236,7 +241,8 @@
           ) {
   
             <app-showroom-card
-              [item]="item" />
+  [item]="item"
+  (galleryRequested)="openGallery($event)" />
   
           }
   
@@ -285,18 +291,41 @@
   
     <div class="container floor-plan-grid">
   
-      <div class="floor-plan-visual">
+      
+<div class="floor-plan-visual">
+
+    @if (featuredFloorPlan(); as plan) {
   
-        <lucide-icon
-          [img]="DraftingCompass"
-          [size]="72"
-          [strokeWidth]="1" />
+      <img
+        class="floor-plan-preview-image"
+        [src]="plan.image"
+        [alt]="plan.title + ' illustrative floor plan'"
+        loading="lazy"
+        decoding="async">
   
-        <span>
-          Architectural floor plans coming soon
-        </span>
+      <span class="floor-plan-preview-label">
   
-      </div>
+        Illustrative Architectural Concept
+  
+      </span>
+  
+    } @else {
+  
+      <lucide-icon
+        [img]="DraftingCompass"
+        [size]="72"
+        [strokeWidth]="1" />
+  
+      <span>
+  
+        Architectural floor plans coming soon
+  
+      </span>
+  
+    }
+  
+  </div>
+  
   
       <div class="floor-plan-content">
   
@@ -329,19 +358,22 @@
         </p>
   
         <a
-          routerLink="/residences"
-          class="btn btn-primary">
-  
-          Explore Residence Designs
-  
-          <lucide-icon
-            [img]="ArrowUpRight"
-            [size]="18" />
-  
-        </a>
+  routerLink="/floor-plans"
+  class="btn btn-primary">
+
+  Explore Floor Plans
+
+  <lucide-icon
+    [img]="ArrowUpRight"
+    [size]="18" />
+
+</a>
   
       </div>
   
     </div>
   
   </section>
+
+  <app-image-lightbox
+  title="Digital Showroom" />

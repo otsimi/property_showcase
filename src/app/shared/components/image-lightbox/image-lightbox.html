@@ -1,0 +1,173 @@
+<dialog
+  #lightboxDialog
+  class="lightbox"
+  [attr.aria-label]="title()"
+  (keydown)="onKeydown($event)"
+  (click)="onBackdropClick($event)"
+  (close)="onDialogClose()">
+
+  <div class="lightbox-layout">
+
+    <!-- HEADER -->
+
+    <header class="lightbox-header">
+
+      <div>
+
+        <span class="lightbox-eyebrow">
+          Residences Collection
+        </span>
+
+        <h2>{{ title() }}</h2>
+
+      </div>
+
+      <button
+        type="button"
+        class="icon-button close-button"
+        aria-label="Close image gallery"
+        autofocus
+        (click)="close()">
+
+        <lucide-icon
+          [img]="X"
+          [size]="26" />
+
+      </button>
+
+    </header>
+
+    <!-- IMAGE VIEWER -->
+
+    <div class="lightbox-stage">
+
+      @if (currentImage(); as image) {
+
+        @if (!imageFailed()) {
+
+          <img
+            class="main-image"
+            [src]="image.src"
+            [alt]="image.alt"
+            (error)="onImageError()">
+
+        } @else {
+
+          <div class="image-error">
+
+            <lucide-icon
+              [img]="ImageOff"
+              [size]="56"
+              [strokeWidth]="1" />
+
+            <p>Image currently unavailable.</p>
+
+          </div>
+
+        }
+
+      }
+
+      @if (hasMultipleImages()) {
+
+        <button
+          type="button"
+          class="icon-button navigation-button previous"
+          aria-label="Previous image"
+          (click)="previous()">
+
+          <lucide-icon
+            [img]="ChevronLeft"
+            [size]="30" />
+
+        </button>
+
+        <button
+          type="button"
+          class="icon-button navigation-button next"
+          aria-label="Next image"
+          (click)="next()">
+
+          <lucide-icon
+            [img]="ChevronRight"
+            [size]="30" />
+
+        </button>
+
+      }
+
+    </div>
+
+    <!-- CAPTION -->
+
+    <div
+      class="image-information"
+      aria-live="polite">
+
+      <p>
+        {{ currentImage()?.caption ||
+           currentImage()?.alt }}
+      </p>
+
+      <span class="image-counter">
+
+        {{ currentIndex() + 1 }}
+        /
+        {{ totalImages() }}
+
+      </span>
+
+    </div>
+
+    <!-- THUMBNAILS -->
+
+    @if (hasMultipleImages()) {
+
+      <div
+        class="thumbnail-strip"
+        role="group"
+        aria-label="Gallery thumbnails">
+
+        @for (
+          image of images();
+          track image.id;
+          let index = $index
+        ) {
+
+          <button
+            type="button"
+            class="thumbnail"
+            [class.active]="
+              currentIndex() === index
+            "
+            [attr.aria-pressed]="
+              currentIndex() === index
+            "
+            [attr.aria-label]="
+              'View image ' + (index + 1)
+            "
+            (click)="selectImage(index)">
+
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              loading="lazy">
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+    <p class="keyboard-hint">
+
+      Use arrow keys to navigate.
+      Press Escape to close.
+
+    </p>
+
+  </div>
+
+</dialog>
