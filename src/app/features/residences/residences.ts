@@ -74,6 +74,8 @@ export class Residences {
   // STATE
   // =============================================
 
+  readonly availabilityOptions = this.catalogue.availabilityOptions;
+
   readonly previewMode =
     this.catalogue.previewMode;
 
@@ -193,23 +195,16 @@ export class Residences {
   }
 
   setAvailability(value: string): void {
+    const option = this.availabilityOptions.find(item => item.value === value);
 
-    if (
-      value !== 'all' &&
-      value !== 'available' &&
-      value !== 'limited' &&
-      value !== 'reserved' &&
-      value !== 'unavailable' &&
-      value !== 'on-request'
-    ) {
+    if (!option) {
       return;
     }
 
     this.filters.update(current => ({
       ...current,
-      availability: value
+      availability: option.value
     }));
-
   }
 
   setSort(value: string): void {

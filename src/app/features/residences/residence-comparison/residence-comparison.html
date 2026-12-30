@@ -265,96 +265,33 @@
               </tr>
   
               <tr>
-  
                 <th scope="row">Purchase Price</th>
-  
-                @for (
-                  item of selectedResidences();
-                  track item.id
-                ) {
-  
-                  <td>
-  
-                    @if (
-                      !item.isPreview &&
-                      item.salePrice !== undefined
-                    ) {
-  
-                      {{ item.salePrice
-                        | currency:'KES':'code':'1.0-0' }}
-  
-                    } @else {
-  
-                      TBC
-  
-                    }
-  
-                  </td>
-  
+                @for (item of selectedResidences(); track item.id) {
+                  <td>{{ commercialPricing(item.id).sale.priceLabel }}</td>
                 }
-  
               </tr>
-  
+
               <tr>
-  
                 <th scope="row">Monthly Rent</th>
-  
-                @for (
-                  item of selectedResidences();
-                  track item.id
-                ) {
-  
-                  <td>
-  
-                    @if (
-                      !item.isPreview &&
-                      item.monthlyRent !== undefined
-                    ) {
-  
-                      {{ item.monthlyRent
-                        | currency:'KES':'code':'1.0-0' }}
-  
-                    } @else {
-  
-                      TBC
-  
-                    }
-  
-                  </td>
-  
+                @for (item of selectedResidences(); track item.id) {
+                  <td>{{ commercialPricing(item.id).rent.priceLabel }}</td>
                 }
-  
               </tr>
-  
+
               <tr>
-  
-                <th scope="row">Availability</th>
-  
-                @for (
-                  item of selectedResidences();
-                  track item.id
-                ) {
-  
-                  <td>
-  
-                    @if (item.isPreview) {
-  
-                      Design Preview
-  
-                    } @else {
-  
-                      {{ item.availability === 'on-request'
-                        ? 'Inquire for Availability'
-                        : item.availability }}
-  
-                    }
-  
-                  </td>
-  
+                <th scope="row">Sale Availability</th>
+                @for (item of selectedResidences(); track item.id) {
+                  <td>{{ commercialPricing(item.id).sale.availabilityLabel }}</td>
                 }
-  
               </tr>
-  
+
+              <tr>
+                <th scope="row">Rental Availability</th>
+                @for (item of selectedResidences(); track item.id) {
+                  <td>{{ commercialPricing(item.id).rent.availabilityLabel }}</td>
+                }
+              </tr>
+
               <tr>
   
                 <th scope="row">Explore</th>
@@ -395,6 +332,7 @@
   
         <p class="comparison-note">
           TBC — To be confirmed.
+          Preview prices and availability figures are illustrative.
           Specifications, prices and availability
           are subject to confirmation.
         </p>

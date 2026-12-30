@@ -14,9 +14,6 @@ import {
   takeUntilDestroyed
 } from '@angular/core/rxjs-interop';
 
-import {
-  CurrencyPipe
-} from '@angular/common';
 
 import {
   LucideAngularModule,
@@ -35,7 +32,6 @@ import {
   selector: 'app-residence-comparison',
   imports: [
     RouterLink,
-    CurrencyPipe,
     LucideAngularModule
   ],
   templateUrl: './residence-comparison.html',
@@ -68,6 +64,10 @@ export class ResidenceComparison {
       item => this.selectedIds().includes(item.id)
     )
   );
+
+  commercialPricing(residenceId: string) {
+    return this.catalogue.getCommercialPricing(residenceId);
+  }
 
   constructor() {
 

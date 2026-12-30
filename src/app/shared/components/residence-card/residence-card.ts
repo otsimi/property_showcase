@@ -1,10 +1,11 @@
 import {
   Component,
+  computed,
+  inject,
   input,
   signal
 } from '@angular/core';
 
-import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import {
@@ -17,21 +18,23 @@ import {
 } from 'lucide-angular';
 
 import {
-  ResidenceCardData,
-  ResidenceAvailability
+  ResidenceCardData
 } from '../../../core/models/residence-card.model';
+
+import { ResidenceCatalogue } from '../../../core/services/residence-catalogue';
 
 @Component({
   selector: 'app-residence-card',
   imports: [
     RouterLink,
-    CurrencyPipe,
     LucideAngularModule
   ],
   templateUrl: './residence-card.html',
   styleUrl: './residence-card.scss'
 })
 export class ResidenceCard {
+  private readonly catalogue = inject(ResidenceCatalogue);
+
 
   readonly residence = input.required<ResidenceCardData>();
 
@@ -43,16 +46,18 @@ export class ResidenceCard {
   readonly Building2 = Building2;
   readonly ArrowUpRight = ArrowUpRight;
 
-  readonly availabilityLabels:
-    Record<ResidenceAvailability, string> = {
+  readonly commercialPricing = computed(() =>
+    this.catalogue.getCommercialPricing(this.residence().id)
+  );
 
-      available: 'Available',
-      limited: 'Limited Availability',
-      reserved: 'Reserved',
-      unavailable: 'Unavailable',
-      'on-request': 'Inquire for Availability'
+  readonly commercialRows = computed(() => {
+    const pricing = this.commercialPricing();
+    return [pricing.sale, pricing.rent].filter(summary => summary.offer !== null);
+  });
 
-    };
+  readonly commercialPreview = computed(() =>
+    this.commercialRows().some(summary => summary.offer?.isPreview === true)
+  );
 
   onImageError(): void {
     this.imageFailed.set(true);

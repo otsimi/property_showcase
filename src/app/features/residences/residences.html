@@ -214,42 +214,19 @@
           </div>
   
           <!-- AVAILABILITY -->
-  
           <div class="filter-field">
-  
-            <label for="availability">
-              Availability
-            </label>
-  
+            <label for="availability">Availability</label>
             <select
               id="availability"
               #availabilitySelect
               [value]="filters().availability"
-              [disabled]="previewMode"
-              (change)="setAvailability(
-                availabilitySelect.value
-              )">
-  
-              <option value="all">
-                All Residences
-              </option>
-  
-              <option value="available">
-                Available
-              </option>
-  
-              <option value="limited">
-                Limited Availability
-              </option>
-  
-              <option value="on-request">
-                Inquire for Availability
-              </option>
-  
+              (change)="setAvailability(availabilitySelect.value)">
+              @for (option of availabilityOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
             </select>
-  
           </div>
-  
+
           <!-- SORT -->
   
           <div class="filter-field">
@@ -276,17 +253,14 @@
                 Bedrooms: High to Low
               </option>
   
-              @if (
-                !previewMode &&
-                filters().purpose !== 'all'
-              ) {
+              @if (filters().purpose !== 'all') {
   
                 <option value="price-asc">
-                  Price: Low to High
+                  Price: Low to High (KES)
                 </option>
   
                 <option value="price-desc">
-                  Price: High to Low
+                  Price: High to Low (KES)
                 </option>
   
               }

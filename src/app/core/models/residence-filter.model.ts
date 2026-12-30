@@ -1,6 +1,6 @@
 import {
-    ResidenceAvailability
-  } from './residence-card.model';
+    AvailabilityFilter
+  } from './pricing.model';
   
   export type ResidencePurpose =
     | 'all'
@@ -21,7 +21,7 @@ import {
     readonly bedrooms: number | null;
   
     readonly availability:
-      ResidenceAvailability | 'all';
+      AvailabilityFilter;
   
     readonly minPrice: number | null;
   

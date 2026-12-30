@@ -1,5 +1,6 @@
 import {
   Injectable,
+  inject,
   computed,
   signal
 } from '@angular/core';
@@ -9,8 +10,7 @@ import {
 } from '../models/residence-card.model';
 
 import {
-  ResidenceFilters,
-  ResidencePurpose
+  ResidenceFilters
 } from '../models/residence-filter.model';
 
 import {
@@ -21,10 +21,29 @@ import {
   PROPERTY_CONFIG
 } from '../config/property.config';
 
+import { PricingCatalogue } from './pricing-catalogue';
+import {
+  buildResidencePricingIndex,
+  lookupResidencePricing,
+  filterResidenceCollection
+} from '../utils/residence-commercial.utils';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ResidenceCatalogue {
+  private readonly pricingCatalogue = inject(PricingCatalogue);
+
+  readonly availabilityOptions = this.pricingCatalogue.availabilityOptions;
+
+  private readonly pricingIndex = computed(() =>
+    buildResidencePricingIndex(this.pricingCatalogue.offers())
+  );
+
+  getCommercialPricing(residenceId: string) {
+    return lookupResidencePricing(this.pricingIndex(), residenceId);
+  }
+
 
   readonly previewMode =
     PROPERTY_CONFIG.development.previewMode;
@@ -76,183 +95,11 @@ export class ResidenceCatalogue {
   // FILTER RESIDENCES
   // =============================================
 
-  filterResidences(
-    filters: ResidenceFilters
-  ): ResidenceCardData[] {
-
-    let results = [...this.residences()];
-
-    if (filters.bedrooms !== null) {
-
-      results = results.filter(
-        item => item.bedrooms === filters.bedrooms
-      );
-
-    }
-
-    if (filters.availability !== 'all') {
-
-      results = results.filter(
-        item =>
-          !item.isPreview &&
-          item.availability === filters.availability
-      );
-
-    }
-
-    if (filters.purpose === 'buy') {
-
-      results = results.filter(
-        item =>
-          item.isPreview ||
-          item.salePrice !== undefined
-      );
-
-    }
-
-    if (filters.purpose === 'rent') {
-
-      results = results.filter(
-        item =>
-          item.isPreview ||
-          item.monthlyRent !== undefined
-      );
-
-    }
-
-    // Prices are comparable only for one purpose.
-
-    if (
-      filters.purpose !== 'all' &&
-      (
-        filters.minPrice !== null ||
-        filters.maxPrice !== null
-      )
-    ) {
-
-      results = results.filter(item => {
-
-        const price = this.getPrice(
-          item,
-          filters.purpose
-        );
-
-        if (price === undefined) {
-          return false;
-        }
-
-        if (
-          filters.minPrice !== null &&
-          price < filters.minPrice
-        ) {
-          return false;
-        }
-
-        if (
-          filters.maxPrice !== null &&
-          price > filters.maxPrice
-        ) {
-          return false;
-        }
-
-        return true;
-
-      });
-
-    }
-
-    // ===========================================
-    // SORT RESULTS
-    // ===========================================
-
-    switch (filters.sort) {
-
-      case 'bedrooms-asc':
-
-        results.sort(
-          (a, b) => a.bedrooms - b.bedrooms
-        );
-
-        break;
-
-      case 'bedrooms-desc':
-
-        results.sort(
-          (a, b) => b.bedrooms - a.bedrooms
-        );
-
-        break;
-
-      case 'price-asc':
-      case 'price-desc':
-
-        if (filters.purpose !== 'all') {
-
-          results.sort((a, b) => {
-
-            const priceA = this.getPrice(
-              a,
-              filters.purpose
-            );
-
-            const priceB = this.getPrice(
-              b,
-              filters.purpose
-            );
-
-            if (
-              priceA === undefined &&
-              priceB === undefined
-            ) {
-              return 0;
-            }
-
-            if (priceA === undefined) {
-              return 1;
-            }
-
-            if (priceB === undefined) {
-              return -1;
-            }
-
-            return filters.sort === 'price-asc'
-              ? priceA - priceB
-              : priceB - priceA;
-
-          });
-
-        }
-
-        break;
-
-    }
-
-    return results;
-
+  filterResidences(filters: ResidenceFilters): ResidenceCardData[] {
+    return filterResidenceCollection(
+      this.residences(),
+      this.pricingIndex(),
+      filters
+    );
   }
-
-  private getPrice(
-    residence: ResidenceCardData,
-    purpose: ResidencePurpose
-  ): number | undefined {
-
-    if (residence.isPreview) {
-      return undefined;
-    }
-
-    switch (purpose) {
-
-      case 'buy':
-        return residence.salePrice;
-
-      case 'rent':
-        return residence.monthlyRent;
-
-      default:
-        return undefined;
-
-    }
-
-  }
-
 }

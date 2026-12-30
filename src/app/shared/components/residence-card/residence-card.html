@@ -30,26 +30,13 @@
   
       }
   
-      <!-- AVAILABILITY -->
-  
+      <!-- DESIGN / PRICING PREVIEW -->
       @if (residence().isPreview) {
-  
-        <span class="availability preview">
-          Design Preview
-        </span>
-  
-      } @else {
-  
-        <span
-          class="availability"
-          [attr.data-status]="residence().availability">
-  
-          {{ availabilityLabels[residence().availability] }}
-  
-        </span>
-  
+        <span class="availability preview">Design Preview</span>
+      } @else if (commercialPreview()) {
+        <span class="availability preview">Pricing Preview</span>
       }
-  
+
     </div>
   
     <!-- RESIDENCE INFORMATION -->
@@ -114,63 +101,27 @@
   
       </div>
   
-      <!-- PRICING -->
-  
+      <!-- COMMERCIAL PRICING -->
       <div class="card-pricing">
-  
-        @if (residence().isPreview) {
-  
-          <span class="price-on-request">
-            Pricing to be confirmed
-          </span>
-  
+        @if (commercialRows().length) {
+          @for (summary of commercialRows(); track summary.transactionType) {
+            <div class="price-row">
+              <span>
+                {{ summary.transactionType === 'sale' ? 'Purchase price' : 'Monthly rent' }}
+                <br>
+                <small>{{ summary.availabilityLabel }}</small>
+              </span>
+              <strong>{{ summary.priceLabel }}</strong>
+            </div>
+          }
+          @if (commercialPreview()) {
+            <span class="price-on-request">Illustrative pricing and availability</span>
+          }
         } @else {
-  
-          @if (residence().salePrice !== undefined) {
-  
-            <div class="price-row">
-  
-              <span>Sale Price</span>
-  
-              <strong>
-                {{ residence().salePrice
-                  | currency:'KES':'code':'1.0-0' }}
-              </strong>
-  
-            </div>
-  
-          }
-  
-          @if (residence().monthlyRent !== undefined) {
-  
-            <div class="price-row">
-  
-              <span>Monthly Rent</span>
-  
-              <strong>
-                {{ residence().monthlyRent
-                  | currency:'KES':'code':'1.0-0' }}
-              </strong>
-  
-            </div>
-  
-          }
-  
-          @if (
-            residence().salePrice === undefined &&
-            residence().monthlyRent === undefined
-          ) {
-  
-            <span class="price-on-request">
-              Pricing upon inquiry
-            </span>
-  
-          }
-  
+          <span class="price-on-request">Pricing to be confirmed</span>
         }
-  
       </div>
-  
+
       <!-- CARD ACTIONS -->
   
       <div class="card-actions">
