@@ -1,0 +1,292 @@
+<section class="preview-page">
+
+    <div class="container">
+  
+      <header class="preview-heading">
+  
+        <span class="eyebrow">
+  
+          Development Preview
+  
+        </span>
+  
+        <h1>
+  
+          Pricing & Availability Cards
+  
+        </h1>
+  
+        <p>
+  
+          Phase 9B component verification.
+  
+          All commercial information is illustrative.
+  
+        </p>
+  
+      </header>
+  
+      <!-- CATALOGUE SUMMARY -->
+  
+      <div class="preview-summary">
+  
+        <div>
+  
+          <strong>{{ summary().totalOffers }}</strong>
+  
+          <span>Total Offers</span>
+  
+        </div>
+  
+        <div>
+  
+          <strong>{{ summary().saleOffers }}</strong>
+  
+          <span>Sale Offers</span>
+  
+        </div>
+  
+        <div>
+  
+          <strong>{{ summary().rentalOffers }}</strong>
+  
+          <span>Rental Offers</span>
+  
+        </div>
+  
+        <div>
+  
+          <strong>{{ validationErrors().length }}</strong>
+  
+          <span>Validation Errors</span>
+  
+        </div>
+  
+      </div>
+  
+      <!-- EVENT FEEDBACK -->
+  
+      @if (selectedOffer()) {
+  
+        <div
+          class="event-feedback"
+          role="status">
+  
+          <div>
+  
+            <strong>Component event</strong>
+  
+            <p>{{ actionMessage() }}</p>
+  
+          </div>
+  
+          <button
+            type="button"
+            (click)="clearSelection()">
+  
+            Dismiss
+  
+          </button>
+  
+        </div>
+  
+      }
+
+      <!-- =========================================
+     PHASE 9C FILTERING PREVIEW
+     ========================================= -->
+
+<section class="preview-section">
+
+    <h2>Interactive Commercial Filtering</h2>
+  
+    <app-pricing-filters
+  
+      [filters]="filterState.filters()"
+  
+      [resultCount]="filterState.resultCount()"
+  
+      [totalOffers]="filterState.totalOffers()"
+  
+      [activeFilterCount]="
+        filterState.activeFilterCount()
+      "
+  
+      idPrefix="preview-pricing"
+  
+      (filtersChanged)="onFiltersChanged($event)"
+  
+      (resetRequested)="onResetFilters()" />
+  
+    <!-- FILTERED RESULTS -->
+  
+    @if (!filterState.validPriceRange()) {
+  
+      <div class="pricing-empty-state">
+  
+        <h3>Review your price range</h3>
+  
+        <p>
+  
+          The minimum price cannot exceed the
+  
+          maximum price.
+  
+        </p>
+  
+      </div>
+  
+    } @else if (filterState.hasResults()) {
+  
+      <div class="pricing-grid filtered-pricing-grid">
+  
+        @for (
+          offer of filterState.filteredOffers();
+          track offer.id
+        ) {
+  
+          <app-pricing-card
+  
+            [offer]="offer"
+  
+            (enquiryRequested)="onEnquire($event)"
+  
+            (residenceRequested)="
+              onViewResidence($event)
+            " />
+  
+        }
+  
+      </div>
+  
+    } @else {
+  
+      <div class="pricing-empty-state">
+  
+        <span class="empty-state-eyebrow">
+  
+          Refine Your Search
+  
+        </span>
+  
+        <h3>No matching residences</h3>
+  
+        <p>
+  
+          We could not find any commercial offers
+  
+          matching your current preferences.
+  
+          Try adjusting your budget or availability
+  
+          filters.
+  
+        </p>
+  
+        <button
+          type="button"
+          class="empty-reset-button"
+          (click)="onResetFilters()">
+  
+          Reset Filters
+  
+        </button>
+  
+      </div>
+  
+    }
+  
+  </section>
+  
+      <!-- SALE CARDS -->
+  
+      <section class="preview-section">
+  
+        <h2>Sale Offers</h2>
+  
+        <div class="pricing-grid">
+  
+          @for (offer of saleOffers(); track offer.id) {
+  
+            <app-pricing-card
+              [offer]="offer"
+              (enquiryRequested)="onEnquire($event)"
+              (residenceRequested)="onViewResidence($event)" />
+  
+          }
+  
+        </div>
+  
+      </section>
+  
+      <!-- RENTAL CARDS -->
+  
+      <section class="preview-section">
+  
+        <h2>Rental Offers</h2>
+  
+        <div class="pricing-grid">
+  
+          @for (offer of rentalOffers(); track offer.id) {
+  
+            <app-pricing-card
+              [offer]="offer"
+              (enquiryRequested)="onEnquire($event)"
+              (residenceRequested)="onViewResidence($event)" />
+  
+          }
+  
+        </div>
+  
+      </section>
+  
+      <!-- COMPACT CARDS -->
+  
+      <section class="preview-section">
+  
+        <h2>Compact Card Variant</h2>
+  
+        <div class="pricing-grid compact-grid">
+  
+          @for (offer of featuredOffers(); track offer.id) {
+  
+            <app-pricing-card
+              [offer]="offer"
+              [compact]="true"
+              [showDescription]="false"
+              [showInventory]="false"
+              (enquiryRequested)="onEnquire($event)" />
+  
+          }
+  
+        </div>
+  
+      </section>
+  
+      <!-- IMAGE-FREE CARDS -->
+  
+      <section class="preview-section">
+  
+        <h2>Image-Free Card Variant</h2>
+  
+        <div class="pricing-grid">
+  
+          @for (
+            offer of rentalOffers().slice(0, 2);
+            track offer.id
+          ) {
+  
+            <app-pricing-card
+              [offer]="offer"
+              [showImage]="false"
+              (enquiryRequested)="onEnquire($event)" />
+  
+          }
+  
+        </div>
+  
+      </section>
+  
+    </div>
+  
+  </section>

@@ -1,0 +1,90 @@
+@use './pricing-hero';
+@use './pricing-commercial';
+@use './pricing-information';
+
+:host {
+  display: block;
+
+  --pricing-green: #142d27;
+  --pricing-gold: #c5a46d;
+  --pricing-dark-gold: #806332;
+  --pricing-ivory: #f7f5f0;
+  --pricing-muted: #646161;
+  --pricing-border: #e5e2d9;
+}
+
+.section-introduction {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  color: var(--pricing-dark-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-introduction h2,
+.faq-introduction h2 {
+  margin: 14px 0 18px;
+  color: var(--pricing-green);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.section-introduction p,
+.faq-introduction p {
+  color: var(--pricing-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.primary-action,
+.summary-action,
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.primary-action {
+  color: #fff;
+  background: var(--pricing-green);
+
+  &:hover {
+    color: var(--pricing-green);
+    background: var(--pricing-gold);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--pricing-dark-gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

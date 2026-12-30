@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { isDevMode } from '@angular/core';
 
 export const routes: Routes = [
 
@@ -91,12 +92,44 @@ export const routes: Routes = [
   },
 
   {
+
     path: 'pricing',
-    title: 'Apartment Pricing | Property Showcase',
+  
     loadComponent: () =>
+  
       import('./features/pricing/pricing')
-        .then(m => m.Pricing)
+  
+        .then(component => component.Pricing),
+  
+    title: 'Pricing & Availability | Property Showcase'
+  
   },
+
+  ...(isDevMode()
+
+  ? [
+
+      {
+
+        path: 'pricing-preview',
+
+        loadComponent: () =>
+
+          import(
+
+            './features/pricing-preview/pricing-preview'
+
+          ).then(m => m.PricingPreview),
+
+        title: 'Pricing Card Preview'
+
+      }
+
+    ]
+
+  : []
+
+),
 
   {
     path: 'inquiries',

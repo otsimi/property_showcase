@@ -1,0 +1,276 @@
+<article
+  class="pricing-card"
+  [class.pricing-card-compact]="compact()"
+  [class.pricing-card-rental]="!isSale()"
+  [class.pricing-card-unavailable]="!enquiryAllowed()">
+
+  <!-- =========================================
+       RESIDENCE IMAGE
+       ========================================= -->
+
+  @if (showImage()) {
+
+    <div class="pricing-card-media">
+
+      @if (hasImage()) {
+
+        <img
+          class="pricing-card-image"
+          [src]="imageSrc()!"
+          [alt]="resolvedImageAlt()"
+          loading="lazy"
+          decoding="async"
+          (error)="onImageError()" />
+
+      } @else {
+
+        <div
+          class="pricing-card-image-fallback"
+          aria-hidden="true">
+
+          <lucide-icon
+            [img]="Building2"
+            [size]="54"
+            [strokeWidth]="1.2" />
+
+          <span>
+            Residence Collection
+          </span>
+
+        </div>
+
+      }
+
+      <!-- TRANSACTION INDICATOR -->
+
+      <span
+        class="transaction-badge"
+        [class.transaction-badge-rental]="!isSale()">
+
+        <lucide-icon
+          [img]="transactionIcon()"
+          [size]="14"
+          aria-hidden="true" />
+
+        {{ transactionLabel() }}
+
+      </span>
+
+      <!-- PREVIEW INDICATOR -->
+
+      @if (offer().isPreview) {
+
+        <span class="preview-badge">
+
+          Design Preview
+
+        </span>
+
+      }
+
+    </div>
+
+  }
+
+  <!-- =========================================
+       CARD CONTENT
+       ========================================= -->
+
+  <div class="pricing-card-content">
+
+    <!-- RESIDENCE INFORMATION -->
+
+    <div class="residence-information">
+
+      <span class="card-eyebrow">
+
+        Residence Collection
+
+      </span>
+
+      @if (!showImage()) {
+
+        <span class="inline-transaction">
+
+          {{ transactionLabel() }}
+
+        </span>
+
+      }
+
+      <h3 class="residence-title">
+
+        {{ offer().title }}
+
+      </h3>
+
+      <div class="residence-meta">
+
+        <lucide-icon
+          [img]="BedDouble"
+          [size]="17"
+          aria-hidden="true" />
+
+        <span>
+
+          {{ bedroomLabel() }}
+
+        </span>
+
+      </div>
+
+      @if (
+        showDescription() &&
+        !compact() &&
+        offer().description
+      ) {
+
+        <p class="residence-description">
+
+          {{ offer().description }}
+
+        </p>
+
+      }
+
+    </div>
+
+    <!-- =======================================
+         PRICING
+         ======================================= -->
+
+    <div class="price-section">
+
+      <span class="price-eyebrow">
+
+        {{ priceEyebrow() }}
+
+      </span>
+
+      <p
+        class="price-value"
+        [class.price-on-request]="isPriceOnRequest()">
+
+        {{ priceLabel() }}
+
+      </p>
+
+      <span class="billing-label">
+
+        {{ billingLabel() }}
+
+      </span>
+
+    </div>
+
+    <!-- =======================================
+         AVAILABILITY
+         ======================================= -->
+
+    <div class="availability-section">
+
+      <span
+        class="availability-indicator"
+        [attr.data-tone]="availabilityTone()">
+
+        <lucide-icon
+          [img]="availabilityIcon()"
+          [size]="16"
+          aria-hidden="true" />
+
+        {{ availabilityLabel() }}
+
+      </span>
+
+      @if (showInventory()) {
+
+        <p class="inventory-label">
+
+          {{ inventoryLabel() }}
+
+        </p>
+
+      }
+
+    </div>
+
+    <!-- =======================================
+         ACTIONS
+         ======================================= -->
+
+    <div class="pricing-card-actions">
+
+      <button
+        type="button"
+        class="enquiry-button"
+        [disabled]="!enquiryAllowed()"
+        [attr.aria-label]="
+          enquiryLabel() +
+          ' — ' +
+          offer().title +
+          ', ' +
+          transactionLabel()
+        "
+        (click)="onEnquire()">
+
+        <span>
+
+          {{ enquiryLabel() }}
+
+        </span>
+
+        @if (enquiryAllowed()) {
+
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="18"
+            aria-hidden="true" />
+
+        }
+
+      </button>
+
+      @if (hasResidenceAction()) {
+
+        <button
+          type="button"
+          class="residence-button"
+          [attr.aria-label]="
+            'View ' + offer().title
+          "
+          (click)="onViewResidence()">
+
+          View Residence
+
+          <lucide-icon
+            [img]="ArrowRight"
+            [size]="16"
+            aria-hidden="true" />
+
+        </button>
+
+      }
+
+    </div>
+
+    <!-- =======================================
+         COMMERCIAL DISCLOSURE
+         ======================================= -->
+
+    <p class="commercial-disclosure">
+
+      @if (offer().isPreview) {
+
+        Illustrative pricing and availability.
+
+      } @else {
+
+        Pricing and availability subject to confirmation.
+
+      }
+
+    </p>
+
+  </div>
+
+</article>

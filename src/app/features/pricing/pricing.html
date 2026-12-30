@@ -1,1 +1,609 @@
-<p>pricing works!</p>
+<!-- =========================================
+     PRICING HERO
+     ========================================= -->
+
+     <section
+     class="pricing-hero"
+     aria-labelledby="pricing-heading">
+   
+     @if (heroImageAvailable()) {
+   
+       <img
+         class="hero-image"
+         [src]="heroImage"
+         alt=""
+         fetchpriority="high"
+         (error)="onHeroImageError()" />
+   
+     }
+   
+     <div class="hero-overlay"></div>
+   
+     <div class="container hero-content">
+   
+       <nav
+         class="pricing-breadcrumb"
+         aria-label="Breadcrumb">
+   
+         <a routerLink="/">Home</a>
+   
+         <lucide-icon
+           [img]="ChevronRight"
+           [size]="14"
+           aria-hidden="true" />
+   
+         <span aria-current="page">
+   
+           Pricing & Availability
+   
+         </span>
+   
+       </nav>
+   
+       <span class="hero-eyebrow">
+   
+         {{ content.hero.eyebrow }}
+   
+       </span>
+   
+       <h1 id="pricing-heading">
+   
+         {{ content.hero.heading }}
+   
+       </h1>
+   
+       <p>
+   
+         {{ content.hero.description }}
+   
+       </p>
+   
+       <button
+         type="button"
+         class="hero-action"
+         (click)="scrollToAvailability()">
+   
+         {{ content.hero.actionLabel }}
+   
+         <lucide-icon
+           [img]="ArrowDown"
+           [size]="18"
+           aria-hidden="true" />
+   
+       </button>
+   
+       @if (previewMode) {
+   
+         <span class="hero-preview-label">
+   
+           Illustrative property imagery
+   
+         </span>
+   
+       }
+   
+     </div>
+   
+   </section>
+   
+   <!-- =========================================
+        TRANSACTION SUMMARY
+        ========================================= -->
+   
+   <section
+     class="commercial-summary section"
+     aria-label="Purchase and rental options">
+   
+     <div class="container">
+   
+       <div class="summary-grid">
+   
+         <!-- SALE -->
+   
+         <article class="summary-card">
+   
+           <div class="summary-icon">
+   
+             <lucide-icon
+               [img]="KeyRound"
+               [size]="28"
+               aria-hidden="true" />
+   
+           </div>
+   
+           <span class="section-eyebrow">
+   
+             {{ content.sale.eyebrow }}
+   
+           </span>
+   
+           <h2>{{ content.sale.heading }}</h2>
+   
+           <p>{{ content.sale.description }}</p>
+   
+           <div class="summary-count">
+   
+             {{ formatOfferCount(saleCount()) }}
+   
+           </div>
+   
+           <button
+             type="button"
+             class="summary-action"
+             (click)="selectTransaction('sale')">
+   
+             {{ content.sale.actionLabel }}
+   
+             <lucide-icon
+               [img]="ArrowUpRight"
+               [size]="17"
+               aria-hidden="true" />
+   
+           </button>
+   
+         </article>
+   
+         <!-- RENTAL -->
+   
+         <article class="summary-card rental-summary">
+   
+           <div class="summary-icon">
+   
+             <lucide-icon
+               [img]="CalendarDays"
+               [size]="28"
+               aria-hidden="true" />
+   
+           </div>
+   
+           <span class="section-eyebrow">
+   
+             {{ content.rental.eyebrow }}
+   
+           </span>
+   
+           <h2>{{ content.rental.heading }}</h2>
+   
+           <p>{{ content.rental.description }}</p>
+   
+           <div class="summary-count">
+   
+             {{ formatOfferCount(rentalCount()) }}
+   
+           </div>
+   
+           <button
+             type="button"
+             class="summary-action"
+             (click)="selectTransaction('rent')">
+   
+             {{ content.rental.actionLabel }}
+   
+             <lucide-icon
+               [img]="ArrowUpRight"
+               [size]="17"
+               aria-hidden="true" />
+   
+           </button>
+   
+         </article>
+   
+       </div>
+   
+     </div>
+   
+   </section>
+   
+   <!-- =========================================
+        PRICING & AVAILABILITY
+        ========================================= -->
+   
+   <section
+     id="commercial-availability"
+     class="section availability-section"
+     aria-labelledby="availability-heading">
+   
+     <div class="container">
+   
+       <header class="section-introduction">
+   
+         <span class="section-eyebrow">
+   
+           {{ content.introduction.eyebrow }}
+   
+         </span>
+   
+         <h2 id="availability-heading">
+   
+           {{ content.introduction.heading }}
+   
+         </h2>
+   
+         <p>
+   
+           {{ content.introduction.description }}
+   
+         </p>
+   
+       </header>
+   
+       <!-- PREVIEW DISCLOSURE -->
+   
+       @if (previewMode) {
+   
+         <aside class="commercial-notice">
+   
+           <lucide-icon
+             [img]="Info"
+             [size]="22"
+             aria-hidden="true" />
+   
+           <div>
+   
+             <strong>Commercial Design Preview</strong>
+   
+             <p>
+   
+               Prices, residence availability and photographs
+   
+               are illustrative and provided for demonstration
+   
+               purposes only. They do not represent confirmed
+   
+               property offers.
+   
+             </p>
+   
+           </div>
+   
+         </aside>
+   
+       }
+   
+       <!-- FILTERS -->
+   
+       <app-pricing-filters
+   
+         [filters]="filterState.filters()"
+   
+         [resultCount]="filterState.resultCount()"
+   
+         [totalOffers]="filterState.totalOffers()"
+   
+         [activeFilterCount]="filterState.activeFilterCount()"
+   
+         idPrefix="pricing-page"
+   
+         (filtersChanged)="onFiltersChanged($event)"
+   
+         (resetRequested)="onResetFilters()" />
+   
+       <!-- RESULTS HEADER -->
+   
+       <div class="results-header">
+   
+         <div>
+   
+           <span class="section-eyebrow">
+   
+             Explore the Collection
+   
+           </span>
+   
+           <h3>{{ resultsHeading() }}</h3>
+   
+         </div>
+   
+         <span class="results-count">
+   
+           {{ formatOfferCount(filterState.resultCount()) }}
+   
+         </span>
+   
+       </div>
+   
+       <!-- INVALID PRICE RANGE -->
+   
+       @if (!filterState.validPriceRange()) {
+   
+         <div class="pricing-empty-state">
+   
+           <lucide-icon
+             [img]="CircleAlert"
+             [size]="42"
+             aria-hidden="true" />
+   
+           <h3>Review your price range.</h3>
+   
+           <p>
+   
+             The minimum price cannot exceed the maximum price.
+   
+             Adjust your budget to continue exploring residences.
+   
+           </p>
+   
+         </div>
+   
+       <!-- FILTERED OFFERS -->
+   
+       } @else if (filterState.hasResults()) {
+   
+         <div class="commercial-grid">
+   
+           @for (
+             offer of filterState.filteredOffers();
+             track offer.id
+           ) {
+   
+             <app-pricing-card
+   
+               [offer]="offer"
+   
+               (enquiryRequested)="onEnquire($event)"
+   
+               (residenceRequested)="onViewResidence($event)" />
+   
+           }
+   
+         </div>
+   
+       <!-- NO COMMERCIAL DATA -->
+   
+       } @else if (totalCommercialOffers() === 0) {
+   
+         <div class="pricing-empty-state">
+   
+           <lucide-icon
+             [img]="Building2"
+             [size]="44"
+             aria-hidden="true" />
+   
+           <h3>Commercial information coming soon.</h3>
+   
+           <p>
+   
+             Contact the property representative to discuss
+   
+             pricing and current residence availability.
+   
+           </p>
+   
+           <a
+             routerLink="/contact"
+             class="primary-action">
+   
+             Make an Enquiry
+   
+             <lucide-icon
+               [img]="ArrowUpRight"
+               [size]="17"
+               aria-hidden="true" />
+   
+           </a>
+   
+         </div>
+   
+       <!-- NO MATCHING OFFERS -->
+   
+       } @else {
+   
+         <div class="pricing-empty-state">
+   
+           <lucide-icon
+             [img]="SearchX"
+             [size]="44"
+             aria-hidden="true" />
+   
+           <h3>No matching residences.</h3>
+   
+           <p>
+   
+             We could not find commercial offers matching
+   
+             your current preferences. Try adjusting your
+   
+             budget or availability filters.
+   
+           </p>
+   
+           @if (filterState.hasActiveFilters()) {
+   
+             <button
+               type="button"
+               class="primary-action"
+               (click)="onResetFilters()">
+   
+               <lucide-icon
+                 [img]="RotateCcw"
+                 [size]="17"
+                 aria-hidden="true" />
+   
+               Reset Filters
+   
+             </button>
+   
+           } @else {
+   
+             <button
+               type="button"
+               class="primary-action"
+               (click)="selectTransaction(
+                 selectedTransaction() === 'sale'
+                   ? 'rent'
+                   : 'sale'
+               )">
+   
+               Explore Other Options
+   
+             </button>
+   
+           }
+   
+         </div>
+   
+       }
+   
+       <!-- COMMERCIAL DISCLOSURE -->
+   
+       <div class="pricing-disclaimer">
+   
+         <lucide-icon
+           [img]="Info"
+           [size]="18"
+           aria-hidden="true" />
+   
+         <p>
+   
+           All commercial information is subject to confirmation.
+   
+           Prices and availability may change. Additional charges,
+   
+           applicable taxes and commercial terms should be confirmed
+   
+           before making any commitment.
+   
+         </p>
+   
+       </div>
+   
+     </div>
+   
+   </section>
+   
+   <!-- =========================================
+        COMMERCIAL GUIDANCE
+        ========================================= -->
+   
+   <section
+     class="section commercial-guidance"
+     aria-labelledby="guidance-heading">
+   
+     <div class="container">
+   
+       <header class="section-introduction">
+   
+         <span class="section-eyebrow">
+   
+           {{ content.guidance.eyebrow }}
+   
+         </span>
+   
+         <h2 id="guidance-heading">
+   
+           {{ content.guidance.heading }}
+   
+         </h2>
+   
+         <p>
+   
+           {{ content.guidance.description }}
+   
+         </p>
+   
+       </header>
+   
+       <div class="guidance-grid">
+   
+         @for (step of guidanceSteps; track step.id) {
+   
+           <article class="guidance-card">
+   
+             <div class="guidance-card-header">
+   
+               <lucide-icon
+                 [img]="getGuidanceIcon(step.icon)"
+                 [size]="30"
+                 aria-hidden="true" />
+   
+               <span>{{ step.number }}</span>
+   
+             </div>
+   
+             <h3>{{ step.heading }}</h3>
+   
+             <p>{{ step.description }}</p>
+   
+           </article>
+   
+         }
+   
+       </div>
+   
+     </div>
+   
+   </section>
+   
+   <!-- =========================================
+        FREQUENTLY ASKED QUESTIONS
+        ========================================= -->
+   
+   <section
+     class="section pricing-faq"
+     aria-labelledby="pricing-faq-heading">
+   
+     <div class="container faq-layout">
+   
+       <header class="faq-introduction">
+   
+         <span class="section-eyebrow">
+   
+           {{ content.faq.eyebrow }}
+   
+         </span>
+   
+         <h2 id="pricing-faq-heading">
+   
+           {{ content.faq.heading }}
+   
+         </h2>
+   
+         <p>{{ content.faq.description }}</p>
+   
+         <a
+           routerLink="/contact"
+           class="summary-action">
+   
+           Have Another Question?
+   
+           <lucide-icon
+             [img]="ArrowUpRight"
+             [size]="17"
+             aria-hidden="true" />
+   
+         </a>
+   
+       </header>
+   
+       <div class="faq-list">
+   
+         @for (faq of faqs; track faq.id) {
+   
+           <details class="faq-item">
+   
+             <summary>
+   
+               <span>{{ faq.question }}</span>
+   
+               <lucide-icon
+                 [img]="Plus"
+                 [size]="21"
+                 aria-hidden="true" />
+   
+             </summary>
+   
+             <div class="faq-answer">
+   
+               <p>{{ faq.answer }}</p>
+   
+             </div>
+   
+           </details>
+   
+         }
+   
+       </div>
+   
+     </div>
+   
+   </section>

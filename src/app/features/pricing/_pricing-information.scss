@@ -1,0 +1,137 @@
+.commercial-guidance {
+    background: #142d27;
+  
+    .section-eyebrow {
+      color: #c5a46d;
+    }
+  
+    .section-introduction h2 {
+      color: #fff;
+    }
+  
+    .section-introduction p {
+      color: #dce5df;
+    }
+  }
+  
+  .guidance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  .guidance-card {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(197, 164, 109, 0.25);
+    border-radius: 6px;
+  
+    h3 {
+      margin: 25px 0 12px;
+      color: #fff;
+      font-size: 1.25rem;
+    }
+  
+    p {
+      margin: 0;
+      color: #dce5df;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+  }
+  
+  .guidance-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #c5a46d;
+  
+    span {
+      font-size: 2.5rem;
+      font-weight: 300;
+      opacity: 0.7;
+    }
+  }
+  
+  .pricing-faq {
+    background: #fff;
+  }
+  
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(35px, 6vw, 85px);
+  }
+  
+  .faq-introduction {
+    .summary-action {
+      margin-top: 12px;
+    }
+  }
+  
+  .faq-list {
+    border-top: 1px solid #e5e2d9;
+  }
+  
+  .faq-item {
+    border-bottom: 1px solid #e5e2d9;
+  
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+      color: #142d27;
+      font-size: 0.95rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+  
+      &::-webkit-details-marker {
+        display: none;
+      }
+  
+      lucide-icon {
+        flex-shrink: 0;
+        color: #806332;
+        transition: transform 200ms ease;
+      }
+    }
+  
+    &[open] summary lucide-icon {
+      transform: rotate(45deg);
+    }
+  }
+  
+  .faq-answer {
+    padding: 0 30px 24px 0;
+  
+    p {
+      margin: 0;
+      color: #646161;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+  }
+  
+  @media (max-width: 991px) {
+    .guidance-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .faq-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  
+  @media (max-width: 575px) {
+    .guidance-card {
+      padding: 24px;
+    }
+  
+    .faq-answer {
+      padding-right: 0;
+    }
+  }
