@@ -176,9 +176,8 @@
       <div class="card-actions">
   
         <a
-          routerLink="/residences"
-          [queryParams]="{ design: residence().id }"
-          class="details-link">
+  [routerLink]="['/residences', residence().id]"
+  class="details-link">
   
           Explore Residence
   

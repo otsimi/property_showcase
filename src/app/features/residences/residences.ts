@@ -21,7 +21,8 @@ import {
   SlidersHorizontal,
   RotateCcw,
   SearchX,
-  Building2
+  Building2,
+  Columns3
 } from 'lucide-angular';
 
 import {
@@ -67,6 +68,7 @@ export class Residences {
   readonly RotateCcw = RotateCcw;
   readonly SearchX = SearchX;
   readonly Building2 = Building2;
+  readonly Columns3 = Columns3;
 
   // =============================================
   // STATE

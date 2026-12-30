@@ -1,0 +1,506 @@
+@if (residence(); as item) {
+
+    <!-- PAGE HEADER -->
+  
+    <section class="detail-header">
+  
+      <div class="container">
+  
+        <nav
+          class="breadcrumbs"
+          aria-label="Breadcrumb">
+  
+          <a routerLink="/">Home</a>
+  
+          <lucide-icon
+            [img]="ChevronRight"
+            [size]="14" />
+  
+          <a routerLink="/residences">
+            Residences
+          </a>
+  
+          <lucide-icon
+            [img]="ChevronRight"
+            [size]="14" />
+  
+          <span aria-current="page">
+            {{ item.name }}
+          </span>
+  
+        </nav>
+  
+        <div class="detail-heading">
+  
+          <div>
+  
+            <span class="eyebrow">
+              The Residence Collection
+            </span>
+  
+            <h1>{{ item.name }}</h1>
+  
+            <p>{{ item.description }}</p>
+  
+          </div>
+  
+          <a
+            routerLink="/residences/compare"
+            [queryParams]="{ ids: item.id }"
+            class="btn btn-outline">
+  
+            <lucide-icon
+              [img]="Columns3"
+              [size]="18" />
+  
+            Compare Residences
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </section>
+  
+    <!-- MAIN RESIDENCE CONTENT -->
+  
+    <section class="section detail-section">
+  
+      <div class="container detail-grid">
+  
+        <div class="detail-main">
+  
+          @if (item.isPreview) {
+  
+            <div class="preview-notice">
+  
+              <lucide-icon
+                [img]="Building2"
+                [size]="22" />
+  
+              <p>
+                Illustrative residence concept.
+                Final specifications, pricing and
+                availability are subject to confirmation.
+              </p>
+  
+            </div>
+  
+          }
+  
+          <!-- GALLERY -->
+  
+          <app-residence-gallery
+            [images]="gallery()"
+            [residenceName]="item.name" />
+  
+          <!-- SPECIFICATIONS -->
+  
+          <div class="specifications-grid">
+  
+            <div class="specification">
+  
+              <lucide-icon
+                [img]="BedDouble"
+                [size]="28" />
+  
+              <span>Bedrooms</span>
+  
+              <strong>{{ item.bedrooms }}</strong>
+  
+            </div>
+  
+            <div class="specification">
+  
+              <lucide-icon
+                [img]="Bath"
+                [size]="28" />
+  
+              <span>Bathrooms</span>
+  
+              <strong>
+                {{ item.bathrooms ?? 'To be confirmed' }}
+              </strong>
+  
+            </div>
+  
+            <div class="specification">
+  
+              <lucide-icon
+                [img]="Maximize"
+                [size]="28" />
+  
+              <span>Floor Area</span>
+  
+              <strong>
+  
+                @if (item.floorArea !== undefined) {
+  
+                  {{ item.floorArea }} m²
+  
+                } @else {
+  
+                  To be confirmed
+  
+                }
+  
+              </strong>
+  
+            </div>
+  
+            <div class="specification">
+  
+              <lucide-icon
+                [img]="Car"
+                [size]="28" />
+  
+              <span>Parking</span>
+  
+              <strong>
+                {{ item.parkingSpaces ?? 'To be confirmed' }}
+              </strong>
+  
+            </div>
+  
+          </div>
+  
+          <!-- DESCRIPTION -->
+  
+          <div class="content-section">
+  
+            <span class="eyebrow">
+              Discover the Residence
+            </span>
+  
+            <h2>
+              Designed around your lifestyle.
+            </h2>
+  
+            <p>
+              {{ item.longDescription || item.description }}
+            </p>
+  
+          </div>
+  
+          <!-- RESIDENCE FEATURES -->
+  
+          <div class="content-section">
+  
+            <h2>Residence Features</h2>
+  
+            @if (item.features?.length) {
+  
+              <ul class="features-grid">
+  
+                @for (
+                  feature of item.features;
+                  track $index
+                ) {
+  
+                  <li>
+  
+                    <lucide-icon
+                      [img]="Check"
+                      [size]="18" />
+  
+                    {{ feature }}
+  
+                  </li>
+  
+                }
+  
+              </ul>
+  
+            } @else {
+  
+              <p>
+                Confirmed residence features and
+                interior specifications will be
+                published soon.
+              </p>
+  
+            }
+  
+          </div>
+  
+          <!-- FLOOR PLAN -->
+  
+          <div class="content-section">
+  
+            <span class="eyebrow">
+              Explore the Layout
+            </span>
+  
+            <h2>Floor Plan</h2>
+  
+            <div class="floor-plan">
+  
+              @if (
+                item.floorPlan?.image &&
+                !floorPlanFailed()
+              ) {
+  
+                <img
+                  [src]="item.floorPlan?.image"
+                  [alt]="item.floorPlan?.title || item.name"
+                  loading="lazy"
+                  (error)="onFloorPlanError()">
+  
+              } @else {
+  
+                <div class="floor-plan-placeholder">
+  
+                  <lucide-icon
+                    [img]="DraftingCompass"
+                    [size]="56"
+                    [strokeWidth]="1" />
+  
+                  <strong>Floor plan coming soon</strong>
+  
+                  <p>
+                    Architectural drawings will be
+                    published once available.
+                  </p>
+  
+                </div>
+  
+              }
+  
+            </div>
+  
+            @if (item.floorPlan?.documentUrl; as url) {
+  
+              <a
+                [href]="url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline download-button">
+  
+                <lucide-icon
+                  [img]="Download"
+                  [size]="18" />
+  
+                View Floor Plan PDF
+  
+              </a>
+  
+            }
+  
+          </div>
+  
+        </div>
+  
+        <!-- PRICING SIDEBAR -->
+  
+        <aside class="detail-sidebar">
+  
+          <div class="pricing-panel">
+  
+            <span class="eyebrow">
+              Your Next Home
+            </span>
+  
+            <h2>Residence Information</h2>
+  
+            <div class="availability-label">
+  
+              @if (item.isPreview) {
+  
+                Design Preview
+  
+              } @else {
+  
+                {{ availabilityLabels[item.availability] }}
+  
+              }
+  
+            </div>
+  
+            <div class="price-block">
+  
+              <span>Purchase Price</span>
+  
+              <strong>
+  
+                @if (
+                  !item.isPreview &&
+                  item.salePrice !== undefined
+                ) {
+  
+                  {{ item.salePrice
+                    | currency:'KES':'code':'1.0-0' }}
+  
+                } @else {
+  
+                  To be confirmed
+  
+                }
+  
+              </strong>
+  
+            </div>
+  
+            <div class="price-block">
+  
+              <span>Monthly Rent</span>
+  
+              <strong>
+  
+                @if (
+                  !item.isPreview &&
+                  item.monthlyRent !== undefined
+                ) {
+  
+                  {{ item.monthlyRent
+                    | currency:'KES':'code':'1.0-0' }}
+  
+                } @else {
+  
+                  To be confirmed
+  
+                }
+  
+              </strong>
+  
+            </div>
+  
+            @if (!item.isPreview) {
+  
+              <a
+                routerLink="/inquiries"
+                [queryParams]="{
+                  residence: item.id
+                }"
+                class="btn btn-primary">
+  
+                Check Availability
+  
+                <lucide-icon
+                  [img]="ArrowUpRight"
+                  [size]="18" />
+  
+              </a>
+  
+              <a
+                routerLink="/book-viewing"
+                [queryParams]="{
+                  residence: item.id
+                }"
+                class="btn btn-outline">
+  
+                <lucide-icon
+                  [img]="CalendarDays"
+                  [size]="18" />
+  
+                Book a Viewing
+  
+              </a>
+  
+            } @else {
+  
+              <p class="preview-message">
+                Residence-specific inquiries and
+                viewing bookings will be enabled
+                once property details are confirmed.
+              </p>
+  
+            }
+  
+            <p class="pricing-note">
+              Pricing and availability are subject
+              to confirmation.
+            </p>
+  
+          </div>
+  
+        </aside>
+  
+      </div>
+  
+    </section>
+  
+    <!-- RELATED RESIDENCES -->
+  
+    @if (relatedResidences().length) {
+  
+      <section class="section related-section">
+  
+        <div class="container">
+  
+          <span class="eyebrow">
+            Explore More
+          </span>
+  
+          <h2>Other Residences</h2>
+  
+          <div class="related-grid">
+  
+            @for (
+              residence of relatedResidences();
+              track residence.id
+            ) {
+  
+              <app-residence-card
+                [residence]="residence" />
+  
+            }
+  
+          </div>
+  
+          <a
+            routerLink="/residences"
+            class="btn btn-primary back-button">
+  
+            <lucide-icon
+              [img]="ArrowLeft"
+              [size]="18" />
+  
+            View All Residences
+  
+          </a>
+  
+        </div>
+  
+      </section>
+  
+    }
+  
+  } @else {
+  
+    <!-- INVALID RESIDENCE -->
+  
+    <section class="section not-found">
+  
+      <div class="container">
+  
+        <lucide-icon
+          [img]="Building2"
+          [size]="64"
+          [strokeWidth]="1" />
+  
+        <h1>Residence not found.</h1>
+  
+        <p>
+          The residence you are looking for
+          may no longer be available.
+        </p>
+  
+        <a
+          routerLink="/residences"
+          class="btn btn-primary">
+  
+          <lucide-icon
+            [img]="ArrowLeft"
+            [size]="18" />
+  
+          Explore Residences
+  
+        </a>
+  
+      </div>
+  
+    </section>
+  
+  }
+  

@@ -1,0 +1,144 @@
+:host {
+    display: block;
+    min-width: 0;
+  }
+  
+  .main-image {
+    position: relative;
+    overflow: hidden;
+  
+    aspect-ratio: 4 / 3;
+  
+    background: #d9ded2;
+  
+    > img {
+      display: block;
+  
+      width: 100%;
+      height: 100%;
+  
+      object-fit: cover;
+    }
+  }
+  
+  .image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  
+    width: 100%;
+    height: 100%;
+  
+    background: linear-gradient(
+      145deg,
+      #e8e4da,
+      #c8d2c9
+    );
+  
+    color: var(--color-primary);
+  
+    span {
+      padding-inline: 12px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .gallery-control {
+    position: absolute;
+    top: 50%;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 44px;
+    height: 44px;
+  
+    transform: translateY(-50%);
+  
+    border: 0;
+    border-radius: 50%;
+  
+    background: var(--color-white);
+    color: var(--color-primary);
+  
+    cursor: pointer;
+  
+    &:hover {
+      background: var(--color-accent);
+    }
+  }
+  
+  .previous {
+    left: 16px;
+  }
+  
+  .next {
+    right: 16px;
+  }
+  
+  .image-counter {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+  
+    padding: 8px 14px;
+  
+    background: rgb(20 45 39 / 85%);
+    color: white;
+  
+    font-size: 0.75rem;
+  }
+  
+  .thumbnails {
+    display: flex;
+    gap: 12px;
+  
+    margin-top: 14px;
+    padding-bottom: 5px;
+  
+    overflow-x: auto;
+  }
+  
+  .thumbnail {
+    display: grid;
+    place-items: center;
+  
+    flex: 0 0 100px;
+    aspect-ratio: 4 / 3;
+  
+    padding: 0;
+    overflow: hidden;
+  
+    background: #d9ded2;
+    border: 2px solid transparent;
+  
+    color: var(--color-primary);
+    cursor: pointer;
+  
+    &.active {
+      border-color: var(--color-accent-dark);
+    }
+  
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  @media (max-width: 575px) {
+  
+    .thumbnail {
+      flex-basis: 76px;
+    }
+  
+    .gallery-control {
+      width: 36px;
+      height: 36px;
+    }
+  
+  }
+  

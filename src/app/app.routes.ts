@@ -17,14 +17,33 @@ export const routes: Routes = [
       import('./features/about/about').then(m => m.About)
   },
 
-  {
-    path: 'residences',
-    title: 'Explore Residences | Property Showcase',
-    loadComponent: () =>
-      import('./features/residences/residences')
-        .then(m => m.Residences)
-  },
+  
+{
+  path: 'residences',
+  pathMatch: 'full',
+  loadComponent: () =>
+    import('./features/residences/residences')
+      .then(m => m.Residences),
+  title: 'Residences | Property Showcase'
+},
 
+{
+  path: 'residences/compare',
+  loadComponent: () =>
+    import(
+      './features/residences/residence-comparison/residence-comparison'
+    ).then(m => m.ResidenceComparison),
+  title: 'Compare Residences | Property Showcase'
+},
+
+{
+  path: 'residences/:id',
+  loadComponent: () =>
+    import(
+      './features/residences/residence-detail/residence-detail'
+    ).then(m => m.ResidenceDetail),
+  title: 'Residence Details | Property Showcase'
+},
   {
     path: 'residences/:slug',
     title: 'Apartment Details | Property Showcase',

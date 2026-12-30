@@ -1,0 +1,425 @@
+<section class="comparison-hero">
+
+    <div class="container">
+  
+      <a
+        routerLink="/residences"
+        class="back-link">
+  
+        <lucide-icon
+          [img]="ArrowLeft"
+          [size]="17" />
+  
+        Back to Residences
+  
+      </a>
+  
+      <span class="eyebrow">
+        Make an Informed Choice
+      </span>
+  
+      <h1>Compare residences.</h1>
+  
+      <p>
+        Explore apartment specifications
+        side by side and discover the residence
+        that best suits your lifestyle.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  <section class="section comparison-section">
+  
+    <div class="container">
+  
+      <!-- SELECTION PANEL -->
+  
+      <div class="selection-panel">
+  
+        <div class="selection-header">
+  
+          <h2>Select Residences</h2>
+  
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearSelection()">
+  
+            Clear Selection
+  
+          </button>
+  
+        </div>
+  
+        <p>
+          Select up to {{ maxSelections }}
+          residences for comparison.
+        </p>
+  
+        <div class="selection-grid">
+  
+          @for (item of residences(); track item.id) {
+  
+            <label
+              class="selection-option"
+              [class.selected]="
+                selectedIds().includes(item.id)
+              ">
+  
+              <input
+                type="checkbox"
+                [checked]="selectedIds().includes(item.id)"
+                [disabled]="
+                  selectedIds().length >= maxSelections &&
+                  !selectedIds().includes(item.id)
+                "
+                (change)="toggleResidence(item.id)">
+  
+              <lucide-icon
+                [img]="Building2"
+                [size]="24" />
+  
+              <span>{{ item.name }}</span>
+  
+            </label>
+  
+          }
+  
+        </div>
+  
+        <p class="selection-count" aria-live="polite">
+  
+          {{ selectedIds().length }}
+          of {{ maxSelections }} selected
+  
+        </p>
+  
+      </div>
+  
+      <!-- COMPARISON TABLE -->
+  
+      @if (selectedResidences().length) {
+  
+        <div class="table-wrapper">
+  
+          <table class="comparison-table">
+  
+            <thead>
+  
+              <tr>
+  
+                <th scope="col">Specifications</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <th scope="col">
+  
+                    <div class="residence-heading">
+  
+                      <lucide-icon
+                        [img]="Building2"
+                        [size]="32"
+                        [strokeWidth]="1" />
+  
+                      <strong>{{ item.name }}</strong>
+  
+                      @if (item.isPreview) {
+  
+                        <small>Design Preview</small>
+  
+                      }
+  
+                      <button
+                        type="button"
+                        class="remove-button"
+                        [attr.aria-label]="
+                          'Remove ' + item.name
+                        "
+                        (click)="toggleResidence(item.id)">
+  
+                        <lucide-icon
+                          [img]="X"
+                          [size]="16" />
+  
+                      </button>
+  
+                    </div>
+  
+                  </th>
+  
+                }
+  
+              </tr>
+  
+            </thead>
+  
+            <tbody>
+  
+              <tr>
+  
+                <th scope="row">Bedrooms</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>{{ item.bedrooms }}</td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Bathrooms</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>{{ item.bathrooms ?? 'TBC' }}</td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Floor Area</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+                    {{ item.floorArea !== undefined
+                      ? item.floorArea + ' m²'
+                      : 'TBC' }}
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Parking Spaces</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+                    {{ item.parkingSpaces ?? 'TBC' }}
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Balcony</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+                    {{ item.balcony === undefined
+                      ? 'TBC'
+                      : item.balcony ? 'Yes' : 'No' }}
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Furnished</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+                    {{ item.furnished === undefined
+                      ? 'TBC'
+                      : item.furnished ? 'Yes' : 'No' }}
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Purchase Price</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+  
+                    @if (
+                      !item.isPreview &&
+                      item.salePrice !== undefined
+                    ) {
+  
+                      {{ item.salePrice
+                        | currency:'KES':'code':'1.0-0' }}
+  
+                    } @else {
+  
+                      TBC
+  
+                    }
+  
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Monthly Rent</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+  
+                    @if (
+                      !item.isPreview &&
+                      item.monthlyRent !== undefined
+                    ) {
+  
+                      {{ item.monthlyRent
+                        | currency:'KES':'code':'1.0-0' }}
+  
+                    } @else {
+  
+                      TBC
+  
+                    }
+  
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Availability</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+  
+                    @if (item.isPreview) {
+  
+                      Design Preview
+  
+                    } @else {
+  
+                      {{ item.availability === 'on-request'
+                        ? 'Inquire for Availability'
+                        : item.availability }}
+  
+                    }
+  
+                  </td>
+  
+                }
+  
+              </tr>
+  
+              <tr>
+  
+                <th scope="row">Explore</th>
+  
+                @for (
+                  item of selectedResidences();
+                  track item.id
+                ) {
+  
+                  <td>
+  
+                    <a
+                      [routerLink]="[
+                        '/residences',
+                        item.id
+                      ]"
+                      class="details-link">
+  
+                      View Details
+  
+                      <lucide-icon
+                        [img]="ArrowUpRight"
+                        [size]="15" />
+  
+                    </a>
+  
+                  </td>
+  
+                }
+  
+              </tr>
+  
+            </tbody>
+  
+          </table>
+  
+        </div>
+  
+        <p class="comparison-note">
+          TBC — To be confirmed.
+          Specifications, prices and availability
+          are subject to confirmation.
+        </p>
+  
+      } @else {
+  
+        <div class="empty-state">
+  
+          <lucide-icon
+            [img]="Columns3"
+            [size]="56"
+            [strokeWidth]="1" />
+  
+          <h2>No residences selected.</h2>
+  
+          <p>
+            Select residence designs above
+            to start comparing.
+          </p>
+  
+        </div>
+  
+      }
+  
+    </div>
+  
+  </section>
+  

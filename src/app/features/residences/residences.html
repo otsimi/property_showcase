@@ -301,22 +301,39 @@
   
       <!-- RESULTS SUMMARY -->
   
-      <div
-        class="results-summary"
-        aria-live="polite">
+      
+<div class="results-summary">
+
+    <p aria-live="polite">
   
-        <p>
+      Showing
+      <strong>{{ resultCount() }}</strong>
+      of {{ totalResidences() }}
   
-          Showing
-          <strong>{{ resultCount() }}</strong>
-          of {{ totalResidences() }}
-          {{ previewMode
-            ? 'residence designs'
-            : 'residences' }}
+      {{ previewMode
+        ? 'residence designs'
+        : 'residences' }}
   
-        </p>
+    </p>
   
-      </div>
+    @if (totalResidences() > 1) {
+  
+      <a
+        routerLink="/residences/compare"
+        class="compare-link">
+  
+        <lucide-icon
+          [img]="Columns3"
+          [size]="18" />
+  
+        Compare Residences
+  
+      </a>
+  
+    }
+  
+  </div>
+  
   
       <!-- RESIDENCE GRID -->
   
