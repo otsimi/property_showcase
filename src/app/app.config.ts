@@ -1,3 +1,4 @@
+import { provideHttpClient as provideLeadHttpClient, withFetch as withLeadFetch } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter,  withInMemoryScrolling } from '@angular/router';
 
@@ -6,6 +7,7 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideLeadHttpClient(withLeadFetch()),
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,

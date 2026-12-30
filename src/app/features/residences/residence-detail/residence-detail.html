@@ -375,17 +375,16 @@
               </a>
             }
 
-            @if (!item.isPreview) {
-              <a
+            <a
                 routerLink="/book-viewing"
                 [queryParams]="{ residence: item.id }"
                 class="btn btn-outline">
                 <lucide-icon [img]="CalendarDays" [size]="18" aria-hidden="true" />
                 Book a Viewing
               </a>
-            } @else {
+            @if (item.isPreview) {
               <p class="preview-message">
-                Viewing bookings will be enabled once property details are confirmed.
+                Viewing requests are illustrative until property details and appointments are confirmed.
               </p>
             }
 

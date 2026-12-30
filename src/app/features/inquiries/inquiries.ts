@@ -38,16 +38,22 @@ const previewCovers: Readonly<Record<ResidenceType, string>> = {
   'three-bedroom': DEMO_IMAGES.residences.threeBedroom.cover
 };
 
+import { LeadSubmissionFlow } from '../../core/services/lead-submission-flow';
+import { sameLeadFormValue } from '../../core/utils/lead-submission.utils';
+import { LeadSubmissionPanel } from '../../shared/components/lead-submission-panel/lead-submission-panel';
+
 @Component({
   selector: 'app-inquiries',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, LucideAngularModule],
+  providers: [LeadSubmissionFlow],
+  imports: [RouterLink, ReactiveFormsModule, LucideAngularModule, LeadSubmissionPanel],
   templateUrl: './inquiries.html',
   styleUrl: './inquiries.scss'
 })
 export class Inquiries {
   private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder).nonNullable;
+  readonly submission = inject(LeadSubmissionFlow);
   private readonly leadContext = inject(LeadContextService);
   private readonly catalogue = inject(PricingCatalogue);
   private readonly residences = inject(ResidenceCatalogue);
@@ -180,6 +186,15 @@ export class Inquiries {
   readonly attempted = signal(false);
   readonly reviewed = signal(false);
 
+  private formSnapshot = this.form.getRawValue();
+
+  private syncFormState(): boolean {
+    const next = this.form.getRawValue();
+    if (sameLeadFormValue(this.formSnapshot, next)) return false;
+    this.formSnapshot = next;
+    return true;
+  }
+
   constructor() {
     // Reinitialize preference fields when the selected route context changes.
     // Keep personal form fields in memory while switching offers.
@@ -189,13 +204,19 @@ export class Inquiries {
         residence: context.residenceId ?? context.residenceType ?? '',
         transaction: context.transactionType ?? ''
       }, { emitEvent: false });
-      untracked(() => this.syncPreference());
+      untracked(() => {
+        this.syncPreference();
+        this.syncFormState();
+        this.submission.reset();
+      });
       this.attempted.set(false);
       this.issues.set([]);
       this.reviewed.set(false);
     });
 
     this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      if (!this.syncFormState()) return;
+      this.submission.reset();
       this.syncPreference();
       this.reviewed.set(false);
       if (this.attempted()) {
@@ -239,15 +260,28 @@ export class Inquiries {
   }
 
   onReview(): void {
+    if (this.submission.busy() || this.submission.completed()) return;
     this.attempted.set(true);
     const result = validateLeadDraft(this.createDraft());
     this.issues.set(result.issues);
 
-    // No persistence, network request or delivery confirmation in Phase 10B.
     this.reviewed.set(result.valid);
   }
 
+  onSubmit(): void {
+    if (!this.reviewed() || this.submission.busy() || this.submission.completed()) return;
+    this.syncPreference();
+    const draft = this.createDraft();
+    const result = validateLeadDraft(draft);
+    this.issues.set(result.issues);
+    this.reviewed.set(result.valid);
+    if (result.valid) this.submission.submit(draft);
+  }
+
   resetDetails(): void {
+    if (this.submission.busy()) return;
+    this.submission.reset();
+
     const context = this.context();
     this.form.reset({
       residence: context.residenceId ?? context.residenceType ?? '',
@@ -261,6 +295,7 @@ export class Inquiries {
     }, { emitEvent: false });
 
     this.syncPreference();
+    this.syncFormState();
     this.attempted.set(false);
     this.issues.set([]);
     this.reviewed.set(false);

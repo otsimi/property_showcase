@@ -94,3 +94,5 @@ legend {
   .form-grid { grid-template-columns: minmax(0,1fr); }
   .form-actions { flex-direction: column; .btn { width: 100%; justify-content: center; } }
 }
+
+.submission-fields { display: grid; gap: 24px; min-width: 0; }

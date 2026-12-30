@@ -45,4 +45,27 @@ describe('Contact', () => {
     expect(page.form.controls.fullName.value).toBe('');
     expect(page.form.controls.consentToContact.value).toBe(false);
   });
+
+  it('completes the reviewed demo request without sending data and clears state on edit', async () => {
+    const fixture = TestBed.createComponent(Contact);
+    const page = fixture.componentInstance;
+    fixture.detectChanges();
+    page.form.patchValue({
+      fullName: 'Test Visitor',
+      email: 'visitor@example.com',
+      message: 'General question',
+      consentToContact: true
+    });
+    page.onReview();
+    fixture.detectChanges();
+    expect(page.issues()).toEqual([]);
+    expect(page.reviewed()).toBe(true);
+    page.onSubmit();
+    fixture.detectChanges();
+    expect(page.submission.state().status).toBe('preview');
+    expect(fixture.nativeElement.textContent).toContain('Demonstration complete.');
+    page.form.controls.fullName.setValue('Changed Visitor');
+    expect(page.submission.state().status).toBe('idle');
+    expect(page.reviewed()).toBe(false);
+  });
 });

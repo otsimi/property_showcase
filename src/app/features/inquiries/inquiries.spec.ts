@@ -150,4 +150,25 @@ describe('Inquiries', () => {
     expect(page.form.controls.residence.value).toBe(residence.id);
     expect(page.context().offerId).toBe(sale.id);
   });
+
+  it('completes the reviewed demo request without sending data and clears state on edit', async () => {
+    const page = await harness.navigateByUrl('/inquiries?residence=one-bedroom', Inquiries);
+    page.form.patchValue({
+      fullName: 'Test Visitor',
+      email: 'visitor@example.com',
+      
+      consentToContact: true
+    });
+    page.onReview();
+    harness.detectChanges();
+    expect(page.issues()).toEqual([]);
+    expect(page.reviewed()).toBe(true);
+    page.onSubmit();
+    harness.detectChanges();
+    expect(page.submission.state().status).toBe('preview');
+    expect(harness.routeNativeElement?.textContent).toContain('Demonstration complete.');
+    page.form.controls.fullName.setValue('Changed Visitor');
+    expect(page.submission.state().status).toBe('idle');
+    expect(page.reviewed()).toBe(false);
+  });
 });

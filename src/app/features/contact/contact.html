@@ -13,13 +13,20 @@
 
 <section class="section inquiry-section" aria-label="Contact the property team">
   <div class="container">
-    <p class="demo-notice">Demonstration form. No information will be sent or stored.</p>
+    @if (submission.mode === 'preview') {
+      <p class="demo-notice">Demonstration mode. No request will be sent or stored.</p>
+    } @else if (submission.mode === 'disabled') {
+      <p class="demo-notice">Online submission is not enabled.</p>
+    } @else {
+      <p class="demo-notice">Review your details before sending your request to the property team.</p>
+    }
     <div class="inquiry-grid">
       <form
         class="inquiry-panel"
         [formGroup]="form"
         (ngSubmit)="onReview()"
         novalidate>
+        <fieldset class="submission-fields" [disabled]="submission.busy()">
 
         <fieldset>
           <legend>Your contact details</legend>
@@ -129,25 +136,29 @@
           <p class="field-error" role="alert">Please correct the highlighted fields before continuing.</p>
         }
 
-        @if (reviewed()) {
+        @if (reviewed() && submission.state().status === 'idle') {
           <div class="review-notice" role="status">
             <lucide-icon [img]="CheckCircle" [size]="24" aria-hidden="true" />
             <div>
               <strong>Contact details and message are valid.</strong>
-              <p>Submission is not enabled yet. No request has been sent.</p>
+              <p>Your details are ready for review. No request has been sent.</p>
             </div>
           </div>
         }
 
         <div class="form-actions">
-          <button class="btn btn-primary" type="submit">
+          <button class="btn btn-primary" type="submit" [disabled]="submission.busy() || submission.completed()">
             Review Message
             <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
           </button>
-          <button class="btn btn-outline" type="button" (click)="resetDetails()">
+          <button class="btn btn-outline" type="button" [disabled]="submission.busy()" (click)="resetDetails()">
             Clear Details
           </button>
         </div>
+        @if (reviewed()) {
+          <app-lead-submission-panel (submissionRequested)="onSubmit()" />
+        }
+        </fieldset>
       </form>
 
       <aside class="inquiry-aside" aria-label="Contact information and next steps">

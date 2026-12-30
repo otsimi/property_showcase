@@ -1,1 +1,289 @@
-<p>book-viewing works!</p>
+<section class="viewing-hero" aria-labelledby="viewing-heading">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <lucide-icon [img]="ChevronRight" [size]="14" aria-hidden="true" />
+      <span aria-current="page">Book a Viewing</span>
+    </nav>
+    <span class="eyebrow">Visit the property</span>
+    <h1 id="viewing-heading">Step inside your next home.</h1>
+    <p>Tell us which residence interests you and when you would prefer to visit {{ property.identity.name }}.</p>
+  </div>
+</section>
+
+<section class="section viewing-section" aria-label="Property viewing request">
+  <div class="container">
+    @if (submission.mode === 'preview') {
+      <p class="demo-notice">Demonstration mode. No request will be sent or stored.</p>
+    } @else if (submission.mode === 'disabled') {
+      <p class="demo-notice">Online submission is not enabled.</p>
+    } @else {
+      <p class="demo-notice">Review your details before sending your request to the property team.</p>
+    }
+    @if (resolution().issues.length) {
+      <div class="context-notice" role="status">
+        @for (issue of resolution().issues; track $index) {
+          <p>{{ issue.message }}</p>
+        }
+      </div>
+    }
+    <div class="viewing-grid">
+      <form
+        class="viewing-panel"
+        [formGroup]="form"
+        (ngSubmit)="onReview()"
+        novalidate>
+        <fieldset class="submission-fields" [disabled]="submission.busy()">
+
+        <fieldset>
+          <legend>Plan your visit</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="viewing-residence">Residence of interest</label>
+              <select id="viewing-residence" formControlName="residence">
+                <option value="">Any residence / undecided</option>
+                @for (option of residenceOptions(); track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="viewing-purpose">I'm interested in</label>
+              <select id="viewing-purpose" formControlName="transaction">
+                <option value="">Buying or renting</option>
+                <option value="sale">Buying a residence</option>
+                <option value="rent">Renting a residence</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="viewing-date">Preferred date *</label>
+              <input id="viewing-date" type="date" formControlName="preferredDate"
+                [attr.min]="minDate() || null" required
+                (focus)="onDateFocus()"
+                [attr.aria-invalid]="fieldError('preferredDate') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('preferredDate') ? 'viewing-date-note viewing-date-error' : 'viewing-date-note'">
+              <span class="field-hint" id="viewing-date-note">Today or a later date (your local calendar).</span>
+              @if (fieldError('preferredDate'); as error) {
+                <span class="field-error" id="viewing-date-error">{{ error }}</span>
+              }
+            </div>
+            <div class="field">
+              <label for="viewing-time">Preferred time of day *</label>
+              <select id="viewing-time" formControlName="preferredTime" required
+                [attr.aria-invalid]="fieldError('preferredTime') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('preferredTime') ? 'viewing-time-error' : null">
+                @for (option of timeOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+              @if (fieldError('preferredTime'); as error) {
+                <span class="field-error" id="viewing-time-error">{{ error }}</span>
+              }
+            </div>
+          </div>
+          <p class="field-hint visit-hint">Your preferred date and time are not confirmed appointment slots.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your contact details</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="viewing-name">Full name *</label>
+              <input
+                id="viewing-name"
+                type="text"
+                autocomplete="name"
+                formControlName="fullName"
+                [attr.maxlength]="limits.nameMax"
+                required
+                [attr.aria-invalid]="fieldError('fullName') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('fullName') ? 'viewing-name-error' : null">
+              @if (fieldError('fullName'); as error) {
+                <span class="field-error" id="viewing-name-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="viewing-email">
+                Email address
+                @if (formValue().preferredMethod === 'email') { * }
+              </label>
+              <input
+                id="viewing-email"
+                type="email"
+                autocomplete="email"
+                formControlName="email"
+                [attr.maxlength]="limits.emailMax"
+                [required]="formValue().preferredMethod === 'email'"
+                [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('email') ? 'viewing-email-error' : null">
+              @if (fieldError('email'); as error) {
+                <span class="field-error" id="viewing-email-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="viewing-phone">
+                Telephone number
+                @if (formValue().preferredMethod === 'phone') { * }
+              </label>
+              <input
+                id="viewing-phone"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+                placeholder="+254..."
+                [required]="formValue().preferredMethod === 'phone'"
+                [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('phone') ? 'viewing-phone-error' : null">
+              @if (fieldError('phone'); as error) {
+                <span class="field-error" id="viewing-phone-error">{{ error }}</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <div class="viewing-options">
+            @for (option of contactOptions; track option.value) {
+              <label class="radio-option">
+                <input type="radio" formControlName="preferredMethod" [value]="option.value">
+                {{ option.label }}
+              </label>
+            }
+          </div>
+          @if (fieldError('preferredMethod'); as error) {
+            <span class="field-error">{{ error }}</span>
+          }
+        </fieldset>
+
+        <div class="field">
+          <label for="viewing-message">Additional information (optional)</label>
+          <textarea
+            id="viewing-message"
+            rows="4"
+            formControlName="message"
+            [attr.maxlength]="limits.messageMax"
+            placeholder="Access requirements, additional questions, or preferred visit details..."
+            [attr.aria-invalid]="fieldError('message') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('message') ? 'viewing-message-error' : null"></textarea>
+          @if (fieldError('message'); as error) {
+            <span class="field-error" id="viewing-message-error">{{ error }}</span>
+          }
+        </div>
+
+        <div class="consent-field">
+          <label class="consent-option">
+            <input
+              type="checkbox"
+              formControlName="consentToContact"
+              required
+              [attr.aria-describedby]="fieldError('consentToContact') ? 'viewing-consent-error' : null"
+              [attr.aria-invalid]="fieldError('consentToContact') ? 'true' : null">
+            <span>I agree to being contacted about this viewing request.</span>
+          </label>
+          @if (fieldError('consentToContact'); as error) {
+            <span class="field-error" id="viewing-consent-error">{{ error }}</span>
+          }
+        </div>
+
+        @if (attempted() && issues().length) {
+          <p class="field-error" role="alert">Please correct the highlighted fields before continuing.</p>
+        }
+
+        @if (reviewed() && submission.state().status === 'idle') {
+          <div class="review-notice" role="status">
+            <lucide-icon [img]="CheckCircle" [size]="24" aria-hidden="true" />
+            <div>
+              <strong>Viewing request details are valid.</strong>
+              <p>No request has been sent and no appointment has been confirmed.</p>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="submission.busy() || submission.completed()">
+            Review Viewing Request
+            <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+          </button>
+          <button class="btn btn-outline" type="button" [disabled]="submission.busy()" (click)="resetDetails()">
+            Clear Details
+          </button>
+        </div>
+        @if (reviewed()) {
+          <app-lead-submission-panel [viewing]="true" (submissionRequested)="onSubmit()" />
+        }
+        </fieldset>
+      </form>
+
+      <aside class="viewing-aside" aria-label="Visit preference summary">
+        <div class="context-card">
+          @if (selectedImage() && !imageFailed()) {
+            <img class="context-image" [src]="selectedImage()"
+              [alt]="context().isPreview ? 'Illustrative property imagery' : residenceLabel()"
+              loading="lazy" decoding="async" (error)="onImageError()">
+          } @else {
+            <div class="context-placeholder">
+              <lucide-icon [img]="Building2" [size]="44" [strokeWidth]="1" aria-hidden="true" />
+            </div>
+          }
+          @if (context().isPreview) {
+            <p class="small-note">Illustrative property design and imagery</p>
+          }
+
+          <h2>Your viewing preferences</h2>
+          <dl class="visit-summary">
+            <div>
+              <dt><lucide-icon [img]="Building2" [size]="18" aria-hidden="true" /> Residence</dt>
+              <dd>{{ residenceLabel() }}</dd>
+            </div>
+            <div>
+              <dt><lucide-icon [img]="CalendarDays" [size]="18" aria-hidden="true" /> Preferred date</dt>
+              <dd>{{ dateLabel() || 'Not yet selected' }}</dd>
+            </div>
+            <div>
+              <dt><lucide-icon [img]="Clock" [size]="18" aria-hidden="true" /> Preferred time</dt>
+              <dd>{{ timeLabel() || 'Not yet selected' }}</dd>
+            </div>
+            <div>
+              <dt><lucide-icon [img]="MapPin" [size]="18" aria-hidden="true" /> Property</dt>
+              <dd>{{ property.identity.name }}</dd>
+              @if (property.location.address) { <dd>{{ property.location.address }}</dd> }
+            </div>
+            <div>
+              <dt><lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" /> Interest</dt>
+              <dd>{{ transactionLabel() }}</dd>
+            </div>
+          </dl>
+          @if (selectedResidence(); as residence) {
+            <a [routerLink]="['/residences', residence.id]" class="text-link">
+              Explore Residence Details
+              <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+            </a>
+          }
+          <a routerLink="/location" class="text-link">
+            Explore Property Location
+            <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="context-card">
+          <h2>What happens next?</h2>
+          <p>In the live service, the property team will review your request and contact you to agree on an available appointment. Please do not travel until a viewing is confirmed.</p>
+          @if (property.contact.officeHours) {
+            <p><strong>Published office hours:</strong> {{ property.contact.officeHours }}</p>
+          }
+          <a routerLink="/showroom" class="btn btn-outline">Explore Digital Showroom</a>
+          <a routerLink="/inquiries"
+            [queryParams]="{ residence: context().residenceId ?? context().residenceType, transaction: context().transactionType }"
+            class="text-link">
+            Check Availability
+            <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+          </a>
+          <a routerLink="/contact" class="text-link">Contact Us</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

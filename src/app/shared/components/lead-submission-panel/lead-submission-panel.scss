@@ -1,0 +1,9 @@
+:host { display: block; }
+.submission-panel { display: grid; gap: 12px; }
+.submission-panel > .btn { justify-self: start; }
+.submission-panel p { font-size: .88rem; line-height: 1.55; }
+.submission-result { padding: 14px 16px; border-left: 3px solid currentColor; overflow-wrap: anywhere; }
+.submission-result strong { display: block; margin-bottom: 5px; }
+.success { background: #edf4ed; color: #24583a; }
+.error { background: #faece9; color: #9b312d; }
+@media (max-width: 560px) { .submission-panel > .btn { width: 100%; } }

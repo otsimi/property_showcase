@@ -1,0 +1,37 @@
+<div class="submission-panel">
+  @let state = flow.state();
+  @switch (state.status) {
+    @case ('idle') {
+      @if (flow.mode === 'disabled') {
+        <p role="status">Online submission is not enabled.</p>
+      } @else {
+        <button class="btn btn-primary" type="button" (click)="submissionRequested.emit()">
+          {{ flow.mode === 'preview' ? 'Complete Demo Request' : 'Send Request' }}
+        </button>
+      }
+    }
+    @case ('submitting') {
+      <p role="status">Submitting your request…</p>
+      <button type="button" class="btn btn-primary" disabled>Submitting…</button>
+    }
+    @case ('preview') {
+      <div class="submission-result success" role="status">
+        <strong>Demonstration complete.</strong>
+        <p>No request was sent or stored. No appointment or reservation was confirmed.</p>
+      </div>
+    }
+    @case ('accepted') {
+      <div class="submission-result success" role="status">
+        <strong>Request received</strong>
+        <p>Reference: {{ state.reference }}</p>
+        <p>{{ viewing() ? 'Your preferred visit is a request, not a confirmed appointment.' : 'Your request is not a confirmed reservation.' }}</p>
+      </div>
+    }
+    @case ('error') {
+      <div class="submission-result error" role="alert"><p>{{ state.message }}</p></div>
+      @if (state.retryable) {
+        <button type="button" class="btn btn-outline" (click)="submissionRequested.emit()">Retry Request</button>
+      }
+    }
+  }
+</div>
