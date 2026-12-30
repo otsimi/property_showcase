@@ -352,7 +352,7 @@ export class Pricing {
 
   onEnquire(offer: PricingOffer): void {
 
-    void this.router.navigate(['/contact'], {
+    void this.router.navigate(['/inquiries'], {
   
       queryParams: {
         enquiry: 'pricing',

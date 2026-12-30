@@ -26,17 +26,30 @@ function isResidenceType(value: string | undefined): value is ResidenceType {
     value === 'three-bedroom';
 }
 
-function resolveIntent(source: LeadSource, query: LeadQuery): LeadIntent {
+function resolveIntent(
+  source: LeadSource,
+  query: LeadQuery
+): LeadIntent {
+
   if (source === 'book-viewing') {
     return 'viewing';
   }
-  if (source === 'inquiries') {
-    return 'availability';
-  }
-  if (query.enquiry === 'pricing' || normalize(query.offer)) {
+
+  if (
+    query.enquiry === 'pricing' ||
+    normalize(query.offer)
+  ) {
     return 'pricing';
   }
-  return query.enquiry === 'availability' ? 'availability' : 'general';
+
+  if (
+    source === 'inquiries' ||
+    query.enquiry === 'availability'
+  ) {
+    return 'availability';
+  }
+
+  return 'general';
 }
 
 /**
