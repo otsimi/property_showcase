@@ -8,6 +8,7 @@ import {
 
 import {
   ActivatedRoute,
+  Router,
   RouterLink
 } from '@angular/router';
 
@@ -15,9 +16,6 @@ import {
   toSignal
 } from '@angular/core/rxjs-interop';
 
-import {
-  CurrencyPipe
-} from '@angular/common';
 
 import {
   LucideAngularModule,
@@ -41,8 +39,7 @@ import {
 } from '../../../core/services/residence-catalogue';
 
 import {
-  ResidenceGalleryImage,
-  ResidenceAvailability
+  ResidenceGalleryImage
 } from '../../../core/models/residence-card.model';
 
 import {
@@ -61,14 +58,30 @@ import {
   GalleryImage
 } from '../../../core/models/gallery-image.model';
 
+import {
+  PricingCatalogue
+} from '../../../core/services/pricing-catalogue';
+import {
+  PricingOffer
+} from '../../../core/models/pricing.model';
+import {
+  canEnquire
+} from '../../../core/utils/pricing.utils';
+import {
+  summarizeResidencePricing
+} from '../../../core/utils/residence-pricing.utils';
+import {
+  PricingCard
+} from '../../../shared/components/pricing-card/pricing-card';
+
 @Component({
   selector: 'app-residence-detail',
   imports: [
     RouterLink,
-    CurrencyPipe,
     LucideAngularModule,
     ResidenceGallery,
     ResidenceCard,
+    PricingCard,
     ImageLightbox
   ],
   templateUrl: './residence-detail.html',
@@ -77,6 +90,8 @@ import {
 export class ResidenceDetail {
 
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly pricingCatalogue = inject(PricingCatalogue);
 
   private readonly catalogue =
     inject(ResidenceCatalogue);
@@ -124,6 +139,41 @@ openGallery(
     )
   );
 
+  readonly commercialOffers = computed(() => {
+    const residence = this.residence();
+    return residence
+      ? this.pricingCatalogue.getOffersByResidence(residence.id)
+      : [];
+  });
+
+  readonly commercialPreview = computed(() =>
+    this.commercialOffers().some(offer => offer.isPreview)
+  );
+
+  readonly commercialSummary = computed(() => [
+    summarizeResidencePricing(this.commercialOffers(), 'sale'),
+    summarizeResidencePricing(this.commercialOffers(), 'rent')
+  ]);
+
+  onEnquire(offer: PricingOffer): void {
+    const currentOffer = this.commercialOffers().find(
+      item => item.id === offer.id
+    );
+
+    if (!currentOffer || !canEnquire(currentOffer)) {
+      return;
+    }
+
+    void this.router.navigate(['/contact'], {
+      queryParams: {
+        enquiry: 'pricing',
+        offer: currentOffer.id,
+        transaction: currentOffer.transactionType,
+        residence: currentOffer.residenceType
+      }
+    });
+  }
+
   readonly floorPlanFailed = linkedSignal(
     () => {
       this.residenceId();
@@ -131,16 +181,6 @@ openGallery(
     }
   );
 
-  readonly availabilityLabels:
-    Record<ResidenceAvailability, string> = {
-
-      available: 'Available',
-      limited: 'Limited Availability',
-      reserved: 'Reserved',
-      unavailable: 'Unavailable',
-      'on-request': 'Inquire for Availability'
-
-    };
 
   readonly gallery =
     computed<readonly ResidenceGalleryImage[]>(() => {

@@ -304,134 +304,129 @@
         </div>
   
         <!-- PRICING SIDEBAR -->
-  
-        <aside class="detail-sidebar">
-  
+        <aside class="detail-sidebar" aria-label="Residence pricing and availability">
           <div class="pricing-panel">
-  
-            <span class="eyebrow">
-              Your Next Home
-            </span>
-  
-            <h2>Residence Information</h2>
-  
-            <div class="availability-label">
-  
-              @if (item.isPreview) {
-  
-                Design Preview
-  
-              } @else {
-  
-                {{ availabilityLabels[item.availability] }}
-  
-              }
-  
-            </div>
-  
-            <div class="price-block">
-  
-              <span>Purchase Price</span>
-  
-              <strong>
-  
-                @if (
-                  !item.isPreview &&
-                  item.salePrice !== undefined
-                ) {
-  
-                  {{ item.salePrice
-                    | currency:'KES':'code':'1.0-0' }}
-  
-                } @else {
-  
-                  To be confirmed
-  
+            <h2>Pricing &amp; Availability</h2>
+
+            @if (item.isPreview || commercialPreview()) {
+              <p class="commercial-preview">
+                Illustrative prices and availability for demonstration only.
+              </p>
+            }
+
+            @for (summary of commercialSummary(); track summary.transactionType) {
+              <div class="price-block">
+                <span>
+                  {{ summary.transactionType === 'sale' ? 'Purchase price' : 'Monthly rent' }}
+                </span>
+                @if (summary.offerCount > 1) {
+                  <small class="pricing-note">
+                    Selected offer of {{ summary.offerCount }}. See all offers below.
+                  </small>
                 }
-  
-              </strong>
-  
-            </div>
-  
-            <div class="price-block">
-  
-              <span>Monthly Rent</span>
-  
-              <strong>
-  
-                @if (
-                  !item.isPreview &&
-                  item.monthlyRent !== undefined
-                ) {
-  
-                  {{ item.monthlyRent
-                    | currency:'KES':'code':'1.0-0' }}
-  
-                } @else {
-  
-                  To be confirmed
-  
+
+                <strong>{{ summary.priceLabel }}</strong>
+
+                <span
+                class="availability-label"
+                [attr.data-status]="
+                  summary.offer
+                    ? summary.offer.availability.status
+                    : 'unknown'
+                ">
+              
+                {{ summary.availabilityLabel }}
+              
+              </span>
+
+                @if (summary.offer; as offer) {
+                  @if (summary.enquiryAllowed) {
+                    <button
+                      type="button"
+                      class="btn btn-outline"
+                      (click)="onEnquire(offer)">
+                      {{ summary.transactionType === 'sale' ? 'Enquire to Buy' : 'Enquire to Rent' }}
+                      <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+                    </button>
+                  } @else {
+                    <p class="pricing-note">
+                      This offer is not currently open for enquiries.
+                    </p>
+                  }
                 }
-  
-              </strong>
-  
-            </div>
-  
-            @if (!item.isPreview) {
-  
+              </div>
+            }
+
+            @if (!commercialOffers().length) {
               <a
                 routerLink="/inquiries"
-                [queryParams]="{
-                  residence: item.id
-                }"
+                [queryParams]="{ residence: item.id }"
                 class="btn btn-primary">
-  
                 Check Availability
-  
-                <lucide-icon
-                  [img]="ArrowUpRight"
-                  [size]="18" />
-  
+                <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
               </a>
-  
+            } @else {
+              <a
+                routerLink="/pricing"
+                fragment="commercial-availability"
+                class="btn btn-primary">
+                Explore All Pricing
+                <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+              </a>
+            }
+
+            @if (!item.isPreview) {
               <a
                 routerLink="/book-viewing"
-                [queryParams]="{
-                  residence: item.id
-                }"
+                [queryParams]="{ residence: item.id }"
                 class="btn btn-outline">
-  
-                <lucide-icon
-                  [img]="CalendarDays"
-                  [size]="18" />
-  
+                <lucide-icon [img]="CalendarDays" [size]="18" aria-hidden="true" />
                 Book a Viewing
-  
               </a>
-  
             } @else {
-  
               <p class="preview-message">
-                Residence-specific inquiries and
-                viewing bookings will be enabled
-                once property details are confirmed.
+                Viewing bookings will be enabled once property details are confirmed.
               </p>
-  
             }
-  
+
             <p class="pricing-note">
-              Pricing and availability are subject
-              to confirmation.
+              Prices and availability are subject to confirmation.
             </p>
-  
           </div>
-  
         </aside>
   
       </div>
   
     </section>
   
+    <!-- RESIDENCE COMMERCIAL OFFERS -->
+    @if (commercialOffers().length) {
+      <section class="section commercial-section" aria-labelledby="commercial-heading">
+        <div class="container">
+          <div class="commercial-heading">
+            <div>
+              <h2 id="commercial-heading">Sale &amp; rental offers</h2>
+              @if (commercialPreview()) {
+                <p>Demonstration offers for {{ item.name }}.</p>
+              }
+            </div>
+          </div>
+
+          <div class="commercial-grid">
+            @for (offer of commercialOffers(); track offer.id) {
+              <app-pricing-card
+                [offer]="offer"
+                [showImage]="false"
+                [showDescription]="false"
+                [showInventory]="true"
+                [showResidenceAction]="false"
+                (enquiryRequested)="onEnquire($event)" />
+            }
+          </div>
+        </div>
+      </section>
+    }
+
     <!-- RELATED RESIDENCES -->
   
     @if (relatedResidences().length) {

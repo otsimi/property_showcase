@@ -273,6 +273,7 @@ import {
       {
   
         id: 'one-bedroom-sale',
+        residenceId: 'one-bedroom',
   
         residenceType: 'one-bedroom',
   
@@ -326,6 +327,7 @@ import {
       {
   
         id: 'two-bedroom-sale',
+        residenceId: 'two-bedroom',
   
         residenceType: 'two-bedroom',
   
@@ -379,6 +381,7 @@ import {
       {
   
         id: 'three-bedroom-sale',
+        residenceId: 'three-bedroom',
   
         residenceType: 'three-bedroom',
   
@@ -480,6 +483,7 @@ import {
       {
   
         id: 'one-bedroom-rent',
+        residenceId: 'one-bedroom',
   
         residenceType: 'one-bedroom',
   
@@ -530,6 +534,7 @@ import {
       {
   
         id: 'two-bedroom-rent',
+        residenceId: 'two-bedroom',
   
         residenceType: 'two-bedroom',
   
@@ -578,6 +583,7 @@ import {
       {
   
         id: 'three-bedroom-rent',
+        residenceId: 'three-bedroom',
   
         residenceType: 'three-bedroom',
   

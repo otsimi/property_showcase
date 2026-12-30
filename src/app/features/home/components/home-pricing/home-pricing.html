@@ -1,0 +1,145 @@
+<section
+  class="section home-pricing"
+  id="home-pricing"
+  aria-labelledby="home-pricing-heading">
+
+  <div class="container">
+
+    <div class="pricing-header">
+      <div class="pricing-intro">
+        <span class="eyebrow">Pricing &amp; Availability</span>
+        <h2 id="home-pricing-heading">
+          Find a residence that fits your lifestyle.
+        </h2>
+        <p>Explore available residences for purchase or rent.</p>
+      </div>
+
+      <a routerLink="/pricing" class="btn btn-outline">
+        View All Pricing
+        <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+      </a>
+    </div>
+
+    @if (previewMode()) {
+      <p class="pricing-preview">
+        Illustrative pricing and availability for demonstration only.
+        Final prices and inventory are subject to confirmation.
+      </p>
+    }
+
+    <div class="starting-price-grid">
+
+      <a
+        routerLink="/pricing"
+        [queryParams]="{ transaction: 'sale' }"
+        fragment="commercial-availability"
+        class="starting-price starting-price-sale">
+
+        <span>
+          {{ saleStartingPrice() === null ? 'Purchase pricing' : 'Purchase from' }}
+        </span>
+        <strong>{{ salePriceLabel() }}</strong>
+
+        <span class="starting-price-link">
+          Explore sale offers
+          <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+        </span>
+      </a>
+
+      <a
+        routerLink="/pricing"
+        [queryParams]="{ transaction: 'rent' }"
+        fragment="commercial-availability"
+        class="starting-price starting-price-rent">
+
+        <span>
+          {{ rentStartingPrice() === null ? 'Rental pricing' : 'Rent from' }}
+        </span>
+        <strong>
+          {{ rentPriceLabel() }}
+          @if (rentStartingPrice() !== null) {
+            <small>/ month</small>
+          }
+        </strong>
+
+        <span class="starting-price-link">
+          Explore rental offers
+          <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+        </span>
+      </a>
+
+    </div>
+
+    @if (hasFeaturedOffers()) {
+      <div class="featured-groups">
+
+        @if (saleOffers().length) {
+          <section class="featured-group" aria-labelledby="home-sale-heading">
+            <div class="featured-heading">
+              <h3 id="home-sale-heading">For sale</h3>
+              <a
+                routerLink="/pricing"
+                [queryParams]="{ transaction: 'sale' }"
+                fragment="commercial-availability"
+                aria-label="View all sale offers">
+                View all <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div class="featured-grid">
+              @for (offer of saleOffers(); track offer.id) {
+                <app-pricing-card
+                  [offer]="offer"
+                  [compact]="true"
+                  [showDescription]="false"
+                  [imageUrl]="residenceImage(offer)"
+                  [showResidenceAction]="hasResidence(offer)"
+                  (enquiryRequested)="onEnquire($event)"
+                  (residenceRequested)="onViewResidence($event)" />
+              }
+            </div>
+          </section>
+        }
+
+        @if (rentalOffers().length) {
+          <section class="featured-group" aria-labelledby="home-rental-heading">
+            <div class="featured-heading">
+              <h3 id="home-rental-heading">For rent</h3>
+              <a
+                routerLink="/pricing"
+                [queryParams]="{ transaction: 'rent' }"
+                fragment="commercial-availability"
+                aria-label="View all rental offers">
+                View all <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div class="featured-grid">
+              @for (offer of rentalOffers(); track offer.id) {
+                <app-pricing-card
+                  [offer]="offer"
+                  [compact]="true"
+                  [showDescription]="false"
+                  [imageUrl]="residenceImage(offer)"
+                  [showResidenceAction]="hasResidence(offer)"
+                  (enquiryRequested)="onEnquire($event)"
+                  (residenceRequested)="onViewResidence($event)" />
+              }
+            </div>
+          </section>
+        }
+
+      </div>
+    } @else {
+      <div class="pricing-empty">
+        <h3>Availability updates coming soon</h3>
+        <p>Explore our pricing page or contact us for current information.</p>
+        <a routerLink="/contact" class="btn btn-outline">
+          Contact Us
+          <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+        </a>
+      </div>
+    }
+
+  </div>
+</section>
