@@ -139,18 +139,14 @@
   
         </a>
   
-        @if (!residence().isPreview) {
-  
-          <a
+        <a
             routerLink="/inquiries"
-            [queryParams]="{ residence: residence().id }"
+            [queryParams]="{ enquiry: 'availability', residence: residence().id }"
             class="inquiry-link">
   
             Inquire
   
           </a>
-  
-        }
   
       </div>
   

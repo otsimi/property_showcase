@@ -357,15 +357,15 @@
               </div>
             }
 
-            @if (!commercialOffers().length) {
-              <a
+            <a
                 routerLink="/inquiries"
-                [queryParams]="{ residence: item.id }"
+                [queryParams]="{ enquiry: 'availability', residence: item.id }"
                 class="btn btn-primary">
                 Check Availability
                 <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
               </a>
-            } @else {
+
+            @if (commercialOffers().length) {
               <a
                 routerLink="/pricing"
                 fragment="commercial-availability"

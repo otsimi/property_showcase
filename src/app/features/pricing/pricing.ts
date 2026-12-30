@@ -358,7 +358,7 @@ export class Pricing {
         enquiry: 'pricing',
         offer: offer.id,
         transaction: offer.transactionType,
-        residence: offer.residenceType
+        residence: offer.residenceId ?? offer.residenceType
       }
   
     });

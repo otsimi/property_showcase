@@ -1,3 +1,4 @@
+import { contactInquiryGuard } from './core/guards/contact-inquiry.guard';
 import { Routes } from '@angular/router';
 import { isDevMode } from '@angular/core';
 
@@ -149,6 +150,8 @@ export const routes: Routes = [
 
   {
     path: 'contact',
+    canActivate: [contactInquiryGuard],
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     title: 'Contact Us | Property Showcase',
     loadComponent: () =>
       import('./features/contact/contact')

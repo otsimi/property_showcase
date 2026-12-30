@@ -1,1 +1,209 @@
-<p>contact works!</p>
+<section class="inquiry-hero" aria-labelledby="contact-heading">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <lucide-icon [img]="ChevronRight" [size]="14" aria-hidden="true" />
+      <span aria-current="page">Contact</span>
+    </nav>
+    <span class="eyebrow">Get in touch</span>
+    <h1 id="contact-heading">Let's start a conversation.</h1>
+    <p>Have a question about {{ property.identity.name }}? Explore our contact options or prepare a message for the property team.</p>
+  </div>
+</section>
+
+<section class="section inquiry-section" aria-label="Contact the property team">
+  <div class="container">
+    <p class="demo-notice">Demonstration form. No information will be sent or stored.</p>
+    <div class="inquiry-grid">
+      <form
+        class="inquiry-panel"
+        [formGroup]="form"
+        (ngSubmit)="onReview()"
+        novalidate>
+
+        <fieldset>
+          <legend>Your contact details</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="contact-name">Full name *</label>
+              <input
+                id="contact-name"
+                type="text"
+                autocomplete="name"
+                formControlName="fullName"
+                [attr.maxlength]="limits.nameMax"
+                required
+                [attr.aria-invalid]="fieldError('fullName') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('fullName') ? 'contact-name-error' : null">
+              @if (fieldError('fullName'); as error) {
+                <span class="field-error" id="contact-name-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="contact-email">
+                Email address
+                @if (form.controls.preferredMethod.value === 'email') { * }
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                autocomplete="email"
+                formControlName="email"
+                [attr.maxlength]="limits.emailMax"
+                [required]="form.controls.preferredMethod.value === 'email'"
+                [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('email') ? 'contact-email-error' : null">
+              @if (fieldError('email'); as error) {
+                <span class="field-error" id="contact-email-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="contact-phone">
+                Telephone number
+                @if (form.controls.preferredMethod.value === 'phone') { * }
+              </label>
+              <input
+                id="contact-phone"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+                placeholder="+254..."
+                [required]="form.controls.preferredMethod.value === 'phone'"
+                [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('phone') ? 'contact-phone-error' : null">
+              @if (fieldError('phone'); as error) {
+                <span class="field-error" id="contact-phone-error">{{ error }}</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <div class="contact-options">
+            @for (option of contactOptions; track option.value) {
+              <label class="radio-option">
+                <input type="radio" formControlName="preferredMethod" [value]="option.value">
+                {{ option.label }}
+              </label>
+            }
+          </div>
+          @if (fieldError('preferredMethod'); as error) {
+            <span class="field-error">{{ error }}</span>
+          }
+        </fieldset>
+
+        <div class="field">
+          <label for="contact-message">How can we help? *</label>
+          <textarea
+            id="contact-message"
+            rows="4"
+            formControlName="message" required
+            [attr.maxlength]="limits.messageMax"
+            placeholder="Tell us how we can help..."
+            [attr.aria-invalid]="fieldError('message') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('message') ? 'contact-message-error' : null"></textarea>
+          @if (fieldError('message'); as error) {
+            <span class="field-error" id="contact-message-error">{{ error }}</span>
+          }
+        </div>
+
+        <div class="consent-field">
+          <label class="consent-option">
+            <input
+              type="checkbox"
+              formControlName="consentToContact"
+              required
+              [attr.aria-describedby]="fieldError('consentToContact') ? 'contact-consent-error' : null"
+              [attr.aria-invalid]="fieldError('consentToContact') ? 'true' : null">
+            <span>I agree to being contacted about this message.</span>
+          </label>
+          @if (fieldError('consentToContact'); as error) {
+            <span class="field-error" id="contact-consent-error">{{ error }}</span>
+          }
+        </div>
+
+        @if (attempted() && issues().length) {
+          <p class="field-error" role="alert">Please correct the highlighted fields before continuing.</p>
+        }
+
+        @if (reviewed()) {
+          <div class="review-notice" role="status">
+            <lucide-icon [img]="CheckCircle" [size]="24" aria-hidden="true" />
+            <div>
+              <strong>Contact details and message are valid.</strong>
+              <p>Submission is not enabled yet. No request has been sent.</p>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">
+            Review Message
+            <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+          </button>
+          <button class="btn btn-outline" type="button" (click)="resetDetails()">
+            Clear Details
+          </button>
+        </div>
+      </form>
+
+      <aside class="inquiry-aside" aria-label="Contact information and next steps">
+        <div class="context-card">
+          <h2>Contact information</h2>
+          @if (contact.email) {
+            <a class="contact-detail" [href]="'mailto:' + contact.email">
+              <lucide-icon [img]="Mail" [size]="21" aria-hidden="true" />
+              <span><strong>Email</strong>{{ contact.email }}</span>
+            </a>
+          }
+          @if (contact.phone) {
+            <a class="contact-detail" [href]="'tel:' + contact.phone">
+              <lucide-icon [img]="Phone" [size]="21" aria-hidden="true" />
+              <span><strong>Telephone</strong>{{ contact.phone }}</span>
+            </a>
+          }
+          @if (address) {
+            <div class="contact-detail">
+              <lucide-icon [img]="MapPin" [size]="21" aria-hidden="true" />
+              <span><strong>Address</strong>{{ address }}</span>
+            </div>
+          }
+          @if (contact.officeHours) {
+            <div class="contact-detail">
+              <lucide-icon [img]="Clock" [size]="21" aria-hidden="true" />
+              <span><strong>Office hours</strong>{{ contact.officeHours }}</span>
+            </div>
+          }
+          @if (!contact.email && !contact.phone && !address && !contact.officeHours) {
+            <p>Confirmed contact details will be published once available.</p>
+          }
+          <a routerLink="/location" class="text-link">Explore Location
+            <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="context-card">
+          <h2>Interested in a residence?</h2>
+          <p>Choose a residence and tell us whether you are looking to buy or rent.</p>
+          <a routerLink="/inquiries" class="btn btn-primary">Check Availability
+            <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+          </a>
+          <a routerLink="/pricing" class="text-link">View Pricing &amp; Availability
+            <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+          </a>
+        </div>
+        <div class="context-card">
+          <h2>Arrange a viewing</h2>
+          <p>Explore the viewing request page to choose a preferred visit.</p>
+          <a routerLink="/book-viewing" class="btn btn-outline">
+            <lucide-icon [img]="CalendarDays" [size]="18" aria-hidden="true" />
+            Book a Viewing
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

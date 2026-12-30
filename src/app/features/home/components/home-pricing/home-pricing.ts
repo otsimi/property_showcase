@@ -86,12 +86,12 @@ export class HomePricing {
       return;
     }
 
-    void this.router.navigate(['/contact'], {
+    void this.router.navigate(['/inquiries'], {
       queryParams: {
         enquiry: 'pricing',
         offer: currentOffer.id,
         transaction: currentOffer.transactionType,
-        residence: currentOffer.residenceType
+        residence: currentOffer.residenceId ?? currentOffer.residenceType
       }
     });
   }

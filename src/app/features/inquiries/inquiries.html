@@ -1,1 +1,315 @@
-<p>inquiries works!</p>
+<section class="inquiry-hero" aria-labelledby="inquiry-heading">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <lucide-icon [img]="ChevronRight" [size]="14" aria-hidden="true" />
+      <span aria-current="page">Inquiries</span>
+    </nav>
+    <span class="eyebrow">Property Inquiries</span>
+    <h1 id="inquiry-heading">
+      {{ context().intent === 'pricing' ? 'Enquire about a residence.' : 'Find your next home.' }}
+    </h1>
+    <p>Tell us which residence interests you and how you prefer to be contacted.</p>
+  </div>
+</section>
+
+<section class="section inquiry-section" aria-label="Property inquiry details">
+  <div class="container">
+    <p class="demo-notice">
+      Demonstration form. No information will be sent or stored.
+    </p>
+
+    @if (resolution().issues.length) {
+      <div class="context-notice" role="status">
+        @for (issue of resolution().issues; track $index) {
+          <p>{{ issue.message }}</p>
+        }
+      </div>
+    }
+
+    <div class="inquiry-grid">
+
+      <form
+        class="inquiry-panel"
+        [formGroup]="form"
+        (ngSubmit)="onReview()"
+        novalidate>
+
+        @if (!selectedOffer()) {
+          <fieldset>
+            <legend>Residence preference</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="inquiry-residence">Residence design</label>
+                <select id="inquiry-residence" formControlName="residence">
+                  <option value="">Any residence / undecided</option>
+                  @for (option of residenceOptions(); track option.value) {
+                    <option [value]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="inquiry-purpose">I am interested in</label>
+                <select id="inquiry-purpose" formControlName="transaction">
+                  <option value="">Buying or renting</option>
+                  <option value="sale">Buying a residence</option>
+                  <option value="rent">Renting a residence</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        }
+
+        <fieldset>
+          <legend>Your contact details</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="inquiry-name">Full name *</label>
+              <input
+                id="inquiry-name"
+                type="text"
+                autocomplete="name"
+                formControlName="fullName"
+                [attr.maxlength]="limits.nameMax"
+                required
+                [attr.aria-invalid]="fieldError('fullName') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('fullName') ? 'inquiry-name-error' : null">
+              @if (fieldError('fullName'); as error) {
+                <span class="field-error" id="inquiry-name-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="inquiry-email">
+                Email address
+                @if (form.controls.preferredMethod.value === 'email') { * }
+              </label>
+              <input
+                id="inquiry-email"
+                type="email"
+                autocomplete="email"
+                formControlName="email"
+                [attr.maxlength]="limits.emailMax"
+                [required]="form.controls.preferredMethod.value === 'email'"
+                [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('email') ? 'inquiry-email-error' : null">
+              @if (fieldError('email'); as error) {
+                <span class="field-error" id="inquiry-email-error">{{ error }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="inquiry-phone">
+                Telephone number
+                @if (form.controls.preferredMethod.value === 'phone') { * }
+              </label>
+              <input
+                id="inquiry-phone"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+                placeholder="+254..."
+                [required]="form.controls.preferredMethod.value === 'phone'"
+                [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('phone') ? 'inquiry-phone-error' : null">
+              @if (fieldError('phone'); as error) {
+                <span class="field-error" id="inquiry-phone-error">{{ error }}</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <div class="contact-options">
+            @for (option of contactOptions; track option.value) {
+              <label class="radio-option">
+                <input type="radio" formControlName="preferredMethod" [value]="option.value">
+                {{ option.label }}
+              </label>
+            }
+          </div>
+          @if (fieldError('preferredMethod'); as error) {
+            <span class="field-error">{{ error }}</span>
+          }
+        </fieldset>
+
+        <div class="field">
+          <label for="inquiry-message">Additional message (optional)</label>
+          <textarea
+            id="inquiry-message"
+            rows="4"
+            formControlName="message"
+            [attr.maxlength]="limits.messageMax"
+            placeholder="Tell us about your preferred layout or any questions..."
+            [attr.aria-invalid]="fieldError('message') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('message') ? 'inquiry-message-error' : null"></textarea>
+          @if (fieldError('message'); as error) {
+            <span class="field-error" id="inquiry-message-error">{{ error }}</span>
+          }
+        </div>
+
+        <div class="consent-field">
+          <label class="consent-option">
+            <input
+              type="checkbox"
+              formControlName="consentToContact"
+              required
+              [attr.aria-describedby]="fieldError('consentToContact') ? 'inquiry-consent-error' : null"
+              [attr.aria-invalid]="fieldError('consentToContact') ? 'true' : null">
+            <span>I agree to being contacted about this property inquiry.</span>
+          </label>
+          @if (fieldError('consentToContact'); as error) {
+            <span class="field-error" id="inquiry-consent-error">{{ error }}</span>
+          }
+        </div>
+
+        @if (attempted() && issues().length) {
+          <p class="field-error" role="alert">Please correct the highlighted fields before continuing.</p>
+        }
+
+        @if (reviewed()) {
+          <div class="review-notice" role="status">
+            <lucide-icon [img]="CheckCircle" [size]="24" aria-hidden="true" />
+            <div>
+              <strong>Inquiry details are valid.</strong>
+              <p>Submission is not enabled yet. No request has been sent.</p>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">
+            Review Inquiry
+            <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+          </button>
+          <button class="btn btn-outline" type="button" (click)="resetDetails()">
+            Clear Details
+          </button>
+        </div>
+      </form>
+
+      <aside class="inquiry-aside" aria-label="Selected residence and next steps">
+        @if (selectedOffer(); as offer) {
+          <div class="context-card">
+            <h2>Your selected residence</h2>
+
+            @if (selectedImage() && !imageFailed()) {
+              <img
+                class="context-image"
+                [src]="selectedImage()"
+                [alt]="preferenceContext().isPreview ? 'Illustrative residence interior' : offer.title"
+                loading="lazy"
+                decoding="async"
+                (error)="onImageError()">
+            } @else {
+              <div class="context-placeholder">
+                <lucide-icon [img]="Building2" [size]="42" [strokeWidth]="1" aria-hidden="true" />
+              </div>
+            }
+
+            <span class="eyebrow">{{ selectedTransaction() }}</span>
+            <h3>{{ offer.title }}</h3>
+            <strong class="context-price">{{ selectedPrice() }}</strong>
+            <span class="context-status">{{ selectedAvailability() }}</span>
+
+            @if (preferenceContext().isPreview) {
+              <p class="small-note">Illustrative pricing and availability, subject to confirmation.</p>
+            }
+
+            @if (selectedResidence(); as residence) {
+              <a
+                class="text-link"
+                [routerLink]="['/residences', residence.id]">
+                Explore Residence Details
+                <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+              </a>
+            }
+
+            <a
+              class="text-link"
+              routerLink="/inquiries"
+              [queryParams]="{}"
+              queryParamsHandling="replace">
+              Change Selection
+            </a>
+          </div>
+        } @else if (preferenceLabel()) {
+          <div class="context-card">
+            <h2>Your residence preference</h2>
+            @if (selectedImage() && !imageFailed()) {
+              <img class="context-image" [src]="selectedImage()"
+                [alt]="preferenceContext().isPreview ? 'Illustrative residence imagery' : preferenceLabel()"
+                loading="lazy" decoding="async" (error)="onImageError()">
+            } @else {
+              <div class="context-placeholder">
+                <lucide-icon [img]="Building2" [size]="42" [strokeWidth]="1" aria-hidden="true" />
+              </div>
+            }
+            <h3>{{ preferenceLabel() }}</h3>
+            @if (preferenceContext().isPreview) {
+              <p class="small-note">Illustrative design, pricing and availability.</p>
+            }
+
+            @if (matchingOffers().length) {
+              <div class="preference-offers" aria-label="Matching commercial offers">
+                @for (row of matchingOffers(); track row.offer.id) {
+                  <div class="preference-offer">
+                    <span class="eyebrow">{{ row.transaction }}</span>
+                    <strong>{{ row.price }}</strong>
+                    <span class="context-status">{{ row.availability }}</span>
+                    @if (row.offer.isPreview) {
+                      <p class="small-note">Illustrative offer</p>
+                    }
+                    @if (row.canEnquire) {
+                      <a routerLink="/inquiries" [queryParams]="row.queryParams"
+                        queryParamsHandling="replace" class="text-link">
+                        Select {{ row.offer.transactionType === 'sale' ? 'Purchase' : 'Rental' }} Offer
+                        <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+                      </a>
+                    } @else {
+                      <p class="small-note">This offer is not open for enquiries. You can still make a general inquiry.</p>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <p>No matching offers are currently published. You can still express interest in this residence.</p>
+            }
+
+            @if (selectedResidence(); as residence) {
+              <a [routerLink]="['/residences', residence.id]" class="text-link">
+                Explore Residence Details
+                <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+              </a>
+            }
+          </div>
+        } @else {
+          <div class="context-card">
+            <lucide-icon [img]="Building2" [size]="36" [strokeWidth]="1.4" aria-hidden="true" />
+            <h2>Explore your options</h2>
+            <p>Compare residence designs and current commercial offers before making an inquiry.</p>
+            <a routerLink="/residences" class="btn btn-outline">Explore Residences</a>
+            <a routerLink="/pricing" class="text-link">
+              View Pricing &amp; Availability
+              <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+            </a>
+          </div>
+        }
+
+        <div class="context-card">
+          <h2>Prefer to visit?</h2>
+          <p>Explore the viewing request page to indicate a preferred date and time.</p>
+          <a
+            routerLink="/book-viewing"
+            [queryParams]="{ residence: preferenceContext().residenceId ?? preferenceContext().residenceType, transaction: preferenceContext().transactionType }"
+            class="btn btn-outline">
+            Book a Viewing
+            <lucide-icon [img]="ArrowUpRight" [size]="16" aria-hidden="true" />
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>

@@ -317,6 +317,9 @@
                         [size]="15" />
   
                     </a>
+                    <a routerLink="/inquiries"
+                      [queryParams]="{ enquiry: 'availability', residence: item.id }"
+                      class="details-link">Check Availability</a>
   
                   </td>
   
