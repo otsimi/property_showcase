@@ -1,1 +1,126 @@
-<p>showroom-preview works!</p>
+<section
+  class="section showroom-section"
+  aria-labelledby="showroom-heading">
+
+  <div class="container">
+
+    <div class="showroom-header">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          {{ content.eyebrow }}
+        </span>
+
+        <h2 id="showroom-heading">
+          {{ content.heading }}
+        </h2>
+
+        <p>
+          {{ content.description }}
+        </p>
+
+      </div>
+
+      <a
+        routerLink="/showroom"
+        class="btn btn-outline">
+
+        Explore Showroom
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+    </div>
+
+    @if (previewMode) {
+
+      <p class="preview-notice">
+        Showroom photography and interior designs coming soon.
+      </p>
+
+    }
+
+    @if (gallery.length > 0) {
+
+      <div class="showroom-grid">
+
+        @for (item of gallery; track item.id; let first = $first) {
+
+          <a
+            routerLink="/showroom"
+            [queryParams]="{ category: item.id }"
+            class="gallery-item"
+            [class.gallery-featured]="first"
+            [attr.aria-label]="'Explore ' + item.title">
+
+            @if (!failedImages().has(item.id)) {
+
+              <img
+                class="gallery-image"
+                [src]="item.image"
+                [alt]="item.title"
+                loading="lazy"
+                decoding="async"
+                (error)="onImageError(item.id)">
+
+            } @else {
+
+              <div class="gallery-placeholder">
+
+                <lucide-icon
+                  [img]="Images"
+                  [size]="48"
+                  [strokeWidth]="1"
+                  aria-hidden="true" />
+
+                <span>Photography coming soon</span>
+
+              </div>
+
+            }
+
+            <div class="gallery-overlay"></div>
+
+            <div class="gallery-content">
+
+              <div>
+
+                <h3>{{ item.title }}</h3>
+
+                <p>{{ item.description }}</p>
+
+              </div>
+
+              <span class="gallery-arrow">
+
+                <lucide-icon
+                  [img]="ArrowUpRight"
+                  [size]="22"
+                  aria-hidden="true" />
+
+              </span>
+
+            </div>
+
+          </a>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+        Property showroom photography will be available soon.
+      </div>
+
+    }
+
+  </div>
+
+</section>

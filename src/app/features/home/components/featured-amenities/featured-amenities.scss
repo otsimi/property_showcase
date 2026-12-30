@@ -1,0 +1,148 @@
+:host {
+    display: block;
+  }
+  
+  .amenities-section {
+    position: relative;
+    overflow: hidden;
+  
+    background:
+      radial-gradient(
+        ellipse at top right,
+        rgb(255 255 255 / 5%),
+        transparent 55%
+      ),
+      var(--color-primary);
+  
+    color: var(--color-white);
+  }
+  
+  .section-intro {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  
+    .eyebrow {
+      color: var(--color-accent);
+    }
+  
+    h2 {
+      margin-top: 18px;
+      color: var(--color-white);
+    }
+  
+    p {
+      margin-top: 20px;
+  
+      color: rgb(255 255 255 / 72%);
+      line-height: 1.8;
+    }
+  }
+  
+  .preview-notice {
+    margin-top: 20px;
+  
+    color: rgb(255 255 255 / 65%);
+    text-align: center;
+    font-size: 0.75rem;
+  }
+  
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  
+    margin-top: 48px;
+  }
+  
+  .amenity-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  
+    min-height: 170px;
+    padding: 24px 12px;
+  
+    border: 1px solid rgb(255 255 255 / 18%);
+  
+    transition:
+      background var(--transition-base),
+      border-color var(--transition-base);
+  
+    &:hover {
+      background: rgb(255 255 255 / 5%);
+      border-color: var(--color-accent);
+    }
+  
+    h3 {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+      color: var(--color-white);
+    }
+  }
+  
+  .amenity-icon {
+    display: grid;
+    place-items: center;
+  
+    width: 64px;
+    height: 64px;
+  
+    color: var(--color-accent);
+  }
+  
+  .empty-state {
+    margin-top: 40px;
+    text-align: center;
+    color: rgb(255 255 255 / 75%);
+  }
+  
+  .section-action {
+    display: flex;
+    justify-content: center;
+  
+    margin-top: 40px;
+  }
+  
+  .amenities-button {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  
+    &:hover {
+      background: var(--color-accent);
+      color: var(--color-primary);
+    }
+  }
+  
+  @media (max-width: 1023px) {
+  
+    .amenities-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  
+  }
+  
+  @media (max-width: 575px) {
+  
+    .amenities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+    }
+  
+    .amenity-card {
+      min-height: 145px;
+      padding: 16px 10px;
+      gap: 12px;
+    }
+  
+    .section-action .btn {
+      width: 100%;
+    }
+  
+  }
+  

@@ -1,1 +1,72 @@
-<p>featured-residences works!</p>
+<section
+  class="section featured-residences"
+  aria-labelledby="residences-heading">
+
+  <div class="container">
+
+    <div class="section-intro">
+
+      <span class="eyebrow">
+        {{ content.eyebrow }}
+      </span>
+
+      <h2 id="residences-heading">
+        {{ content.heading }}
+      </h2>
+
+      <p>
+        {{ content.description }}
+      </p>
+
+    </div>
+
+    @if (previewMode) {
+
+      <p class="preview-notice">
+        Illustrative apartment concepts.
+        Final designs and specifications will be confirmed.
+      </p>
+
+    }
+
+    @if (residences.length > 0) {
+
+      <div class="residences-grid">
+
+        @for (residence of residences; track residence.id) {
+
+          <app-residence-card
+            [residence]="residence" />
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+        Residence information will be available soon.
+      </div>
+
+    }
+
+    <div class="section-action">
+
+      <a
+        routerLink="/residences"
+        class="btn btn-primary">
+
+        View All Residences
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

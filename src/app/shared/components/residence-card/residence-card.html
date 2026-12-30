@@ -1,0 +1,210 @@
+<article class="residence-card">
+
+    <!-- RESIDENCE IMAGE -->
+  
+    <div class="card-visual">
+  
+      @if (residence().image && !imageFailed()) {
+  
+        <img
+          class="residence-image"
+          [src]="residence().image"
+          [alt]="residence().name"
+          loading="lazy"
+          decoding="async"
+          (error)="onImageError()">
+  
+      } @else {
+  
+        <div class="image-placeholder">
+  
+          <lucide-icon
+            [img]="Building2"
+            [size]="48"
+            [strokeWidth]="1"
+            aria-hidden="true" />
+  
+          <span>Residence imagery coming soon</span>
+  
+        </div>
+  
+      }
+  
+      <!-- AVAILABILITY -->
+  
+      @if (residence().isPreview) {
+  
+        <span class="availability preview">
+          Design Preview
+        </span>
+  
+      } @else {
+  
+        <span
+          class="availability"
+          [attr.data-status]="residence().availability">
+  
+          {{ availabilityLabels[residence().availability] }}
+  
+        </span>
+  
+      }
+  
+    </div>
+  
+    <!-- RESIDENCE INFORMATION -->
+  
+    <div class="card-content">
+  
+      <span class="card-eyebrow">
+        Residence Collection
+      </span>
+  
+      <h3>{{ residence().name }}</h3>
+  
+      <p class="card-description">
+        {{ residence().description }}
+      </p>
+  
+      <!-- SPECIFICATIONS -->
+  
+      <div class="specifications">
+  
+        <span class="specification">
+  
+          <lucide-icon
+            [img]="BedDouble"
+            [size]="19"
+            aria-hidden="true" />
+  
+          {{ residence().bedrooms }}
+          {{ residence().bedrooms === 1 ? 'Bed' : 'Beds' }}
+  
+        </span>
+  
+        @if (residence().bathrooms !== undefined) {
+  
+          <span class="specification">
+  
+            <lucide-icon
+              [img]="Bath"
+              [size]="19"
+              aria-hidden="true" />
+  
+            {{ residence().bathrooms }} Bath
+  
+          </span>
+  
+        }
+  
+        @if (residence().floorArea !== undefined) {
+  
+          <span class="specification">
+  
+            <lucide-icon
+              [img]="Maximize"
+              [size]="18"
+              aria-hidden="true" />
+  
+            {{ residence().floorArea }} m²
+  
+          </span>
+  
+        }
+  
+      </div>
+  
+      <!-- PRICING -->
+  
+      <div class="card-pricing">
+  
+        @if (residence().isPreview) {
+  
+          <span class="price-on-request">
+            Pricing to be confirmed
+          </span>
+  
+        } @else {
+  
+          @if (residence().salePrice !== undefined) {
+  
+            <div class="price-row">
+  
+              <span>Sale Price</span>
+  
+              <strong>
+                {{ residence().salePrice
+                  | currency:'KES':'code':'1.0-0' }}
+              </strong>
+  
+            </div>
+  
+          }
+  
+          @if (residence().monthlyRent !== undefined) {
+  
+            <div class="price-row">
+  
+              <span>Monthly Rent</span>
+  
+              <strong>
+                {{ residence().monthlyRent
+                  | currency:'KES':'code':'1.0-0' }}
+              </strong>
+  
+            </div>
+  
+          }
+  
+          @if (
+            residence().salePrice === undefined &&
+            residence().monthlyRent === undefined
+          ) {
+  
+            <span class="price-on-request">
+              Pricing upon inquiry
+            </span>
+  
+          }
+  
+        }
+  
+      </div>
+  
+      <!-- CARD ACTIONS -->
+  
+      <div class="card-actions">
+  
+        <a
+          routerLink="/residences"
+          [queryParams]="{ design: residence().id }"
+          class="details-link">
+  
+          Explore Residence
+  
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="17"
+            aria-hidden="true" />
+  
+        </a>
+  
+        @if (!residence().isPreview) {
+  
+          <a
+            routerLink="/inquiries"
+            [queryParams]="{ residence: residence().id }"
+            class="inquiry-link">
+  
+            Inquire
+  
+          </a>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </article>
+  

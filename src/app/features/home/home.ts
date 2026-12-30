@@ -2,20 +2,28 @@ import { Component } from '@angular/core';
 
 import { Hero } from './components/hero/hero';
 
-import {
-  PropertyHighlights
-} from './components/property-highlights/property-highlights';
+import { PropertyHighlights } from './components/property-highlights/property-highlights';
 
-import {
-  PropertyOverview
-} from './components/property-overview/property-overview';
+import { PropertyOverview } from './components/property-overview/property-overview';
+
+import { FeaturedResidences } from './components/featured-residences/featured-residences';
+
+import { FeaturedAmenities } from './components/featured-amenities/featured-amenities';
+
+import { ShowroomPreview } from './components/showroom-preview/showroom-preview';
+
+import { LocationPreview } from './components/location-preview/location-preview';
 
 @Component({
   selector: 'app-home',
   imports: [
     Hero,
     PropertyHighlights,
-    PropertyOverview
+    PropertyOverview,
+    FeaturedResidences,
+    FeaturedAmenities,
+    ShowroomPreview,
+    LocationPreview
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss'

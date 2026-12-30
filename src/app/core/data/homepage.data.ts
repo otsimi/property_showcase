@@ -153,4 +153,31 @@ export const HOMEPAGE_CONTENT = {
     }
   
   ] as const;
+
+
+export const PREVIEW_SHOWROOM = [
+
+    {
+      id: 'living-room',
+      title: 'Living Spaces',
+      description: 'Explore contemporary living spaces.',
+      image: '/images/showroom/living-room.webp'
+    },
+  
+    {
+      id: 'kitchen',
+      title: 'Kitchen Designs',
+      description: 'Discover thoughtfully designed kitchens.',
+      image: '/images/showroom/kitchen.webp'
+    },
+  
+    {
+      id: 'bedroom',
+      title: 'Bedrooms',
+      description: 'Discover spaces designed for relaxation.',
+      image: '/images/showroom/bedroom.webp'
+    }
+  
+  ] as const;
+  
   

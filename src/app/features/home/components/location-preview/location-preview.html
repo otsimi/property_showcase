@@ -1,1 +1,99 @@
-<p>location-preview works!</p>
+<section
+  class="section location-section"
+  aria-labelledby="location-heading">
+
+  <div class="container location-grid">
+
+    <!-- LOCATION INFORMATION -->
+
+    <div class="location-content">
+
+      <span class="eyebrow">
+        {{ content.eyebrow }}
+      </span>
+
+      <h2 id="location-heading">
+        {{ content.heading }}
+      </h2>
+
+      <p class="location-description">
+        {{ content.description }}
+      </p>
+
+      <div class="location-address">
+
+        <span class="address-icon">
+
+          <lucide-icon
+            [img]="MapPin"
+            [size]="25"
+            [strokeWidth]="1.5"
+            aria-hidden="true" />
+
+        </span>
+
+        <div>
+
+          <span class="address-label">
+            Property Location
+          </span>
+
+          <strong>
+            {{ location.address || 'Location to be announced' }}
+          </strong>
+
+        </div>
+
+      </div>
+
+      <a
+        routerLink="/location"
+        class="btn btn-primary">
+
+        Explore Location
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+    </div>
+
+    <!-- MAP PREVIEW -->
+
+    <div class="location-visual">
+
+      <div class="map-pattern" aria-hidden="true"></div>
+
+      <div class="map-content">
+
+        <span class="map-marker">
+
+          <lucide-icon
+            [img]="MapPin"
+            [size]="42"
+            [strokeWidth]="1.5"
+            aria-hidden="true" />
+
+        </span>
+
+        <div class="map-label">
+
+          <lucide-icon
+            [img]="Map"
+            [size]="20"
+            aria-hidden="true" />
+
+          <span>Interactive map coming soon</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

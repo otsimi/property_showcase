@@ -1,0 +1,240 @@
+:host {
+    display: block;
+  }
+  
+  .showroom-section {
+    background: var(--color-background);
+  }
+  
+  .showroom-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  
+  .section-intro {
+    max-width: 650px;
+  
+    h2 {
+      margin-top: 18px;
+    }
+  
+    p {
+      margin-top: 20px;
+  
+      color: var(--color-text-secondary);
+      line-height: 1.8;
+    }
+  }
+  
+  .preview-notice {
+    margin-top: 24px;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+  }
+  
+  // =============================================
+  // GALLERY GRID
+  // =============================================
+  
+  .showroom-grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.35fr)
+      minmax(0, 1fr);
+  
+    grid-template-rows: repeat(2, 250px);
+    gap: 18px;
+  
+    margin-top: 40px;
+  }
+  
+  .gallery-item {
+    position: relative;
+    isolation: isolate;
+  
+    display: block;
+    overflow: hidden;
+  
+    min-width: 0;
+  
+    background: var(--color-primary-light);
+    color: var(--color-white);
+  
+    &:hover {
+  
+      .gallery-image {
+        transform: scale(1.06);
+      }
+  
+      .gallery-arrow {
+        background: var(--color-accent);
+        color: var(--color-primary);
+      }
+  
+    }
+  }
+  
+  .gallery-featured {
+    grid-row: span 2;
+  }
+  
+  .gallery-image,
+  .gallery-placeholder,
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+  
+    width: 100%;
+    height: 100%;
+  }
+  
+  .gallery-image {
+    z-index: -3;
+  
+    object-fit: cover;
+  
+    transition: transform 650ms ease;
+  }
+  
+  .gallery-placeholder {
+    z-index: -3;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  
+    background: linear-gradient(
+      145deg,
+      #456457,
+      #142d27
+    );
+  
+    color: var(--color-accent);
+  
+    span {
+      font-size: 0.75rem;
+      color: rgb(255 255 255 / 70%);
+    }
+  }
+  
+  .gallery-overlay {
+    z-index: -2;
+  
+    background: linear-gradient(
+      0deg,
+      rgb(8 25 20 / 90%),
+      transparent 65%
+    );
+  }
+  
+  .gallery-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  
+    padding: 26px;
+  
+    h3 {
+      color: var(--color-white);
+      font-size: 1.6rem;
+    }
+  
+    p {
+      margin-top: 8px;
+  
+      color: rgb(255 255 255 / 75%);
+      font-size: 0.8rem;
+    }
+  }
+  
+  .gallery-arrow {
+    display: grid;
+    place-items: center;
+  
+    flex-shrink: 0;
+  
+    width: 44px;
+    height: 44px;
+  
+    border: 1px solid rgb(255 255 255 / 60%);
+    border-radius: 50%;
+  
+    transition:
+      background var(--transition-base),
+      color var(--transition-base);
+  }
+  
+  .empty-state {
+    margin-top: 32px;
+    padding: 40px 20px;
+  
+    background: var(--color-white);
+    text-align: center;
+    color: var(--color-text-secondary);
+  }
+  
+  // =============================================
+  // RESPONSIVE
+  // =============================================
+  
+  @media (max-width: 767px) {
+  
+    .showroom-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  
+    .showroom-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-rows: 260px;
+  
+      gap: 14px;
+      margin-top: 32px;
+    }
+  
+    .gallery-featured {
+      grid-row: auto;
+    }
+  
+    .gallery-content {
+      padding: 20px;
+  
+      h3 {
+        font-size: 1.35rem;
+      }
+    }
+  
+  }
+  
+  @media (max-width: 575px) {
+  
+    .showroom-header .btn {
+      width: 100%;
+    }
+  
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    .gallery-image {
+      transition: none;
+    }
+  
+    .gallery-item:hover .gallery-image {
+      transform: none;
+    }
+  
+  }
+  
