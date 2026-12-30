@@ -1,1 +1,136 @@
-<p>about works!</p>
+<!-- ABOUT HERO -->
+<section class="about-hero" aria-labelledby="about-heading">
+  @if (heroImage && !heroFailed()) {
+    <img
+      class="hero-image"
+      [src]="heroImage"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      (error)="onHeroError()">
+  }
+
+  <div class="container hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <lucide-icon [img]="ChevronRight" [size]="14" aria-hidden="true" />
+      <span aria-current="page">About</span>
+    </nav>
+
+    <div class="hero-content">
+      <span class="eyebrow">{{ content.hero.eyebrow }}</span>
+      <h1 id="about-heading">{{ content.hero.heading }}</h1>
+      <p>{{ property.identity.description }}</p>
+
+      <div class="hero-actions">
+        <a routerLink="/residences" class="btn btn-secondary">
+          Explore Residences
+          <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+        </a>
+
+        <a routerLink="/showroom" class="btn hero-outline">
+          View Digital Showroom
+        </a>
+      </div>
+
+      @if (previewMode) {
+        <p class="hero-disclaimer">
+          Development preview. Imagery and proposed specifications are illustrative.
+        </p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPMENT INTRODUCTION -->
+<section class="section about-overview" aria-labelledby="overview-heading">
+  <div class="container overview-grid">
+    <figure class="overview-visual">
+      @if (interiorImage && !interiorFailed()) {
+        <img
+          [src]="interiorImage"
+          [alt]="previewMode ? 'Illustrative contemporary apartment interior' : 'Property interior'"
+          loading="lazy"
+          decoding="async"
+          (error)="onInteriorError()">
+
+        @if (previewMode) {
+          <figcaption>Illustrative interior concept</figcaption>
+        }
+      } @else {
+        <div class="visual-placeholder">
+          <lucide-icon [img]="Building2" [size]="54" [strokeWidth]="1" aria-hidden="true" />
+          <span>Property photography coming soon</span>
+        </div>
+      }
+    </figure>
+
+    <div class="overview-content">
+      <span class="eyebrow">{{ content.overview.eyebrow }}</span>
+      <h2 id="overview-heading">{{ content.overview.heading }}</h2>
+      <p>{{ content.overview.description }}</p>
+
+      <div class="property-identity">
+        <strong>{{ property.identity.shortName }}</strong>
+        <span>{{ property.identity.tagline }}</span>
+
+        @if (locationLabel) {
+          <span>{{ locationLabel }}</span>
+        } @else {
+          <span>Property location will be published once confirmed.</span>
+        }
+      </div>
+
+      <a routerLink="/residences" class="btn btn-primary">
+        Discover Residence Designs
+        <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE AND LIFESTYLE PATHWAYS -->
+<section class="section experience-section" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="experience-intro">
+      <span class="eyebrow">{{ content.vision.eyebrow }}</span>
+      <h2 id="experience-heading">{{ content.vision.heading }}</h2>
+      <p>{{ content.vision.description }}</p>
+    </div>
+
+    <div class="experience-grid">
+      @for (item of content.pathways; track item.id) {
+        <a class="experience-card" [routerLink]="item.path">
+          <lucide-icon [img]="icons[item.id]" [size]="32" [strokeWidth]="1.4" aria-hidden="true" />
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <span class="experience-action">
+            {{ item.action }}
+            <lucide-icon [img]="ArrowUpRight" [size]="17" aria-hidden="true" />
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXTUAL PRICING CTA -->
+<section class="section about-cta" aria-labelledby="about-cta-heading">
+  <div class="container cta-inner">
+    <div>
+      <h2 id="about-cta-heading">Find the residence that is right for you.</h2>
+      <p>Explore the residence collection, pricing and availability.</p>
+    </div>
+    <div class="cta-actions">
+      <a routerLink="/pricing" class="btn btn-primary">
+        Explore Pricing
+        <lucide-icon [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+      </a>
+      <a routerLink="/book-viewing" class="btn btn-outline">
+        Book a Viewing
+      </a>
+    </div>
+  </div>
+</section>

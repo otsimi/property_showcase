@@ -1,0 +1,166 @@
+:host { display: block; }
+
+.about-hero {
+  position: relative;
+  background: #142d27;
+  color: #fff;
+  overflow: hidden;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,31,25,.95), rgba(10,31,25,.64) 58%, rgba(10,31,25,.32));
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(460px,60vh,680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 28px clamp(56px, 8vw, 110px);
+}
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .8rem;
+  a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+}
+.hero-content {
+  max-width: 730px;
+  margin-top: 70px;
+  .eyebrow { color: #e2c796; }
+  h1 {
+    color: #fff;
+    font-size: clamp(2.35rem, 5vw, 4.65rem);
+    line-height: 1.1;
+    margin: 12px 0 20px;
+  }
+  > p { max-width: 560px; color: #f0f2f0; line-height: 1.75; }
+}
+.hero-actions, .cta-actions {
+  display: flex;
+  flex-wrap: wrap; gap: 14px; margin-top: 28px;
+}
+.hero-outline {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.65);
+  &:hover { background: #fff; color: #142d27; }
+}
+.hero-content .hero-disclaimer {
+  margin-top: 22px;
+  font-size: .75rem;
+}
+.about-overview { background: var(--color-white, #fff); }
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+}
+.overview-visual {
+  position: relative;
+  margin: 0;
+  background: #eeeae0;
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+  figcaption {
+    padding: 10px 14px;
+    color: #514b41;
+    font-size: .75rem;
+  }
+}
+.visual-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center; gap: 15px;
+  min-height: 280px;
+  color: #142d27;
+  text-align: center;
+}
+.overview-content, .experience-intro, .cta-inner {
+  h2 {
+    color: var(--color-primary, #142d27);
+    font-size: clamp(1.8rem,3.5vw,2.9rem);
+    line-height: 1.2;
+    margin: 12px 0 16px;
+  }
+  p { color: var(--color-text-secondary, #62665f); line-height: 1.75; }
+}
+.property-identity {
+  display: grid;
+  gap: 8px;
+  border-left: 3px solid var(--color-accent,#c5a46d);
+  padding-left: 18px;
+  margin: 28px 0;
+  color: var(--color-primary,#142d27);
+  strong { font-size: 1.2rem; }
+  span { font-size: .85rem; line-height: 1.5; }
+}
+.experience-section { background: var(--color-background,#f7f5f0); }
+.experience-intro { max-width: 680px; margin-bottom: 32px; }
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  color: var(--color-primary,#142d27);
+  border: 1px solid var(--color-border,#dedbd3);
+  background: var(--color-white,#fff);
+  text-decoration: none;
+  > lucide-icon { color: #947347; }
+  h3 { font-size: 1.25rem; line-height: 1.3; }
+  p { color: var(--color-text-secondary,#62665f); line-height: 1.65; font-size: .9rem; }
+  &:hover { border-color: #c5a46d; }
+  &:focus-visible { outline: 3px solid #947347; outline-offset: 3px; }
+}
+.experience-action {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.about-cta { background: var(--color-white,#fff); }
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  h2 { font-size: clamp(1.6rem,3vw,2.35rem); }
+}
+.cta-actions { margin-top: 0; }
+@media (max-width: 900px) {
+  .overview-grid { grid-template-columns: minmax(0,1fr); }
+  .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .experience-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-actions, .cta-actions {
+    flex-direction: column;
+    width: 100%;
+    .btn { width: 100%; justify-content: center; }
+  }
+  .hero-content { margin-top: 46px; }
+  .about-hero::after { background: rgba(10,31,25,.76); }
+}
