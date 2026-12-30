@@ -53,6 +53,10 @@ export const PROPERTY_CONFIG = {
       availabilityEnabled: true,
       brochureDownloadEnabled: false
     },
+
+    development: {
+      previewMode: true
+    },
   
     seo: {
       siteUrl: '',

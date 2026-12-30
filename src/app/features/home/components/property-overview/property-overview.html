@@ -1,0 +1,96 @@
+<section
+  id="property-overview"
+  class="section property-overview"
+  aria-labelledby="overview-heading">
+
+  <div class="container overview-grid">
+
+    <!-- PROPERTY IMAGE -->
+
+    <div class="overview-visual">
+
+      <div class="overview-image">
+
+        @if (imageAvailable()) {
+
+          <img
+            [src]="content.image"
+            [alt]="content.imageAlt"
+            loading="lazy"
+            decoding="async"
+            (error)="onImageError()">
+
+        } @else {
+
+          <div class="image-placeholder">
+
+            <lucide-icon
+              [img]="Building2"
+              [size]="64"
+              [strokeWidth]="1"
+              aria-hidden="true" />
+
+            <span>Property imagery coming soon</span>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="image-frame" aria-hidden="true"></div>
+
+      <div class="image-caption">
+
+        <span>Thoughtfully Designed</span>
+
+        <strong>Exceptional Living</strong>
+
+      </div>
+
+    </div>
+
+    <!-- PROPERTY INFORMATION -->
+
+    <div class="overview-content">
+
+      <span class="eyebrow">
+        {{ content.eyebrow }}
+      </span>
+
+      <h2 id="overview-heading">
+
+        {{ content.heading }}
+
+      </h2>
+
+      <p class="text-lead">
+
+        {{ content.description }}
+
+      </p>
+
+      <p class="overview-description">
+
+        {{ content.secondaryDescription }}
+
+      </p>
+
+      <a
+        [routerLink]="content.action.path"
+        class="btn btn-primary">
+
+        {{ content.action.label }}
+
+        <lucide-icon
+          [img]="ArrowUpRight"
+          [size]="18"
+          aria-hidden="true" />
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

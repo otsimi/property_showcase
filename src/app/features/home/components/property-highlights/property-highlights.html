@@ -1,0 +1,41 @@
+<section
+  class="highlights"
+  aria-label="Explore property opportunities">
+
+  <div class="container highlights-grid">
+
+    @for (item of highlights; track item.path) {
+
+      <a
+        class="highlight-item"
+        [routerLink]="item.path">
+
+        <span class="highlight-icon">
+
+          <lucide-icon
+            [img]="item.icon"
+            [size]="30"
+            [strokeWidth]="1.5"
+            aria-hidden="true" />
+
+        </span>
+
+        <div class="highlight-content">
+
+          <span class="highlight-title">
+            {{ item.title }}
+          </span>
+
+          <span class="highlight-description">
+            {{ item.description }}
+          </span>
+
+        </div>
+
+      </a>
+
+    }
+
+  </div>
+
+</section>

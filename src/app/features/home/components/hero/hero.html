@@ -1,0 +1,115 @@
+<section
+  class="hero"
+  aria-labelledby="hero-heading">
+
+  <!-- BACKGROUND -->
+
+  <div class="hero-background">
+
+    @if (imageAvailable()) {
+
+      <img
+        class="hero-image"
+        [src]="content.image"
+        [alt]="content.imageAlt"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+        (error)="onImageError()">
+
+    }
+
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="container hero-inner">
+
+    <div class="hero-content animate-fade-up">
+
+      <span class="eyebrow hero-eyebrow">
+        {{ content.eyebrow }}
+      </span>
+
+      <h1 id="hero-heading">
+
+        {{ content.heading }}
+
+        <span class="hero-highlight">
+          {{ content.highlightedHeading }}
+        </span>
+
+      </h1>
+
+      <p class="hero-description">
+
+        {{ content.description }}
+
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          [routerLink]="content.primaryAction.path"
+          class="btn btn-secondary btn-lg">
+
+          {{ content.primaryAction.label }}
+
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="19"
+            aria-hidden="true" />
+
+        </a>
+
+        <a
+          [routerLink]="content.secondaryAction.path"
+          class="btn btn-lg hero-outline">
+
+          <lucide-icon
+            [img]="CalendarDays"
+            [size]="19"
+            aria-hidden="true" />
+
+          {{ content.secondaryAction.label }}
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- SCROLL INDICATOR -->
+
+    <a
+      routerLink="/"
+      fragment="property-overview"
+      class="hero-scroll"
+      aria-label="Discover the property">
+
+      <span class="scroll-icon">
+
+        <lucide-icon
+          [img]="ArrowDown"
+          [size]="20"
+          aria-hidden="true" />
+
+      </span>
+
+      <span>Discover More</span>
+
+    </a>
+
+  </div>
+
+  <span
+    class="hero-decoration"
+    aria-hidden="true">
+
+    01
+
+  </span>
+
+</section>
