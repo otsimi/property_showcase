@@ -193,7 +193,7 @@
           </button>
         </div>
         @if (reviewed()) {
-          <app-lead-submission-panel (submissionRequested)="onSubmit()" />
+          <app-lead-submission-panel [context]="preferenceContext()" (submissionRequested)="onSubmit()" />
         }
         </fieldset>
       </form>

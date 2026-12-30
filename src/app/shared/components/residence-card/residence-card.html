@@ -142,10 +142,9 @@
         <a
             routerLink="/inquiries"
             [queryParams]="{ enquiry: 'availability', residence: residence().id }"
-            class="inquiry-link">
-  
-            Inquire
-  
+            class="inquiry-link"
+            [attr.aria-label]="'Check availability for ' + residence().name">
+            Check Availability
           </a>
   
       </div>

@@ -34,4 +34,20 @@
       }
     }
   }
+  @if (flow.completed()) {
+    <nav class="submission-next-steps" aria-label="Continue exploring the property">
+      <a [routerLink]="nextSteps().browsePath" queryParamsHandling="replace" [queryParams]="{}">
+        {{ nextSteps().browseLabel }}
+      </a>
+      @if (viewing()) {
+        <a routerLink="/inquiries" [queryParams]="nextSteps().inquiryParams" queryParamsHandling="replace">
+          Check Availability
+        </a>
+      } @else {
+        <a routerLink="/book-viewing" [queryParams]="nextSteps().viewingParams" queryParamsHandling="replace">
+          Book a Viewing
+        </a>
+      }
+    </nav>
+  }
 </div>

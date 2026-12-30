@@ -1,0 +1,15 @@
+@if (context(); as current) {
+  <div class="mobile-conversion-spacer" aria-hidden="true"></div>
+  <nav class="mobile-conversion-actions" aria-label="Quick property actions">
+    <a routerLink="/inquiries" [queryParams]="links().inquiryParams"
+      queryParamsHandling="replace" class="conversion-availability"
+      [attr.aria-label]="current.residenceLabel ? 'Check availability for ' + current.residenceLabel : null">
+      Check Availability
+    </a>
+    <a routerLink="/book-viewing" [queryParams]="links().viewingParams"
+      queryParamsHandling="replace" class="conversion-viewing"
+      [attr.aria-label]="current.residenceLabel ? 'Book a viewing for ' + current.residenceLabel : null">
+      Book a Viewing
+    </a>
+  </nav>
+}

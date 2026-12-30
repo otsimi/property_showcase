@@ -1,3 +1,4 @@
+import { catalogueInquiryParams } from '../../core/utils/conversion-navigation.utils';
 import {
   Component,
   computed,
@@ -89,6 +90,8 @@ export class Residences {
     signal<ResidenceFilters>({
       ...DEFAULT_RESIDENCE_FILTERS
     });
+
+  readonly catalogueLeadParams = computed(() => catalogueInquiryParams(this.filters()));
 
   readonly filteredResidences = computed(
     () => this.catalogue.filterResidences(

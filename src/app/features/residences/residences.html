@@ -396,10 +396,11 @@
         </div>
   
         <a
-          routerLink="/contact"
+          routerLink="/inquiries"
+          [queryParams]="catalogueLeadParams()"
+          queryParamsHandling="replace"
           class="btn btn-primary">
-  
-          Contact Us
+          Check Availability
   
           <lucide-icon
             [img]="ArrowUpRight"

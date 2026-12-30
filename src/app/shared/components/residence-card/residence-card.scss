@@ -278,3 +278,8 @@
   
   }
   
+// Phase 10G — card conversion actions
+@media (max-width: 767px) {
+  .card-actions { flex-wrap: wrap; }
+  .inquiry-link { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+}

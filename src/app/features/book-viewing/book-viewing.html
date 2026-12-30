@@ -212,7 +212,7 @@
           </button>
         </div>
         @if (reviewed()) {
-          <app-lead-submission-panel [viewing]="true" (submissionRequested)="onSubmit()" />
+          <app-lead-submission-panel [context]="context()" [viewing]="true" (submissionRequested)="onSubmit()" />
         }
         </fieldset>
       </form>
