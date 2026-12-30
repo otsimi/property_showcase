@@ -1,0 +1,527 @@
+// =============================================
+// DESIGN TOKENS
+// =============================================
+
+$forest: #142d27;
+$forest-light: #29473d;
+$gold: #c5a46d;
+$gold-dark: #806332;
+$ivory: #f7f5f0;
+$muted: #646161;
+$border: #e5e2d9;
+
+:host {
+  display: block;
+}
+
+// =============================================
+// SECTION
+// =============================================
+
+.neighbourhood-experience {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+// =============================================
+// INTRODUCTION
+// =============================================
+
+.experience-introduction {
+  max-width: 760px;
+
+  margin: 0 auto 80px;
+
+  text-align: center;
+
+  h2 {
+    margin: 16px 0 20px;
+
+    color: $forest;
+
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    max-width: 640px;
+
+    margin: 0 auto;
+
+    color: $muted;
+
+    font-size: 0.9375rem;
+    line-height: 1.85;
+  }
+}
+
+.experience-eyebrow {
+  color: $gold-dark;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.experience-divider {
+  width: 60px;
+  height: 2px;
+
+  margin: 24px auto;
+
+  background: $gold;
+}
+
+// =============================================
+// STORY COLLECTION
+// =============================================
+
+.experience-stories {
+  display: grid;
+
+  gap: 100px;
+}
+
+.experience-story {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(35px, 6vw, 90px);
+}
+
+.story-reversed {
+
+  .story-visual {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .story-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+}
+
+// =============================================
+// STORY VISUAL
+// =============================================
+
+.story-visual {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 0 12px 12px 0;
+
+  &::after {
+    position: absolute;
+
+    inset: 12px 0 0 12px;
+
+    border: 1px solid $gold;
+
+    content: '';
+
+    pointer-events: none;
+  }
+}
+
+.story-image-frame {
+  position: relative;
+
+  aspect-ratio: 5 / 4;
+
+  overflow: hidden;
+
+  background: $ivory;
+
+  z-index: 1;
+
+  img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 600ms ease;
+  }
+}
+
+.story-visual:hover {
+
+  .story-image-frame img {
+    transform: scale(1.035);
+  }
+
+}
+
+// =============================================
+// IMAGE FALLBACK
+// =============================================
+
+.story-image-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 20px;
+
+  color: $gold;
+
+  background: radial-gradient(
+    ellipse at center,
+    $forest-light,
+    $forest
+  );
+
+  text-align: center;
+
+  span {
+    color: rgba(#ffffff, 0.8);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+.story-preview-label {
+  position: absolute;
+
+  left: 16px;
+  bottom: 16px;
+
+  padding: 8px 12px;
+
+  color: #ffffff;
+  background: rgba($forest, 0.9);
+
+  font-size: 0.625rem;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-number {
+  position: absolute;
+
+  top: -16px;
+  right: 28px;
+
+  display: grid;
+  place-items: center;
+
+  width: 55px;
+  height: 55px;
+
+  color: $gold;
+  background: $forest;
+
+  font-size: 1.25rem;
+
+  z-index: 2;
+}
+
+// =============================================
+// STORY CONTENT
+// =============================================
+
+.story-content {
+  min-width: 0;
+
+  h3 {
+    margin: 18px 0 22px;
+
+    color: $forest;
+
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+}
+
+.story-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: $gold-dark;
+
+  font-size: 0.6875rem;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story-eyebrow-line {
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 1px;
+
+  background: $gold;
+}
+
+.story-description {
+  margin: 0;
+
+  color: $muted;
+
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+// =============================================
+// HIGHLIGHTS
+// =============================================
+
+.story-highlights {
+  display: grid;
+
+  gap: 13px;
+
+  margin: 26px 0;
+  padding: 0;
+
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: $forest;
+
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
+.highlight-check {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  color: $gold-dark;
+  background: $ivory;
+
+  border-radius: 50%;
+}
+
+// =============================================
+// STORY ACTION
+// =============================================
+
+.story-action {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 44px;
+
+  padding: 10px 0;
+
+  color: $gold-dark;
+
+  border-bottom: 1px solid $gold;
+
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 200ms ease;
+
+  lucide-icon {
+    transition: transform 200ms ease;
+  }
+
+  &:hover {
+    color: $forest;
+
+    lucide-icon {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $forest;
+    outline-offset: 4px;
+  }
+}
+
+// =============================================
+// DISCLOSURE
+// =============================================
+
+.experience-disclosure {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin-top: 70px;
+  padding: 18px 22px;
+
+  background: $ivory;
+
+  border-left: 3px solid $gold;
+
+  lucide-icon {
+    flex-shrink: 0;
+    color: $gold-dark;
+  }
+
+  p {
+    margin: 0;
+
+    color: $muted;
+
+    font-size: 0.75rem;
+    line-height: 1.75;
+  }
+}
+
+// =============================================
+// TABLET
+// =============================================
+
+@media (max-width: 991px) {
+
+  .neighbourhood-experience {
+    padding: 75px 0;
+  }
+
+  .experience-introduction {
+    margin-bottom: 55px;
+  }
+
+  .experience-stories {
+    gap: 75px;
+  }
+
+  .experience-story {
+    gap: 35px;
+  }
+
+}
+
+// =============================================
+// SMALL TABLET
+// =============================================
+
+@media (max-width: 767px) {
+
+  .experience-story {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+  }
+
+  .story-reversed {
+
+    .story-visual,
+    .story-content {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+  }
+
+  .story-image-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .experience-stories {
+    gap: 65px;
+  }
+
+}
+
+// =============================================
+// MOBILE
+// =============================================
+
+@media (max-width: 575px) {
+
+  .neighbourhood-experience {
+    padding: 55px 0;
+  }
+
+  .experience-introduction {
+    margin-bottom: 45px;
+  }
+
+  .experience-introduction p,
+  .story-description {
+    font-size: 0.875rem;
+  }
+
+  .story-number {
+    width: 44px;
+    height: 44px;
+
+    font-size: 1rem;
+  }
+
+  .story-highlights li {
+    font-size: 0.8125rem;
+  }
+
+  .experience-stories {
+    gap: 55px;
+  }
+
+  .experience-disclosure {
+    margin-top: 40px;
+    padding: 14px;
+  }
+
+}
+
+// =============================================
+// REDUCED MOTION
+// =============================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .story-image-frame img,
+  .story-action,
+  .story-action lucide-icon {
+    transition: none;
+  }
+
+  .story-visual:hover .story-image-frame img,
+  .story-action:hover lucide-icon {
+    transform: none;
+  }
+
+}

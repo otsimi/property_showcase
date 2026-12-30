@@ -77,6 +77,20 @@ export const routes: Routes = [
   },
 
   {
+    path: 'location-preview',
+  
+    title:
+      'Neighbourhood Card Development Preview',
+  
+    loadComponent: () =>
+      import(
+        './features/location/location-preview/location-preview'
+      ).then(
+        m => m.LocationPreview
+      )
+  },
+
+  {
     path: 'pricing',
     title: 'Apartment Pricing | Property Showcase',
     loadComponent: () =>

@@ -1,1 +1,688 @@
-<p>location works!</p>
+<!-- ========================================= -->
+<!-- LOCATION HERO                             -->
+<!-- ========================================= -->
+
+<section
+  class="location-hero"
+  aria-labelledby="location-heading">
+
+  @if (heroImageAvailable()) {
+
+    <img
+      class="hero-image"
+      [src]="heroImage"
+      [alt]="content.hero.imageAlt"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      (error)="onHeroImageError()">
+
+  }
+
+  <div
+    class="hero-overlay"
+    aria-hidden="true">
+  </div>
+
+  <div class="container hero-container">
+
+    <!-- BREADCRUMBS -->
+
+    <nav
+      class="location-breadcrumbs"
+      aria-label="Breadcrumb">
+
+      <a routerLink="/">Home</a>
+
+      <lucide-icon
+        [img]="ChevronRight"
+        [size]="14"
+        aria-hidden="true" />
+
+      <span aria-current="page">
+
+        Location
+
+      </span>
+
+    </nav>
+
+    <!-- HERO CONTENT -->
+
+    <div class="hero-content">
+
+      <span class="hero-eyebrow">
+
+        {{ content.hero.eyebrow }}
+
+      </span>
+
+      <h1 id="location-heading">
+
+        {{ content.hero.heading }}
+
+      </h1>
+
+      <p>
+
+        {{ content.hero.description }}
+
+      </p>
+
+      <button
+        type="button"
+        class="hero-action"
+        (click)="exploreNeighbourhood()">
+
+        {{ content.hero.actionLabel }}
+
+        <lucide-icon
+          [img]="ArrowDown"
+          [size]="18"
+          aria-hidden="true" />
+
+      </button>
+
+    </div>
+
+    @if (previewMode) {
+
+      <span class="hero-preview-label">
+
+        Illustrative Location Imagery
+
+      </span>
+
+    }
+
+  </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- NEIGHBOURHOOD INTRODUCTION                -->
+<!-- ========================================= -->
+
+<section
+  class="section location-introduction"
+  aria-labelledby="introduction-heading">
+
+  <div class="container">
+
+    <div class="introduction-grid">
+
+      <!-- IMAGE -->
+
+      <div class="introduction-media">
+
+        @if (introductionImageAvailable()) {
+
+          <img
+            [src]="introductionImage"
+            [alt]="content.introduction.imageAlt"
+            loading="lazy"
+            decoding="async"
+            (error)="onIntroductionImageError()">
+
+        } @else {
+
+          <div class="introduction-placeholder">
+
+            <lucide-icon
+              [img]="Building2"
+              [size]="72"
+              [strokeWidth]="1"
+              aria-hidden="true" />
+
+            <span>
+
+              Location & Architecture
+
+            </span>
+
+          </div>
+
+        }
+
+        @if (previewMode) {
+
+          <span class="image-preview-label">
+
+            Concept Preview
+
+          </span>
+
+        }
+
+      </div>
+
+      <!-- CONTENT -->
+
+      <div class="introduction-content">
+
+        <span class="section-eyebrow">
+
+          {{ content.introduction.eyebrow }}
+
+        </span>
+
+        <h2 id="introduction-heading">
+
+          {{ content.introduction.heading }}
+
+        </h2>
+
+        <div
+          class="gold-divider"
+          aria-hidden="true">
+        </div>
+
+        <p>
+
+          {{ content.introduction.description }}
+
+        </p>
+
+        <p>
+
+          {{
+            content.introduction.secondaryDescription
+          }}
+
+        </p>
+
+        @if (
+          !previewMode &&
+          catalogue.propertyCoordinates();
+          as coordinates
+        ) {
+
+          <div class="location-confirmed">
+
+            <lucide-icon
+              [img]="MapPin"
+              [size]="20"
+              aria-hidden="true" />
+
+            <span>
+
+              Explore the confirmed property location
+              using the map below.
+
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- CONNECTIVITY HIGHLIGHTS -->
+
+    <div class="connectivity-grid">
+
+      @for (
+        highlight of connectivityHighlights;
+        track highlight.id
+      ) {
+
+        <article class="connectivity-card">
+
+          <div class="connectivity-icon">
+
+            <lucide-icon
+              [img]="highlight.icon"
+              [size]="28"
+              [strokeWidth]="1.5"
+              aria-hidden="true" />
+
+          </div>
+
+          <h3>
+
+            {{ highlight.title }}
+
+          </h3>
+
+          <p>
+
+            {{ highlight.description }}
+
+          </p>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- INTERACTIVE NEIGHBOURHOOD                 -->
+<!-- ========================================= -->
+
+<section
+  #neighbourhoodSection
+  class="section neighbourhood-section"
+  aria-labelledby="neighbourhood-heading">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+      <span class="section-eyebrow">
+
+        {{ content.neighbourhood.eyebrow }}
+
+      </span>
+
+      <h2 id="neighbourhood-heading">
+
+        {{ content.neighbourhood.heading }}
+
+      </h2>
+
+      <p>
+
+        {{ content.neighbourhood.description }}
+
+      </p>
+
+    </div>
+
+    <!-- PREVIEW DISCLOSURE -->
+
+    @if (previewMode) {
+
+      <div class="location-preview-notice">
+
+        <lucide-icon
+          [img]="Building2"
+          [size]="23"
+          aria-hidden="true" />
+
+        <div>
+
+          <strong>
+
+            Neighbourhood Concept Preview
+
+          </strong>
+
+          <p>
+
+            The facilities and map markers shown
+            are illustrative examples. Actual
+            locations, distances and travel times
+            will be provided once the property
+            location has been confirmed.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="filter-section">
+
+      <div class="filter-heading">
+
+        <lucide-icon
+          [img]="LayoutGrid"
+          [size]="19"
+          aria-hidden="true" />
+
+        <span>
+
+          Explore by Category
+
+        </span>
+
+      </div>
+
+      <div
+        class="location-filters"
+        role="group"
+        aria-label="Filter neighbourhood facilities">
+
+        @for (
+          category of categories;
+          track category.value
+        ) {
+
+          <button
+            type="button"
+            class="location-filter"
+            [class.location-filter-active]="
+              selectedCategory() === category.value
+            "
+            [attr.aria-pressed]="
+              selectedCategory() === category.value
+            "
+            (click)="selectCategory(category.value)">
+
+            {{ category.label }}
+
+            <span class="filter-count">
+
+              {{
+                categoryCounts()
+                  .get(category.value) ?? 0
+              }}
+
+            </span>
+
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- INTERACTIVE MAP -->
+
+    <div
+  #mapSection
+  id="location-map"
+  class="location-map-section">
+
+      <app-neighbourhood-map
+
+        [center]="
+          catalogue.displayMapCenter()
+        "
+
+        [markers]="markers()"
+
+        [enabled]="
+          catalogue.displayMapAvailable()
+        "
+
+        [previewMode]="
+          catalogue.displayMapPreview()
+        "
+
+        [zoom]="
+          catalogue.propertyLocation()
+            ?.mapZoom ?? 14
+        "
+
+        title="Neighbourhood Map"
+
+        (markerSelected)="
+          onMarkerSelected($event)
+        " />
+
+      @if (selectedMarker(); as marker) {
+
+        <div
+          class="selected-marker"
+          role="status">
+
+          <lucide-icon
+            [img]="MapPin"
+            [size]="17"
+            aria-hidden="true" />
+
+          <span>
+
+            <strong>Selected location:</strong>
+
+            {{ marker.title }}
+
+          </span>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- MAP MESSAGE -->
+
+    @if (mapMessage(); as message) {
+
+      <div
+        class="map-message"
+        role="status">
+
+        {{ message }}
+
+      </div>
+
+    }
+
+    <!-- RESULTS HEADER -->
+
+    <div class="results-header">
+
+      <div>
+
+        <h3>
+
+          {{ selectedCategoryLabel() }}
+
+        </h3>
+
+        <p aria-live="polite">
+
+          Showing {{ filteredCount() }}
+          of {{ totalPoints() }}
+
+          @if (previewMode) {
+
+            neighbourhood concepts
+
+          } @else {
+
+            neighbourhood facilities
+
+          }
+
+        </p>
+
+      </div>
+
+      @if (hasActiveFilter()) {
+
+        <button
+          type="button"
+          class="reset-filter"
+          (click)="resetFilters()">
+
+          <lucide-icon
+            [img]="RotateCcw"
+            [size]="16"
+            aria-hidden="true" />
+
+          Reset Filters
+
+        </button>
+
+      }
+
+    </div>
+
+    <!-- NEIGHBOURHOOD GRID -->
+
+    @if (filteredCount() > 0) {
+
+      <div class="neighbourhood-grid">
+
+        @for (
+          point of points();
+          track point.id
+        ) {
+
+          <app-neighbourhood-card
+
+            [point]="point"
+
+            [mapAvailable]="
+              catalogue.displayMapAvailable() &&
+              mapReady()
+            "
+
+            [mapMarkerAvailable]="
+              catalogue.hasDisplayMarker(point.id)
+            "
+
+            [showHighlights]="true"
+
+            [showTravelInformation]="true"
+
+            (mapRequested)="
+              focusOnMap($event)
+            " />
+
+        }
+
+      </div>
+
+    } @else {
+
+      <!-- EMPTY STATE -->
+
+      <div class="location-empty-state">
+
+        <lucide-icon
+          [img]="MapPin"
+          [size]="52"
+          [strokeWidth]="1"
+          aria-hidden="true" />
+
+        <h3>
+
+          No Locations Available
+
+        </h3>
+
+        <p>
+
+          @if (hasActiveFilter()) {
+
+            No neighbourhood facilities are
+            available in this category.
+
+          } @else {
+
+            Confirmed neighbourhood information
+            will be available soon.
+
+          }
+
+        </p>
+
+        @if (hasActiveFilter()) {
+
+          <button
+            type="button"
+            class="location-outline-action"
+            (click)="resetFilters()">
+
+            <lucide-icon
+              [img]="RotateCcw"
+              [size]="17"
+              aria-hidden="true" />
+
+            View All Categories
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- NEIGHBOURHOOD EXPERIENCE                 -->
+<!-- ========================================= -->
+
+<app-neighbourhood-experience
+
+  [featuredOnly]="false"
+
+  headingId="location-experience-heading" />
+
+<!-- ========================================= -->
+<!-- EXPLORE MORE                              -->
+<!-- ========================================= -->
+
+<section
+  class="location-explore-more"
+  aria-labelledby="explore-more-heading">
+
+  <div class="container">
+
+    <div class="explore-more-content">
+
+      <span class="section-eyebrow">
+
+        {{ content.exploreMore.eyebrow }}
+
+      </span>
+
+      <h2 id="explore-more-heading">
+
+        {{ content.exploreMore.heading }}
+
+      </h2>
+
+      <p>
+
+        {{ content.exploreMore.description }}
+
+      </p>
+
+      <div class="explore-more-actions">
+
+        <a
+          routerLink="/residences"
+          class="location-primary-action">
+
+          Explore Residences
+
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="18"
+            aria-hidden="true" />
+
+        </a>
+
+        <a
+          routerLink="/amenities"
+          class="location-outline-action">
+
+          Discover Amenities
+
+          <lucide-icon
+            [img]="ArrowUpRight"
+            [size]="18"
+            aria-hidden="true" />
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

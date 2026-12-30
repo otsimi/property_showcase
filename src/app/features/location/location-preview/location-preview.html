@@ -1,0 +1,285 @@
+<section
+  class="section location-preview"
+  aria-labelledby="home-location-heading">
+
+  <div class="container">
+
+    <div class="location-preview-grid">
+
+      <!-- ================================= -->
+      <!-- MARKETING CONTENT                 -->
+      <!-- ================================= -->
+
+      <div class="location-content">
+
+        <span class="location-eyebrow">
+
+          {{ content.eyebrow }}
+
+        </span>
+
+        <h2 id="home-location-heading">
+
+          {{ content.heading }}
+
+        </h2>
+
+        <div
+          class="gold-divider"
+          aria-hidden="true">
+        </div>
+
+        <p class="location-description">
+
+          {{ content.description }}
+
+        </p>
+
+        <p class="secondary-description">
+
+          {{ content.secondaryDescription }}
+
+        </p>
+
+        <!-- =============================== -->
+        <!-- NEIGHBOURHOOD HIGHLIGHTS         -->
+        <!-- =============================== -->
+
+        @if (hasHighlights()) {
+
+          <div class="location-highlights">
+
+            @for (
+              highlight of highlights();
+              track highlight.id
+            ) {
+
+              <a
+                routerLink="/location"
+                [queryParams]="{
+                  category: highlight.category
+                }"
+                fragment="neighbourhood-heading"
+                class="location-highlight">
+
+                <span class="highlight-icon">
+
+                  <lucide-icon
+                    [img]="highlight.icon"
+                    [size]="21"
+                    [strokeWidth]="1.5"
+                    aria-hidden="true" />
+
+                </span>
+
+                <span class="highlight-label">
+
+                  {{ highlight.title }}
+
+                </span>
+
+                <lucide-icon
+                  class="highlight-arrow"
+                  [img]="ArrowRight"
+                  [size]="16"
+                  aria-hidden="true" />
+
+              </a>
+
+            }
+
+          </div>
+
+        }
+
+        <!-- =============================== -->
+        <!-- PRIMARY ACTION                  -->
+        <!-- =============================== -->
+
+        <div class="location-actions">
+
+          <a
+            routerLink="/location"
+            class="location-primary-action">
+
+            {{ content.actionLabel }}
+
+            <lucide-icon
+              [img]="ArrowUpRight"
+              [size]="18"
+              aria-hidden="true" />
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- ================================= -->
+      <!-- LOCATION VISUAL                   -->
+      <!-- ================================= -->
+
+      <div class="location-visual">
+
+        <div class="location-media">
+
+          @if (imageAvailable()) {
+
+            <img
+              [src]="image"
+              [alt]="content.imageAlt"
+              loading="lazy"
+              decoding="async"
+              (error)="onImageError()">
+
+          } @else {
+
+            <div class="location-image-fallback">
+
+              <lucide-icon
+                [img]="Building2"
+                [size]="72"
+                [strokeWidth]="1"
+                aria-hidden="true" />
+
+              <span>
+
+                Location & Neighbourhood
+
+              </span>
+
+            </div>
+
+          }
+
+          @if (previewMode) {
+
+            <span class="image-preview-label">
+
+              Location Concept
+
+            </span>
+
+          }
+
+        </div>
+
+        <!-- =============================== -->
+        <!-- MAP INFORMATION                 -->
+        <!-- =============================== -->
+
+        <div class="location-map-panel">
+
+          <div class="map-panel-heading">
+
+            <span class="map-panel-icon">
+
+              <lucide-icon
+                [img]="MapPin"
+                [size]="25"
+                [strokeWidth]="1.5"
+                aria-hidden="true" />
+
+            </span>
+
+            <div>
+
+              <h3>
+
+                {{ content.mapHeading }}
+
+              </h3>
+
+              <p>
+
+                @if (mapAvailable()) {
+
+                  {{ content.mapDescription }}
+
+                } @else {
+
+                  Detailed location information
+                  will be available once the
+                  property location is confirmed.
+
+                }
+
+              </p>
+
+            </div>
+
+          </div>
+
+          @if (mapAvailable()) {
+
+            <div class="map-panel-footer">
+
+              <span class="map-status">
+
+                <span
+                  class="map-status-dot"
+                  aria-hidden="true">
+                </span>
+
+                @if (mapPreview()) {
+
+                  Demonstration Map
+
+                } @else {
+
+                  Interactive Map
+
+                }
+
+              </span>
+
+              <a
+                routerLink="/location"
+                fragment="location-map"
+                class="map-panel-link">
+
+                {{ content.mapActionLabel }}
+
+                <lucide-icon
+                  [img]="ArrowUpRight"
+                  [size]="16"
+                  aria-hidden="true" />
+
+              </a>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =================================== -->
+    <!-- PREVIEW DISCLOSURE                  -->
+    <!-- =================================== -->
+
+    @if (previewMode) {
+
+      <div class="location-disclosure">
+
+        <lucide-icon
+          [img]="Building2"
+          [size]="17"
+          aria-hidden="true" />
+
+        <p>
+
+          {{ content.previewDisclosure }}
+
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

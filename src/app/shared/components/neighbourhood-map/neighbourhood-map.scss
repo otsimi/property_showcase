@@ -1,0 +1,362 @@
+$forest: #142d27;
+$gold: #c5a46d;
+$gold-dark: #806332;
+$ivory: #f7f5f0;
+$muted: #646161;
+$border: #e5e2d9;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+// =============================================
+// MAP SHELL
+// =============================================
+
+.neighbourhood-map {
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid $border;
+  border-radius: 4px;
+}
+
+// =============================================
+// HEADER
+// =============================================
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 18px;
+  padding: 24px;
+}
+
+.map-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  > lucide-icon {
+    flex-shrink: 0;
+    color: $gold-dark;
+  }
+
+  h3 {
+    margin: 0 0 5px;
+
+    color: $forest;
+
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+
+    color: $muted;
+
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+}
+
+// =============================================
+// MAP ACTIONS
+// =============================================
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.map-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  color: $forest;
+  background: #ffffff;
+
+  border: 1px solid $border;
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease;
+
+  lucide-icon {
+    color: $gold-dark;
+  }
+
+  &:hover {
+    background: $ivory;
+    border-color: $gold;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $forest;
+    outline-offset: 3px;
+  }
+}
+
+// =============================================
+// PREVIEW NOTICE
+// =============================================
+
+.map-preview-notice {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  padding: 14px 24px;
+
+  color: $muted;
+  background: $ivory;
+
+  border-top: 1px solid $border;
+  border-left: 3px solid $gold;
+
+  font-size: 0.75rem;
+  line-height: 1.65;
+
+  strong {
+    color: $forest;
+
+    font-weight: 600;
+  }
+}
+
+// =============================================
+// MAP VIEWPORT
+// =============================================
+
+.map-viewport {
+  position: relative;
+
+  isolation: isolate;
+
+  height: 500px;
+
+  overflow: hidden;
+
+  background: #e8e9df;
+}
+
+.map-container {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  visibility: hidden;
+
+  z-index: 0;
+}
+
+.map-container-visible {
+  visibility: visible;
+}
+
+// =============================================
+// PLACEHOLDER
+// =============================================
+
+.map-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  padding: 30px;
+
+  color: $gold-dark;
+
+  background: linear-gradient(
+    135deg,
+    $ivory,
+    #e8e4da
+  );
+
+  text-align: center;
+
+  z-index: 1;
+
+  h3 {
+    margin: 0;
+
+    color: $forest;
+
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  p {
+    max-width: 380px;
+
+    margin: 0;
+
+    color: $muted;
+
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+}
+
+// =============================================
+// LOADING INDICATOR
+// =============================================
+
+.map-spinner {
+  width: 42px;
+  height: 42px;
+
+  border: 3px solid rgba($forest, 0.12);
+  border-top-color: $forest;
+
+  border-radius: 50%;
+
+  animation:
+    map-spin 900ms linear infinite;
+}
+
+@keyframes map-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// =============================================
+// TILE WARNING
+// =============================================
+
+.map-tile-warning {
+  padding: 12px 24px;
+
+  color: $gold-dark;
+  background: $ivory;
+
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+// =============================================
+// FOOTER
+// =============================================
+
+.map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding: 18px 24px;
+
+  border-top: 1px solid $border;
+
+  color: $muted;
+
+  font-size: 0.75rem;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+  }
+
+  lucide-icon {
+    color: $gold-dark;
+  }
+}
+
+// =============================================
+// TABLET
+// =============================================
+
+@media (max-width: 991px) {
+  .map-viewport {
+    height: 440px;
+  }
+}
+
+// =============================================
+// MOBILE
+// =============================================
+
+@media (max-width: 575px) {
+  .map-header {
+    padding: 18px;
+  }
+
+  .map-viewport {
+    height: 380px;
+  }
+
+  .map-preview-notice,
+  .map-footer,
+  .map-tile-warning {
+    padding: 14px 18px;
+  }
+
+  .map-actions {
+    width: 100%;
+  }
+
+  .map-action {
+    flex: 1;
+  }
+
+  .map-heading h3 {
+    font-size: 1.1rem;
+  }
+
+  .map-placeholder {
+    padding: 20px;
+
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// =============================================
+// REDUCED MOTION
+// =============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .map-spinner {
+    animation: none;
+  }
+
+  .map-action {
+    transition: none;
+  }
+}

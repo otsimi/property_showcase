@@ -1,0 +1,258 @@
+@if (hasStories()) {
+
+    <section
+      class="section neighbourhood-experience"
+      [attr.aria-labelledby]="headingId()">
+  
+      <div class="container">
+  
+        <!-- ================================= -->
+        <!-- SECTION INTRODUCTION              -->
+        <!-- ================================= -->
+  
+        <div class="experience-introduction">
+  
+          <span class="experience-eyebrow">
+  
+            {{ content.eyebrow }}
+  
+          </span>
+  
+          <h2 [id]="headingId()">
+  
+            {{ content.heading }}
+  
+          </h2>
+  
+          <div
+            class="experience-divider"
+            aria-hidden="true">
+          </div>
+  
+          <p>
+  
+            {{ content.description }}
+  
+          </p>
+  
+        </div>
+  
+        <!-- ================================= -->
+        <!-- NEIGHBOURHOOD STORIES             -->
+        <!-- ================================= -->
+  
+        <div class="experience-stories">
+  
+          @for (
+            story of stories();
+            track story.id;
+            let index = $index;
+            let odd = $odd
+          ) {
+  
+            <article
+              class="experience-story"
+              [class.story-reversed]="odd">
+  
+              <!-- =========================== -->
+              <!-- STORY IMAGE                 -->
+              <!-- =========================== -->
+  
+              <div class="story-visual">
+  
+                <div class="story-image-frame">
+  
+                  @if (
+                    story.image &&
+                    !failedImages().has(story.id)
+                  ) {
+  
+                    <img
+                      [src]="story.image"
+                      [alt]="
+                        story.imageAlt ?? story.heading
+                      "
+                      loading="lazy"
+                      decoding="async"
+                      (error)="onImageError(story.id)">
+  
+                  } @else {
+  
+                    <div class="story-image-fallback">
+  
+                      <lucide-icon
+                        [img]="getIcon(story.icon)"
+                        [size]="76"
+                        [strokeWidth]="1"
+                        aria-hidden="true" />
+  
+                      <span>
+  
+                        {{ story.eyebrow }}
+  
+                      </span>
+  
+                    </div>
+  
+                  }
+  
+                  @if (story.isPreview) {
+  
+                    <span class="story-preview-label">
+  
+                      Illustrative Imagery
+  
+                    </span>
+  
+                  }
+  
+                </div>
+  
+                <span
+                  class="story-number"
+                  aria-hidden="true">
+  
+                  {{ formatStoryNumber(index) }}
+  
+                </span>
+  
+              </div>
+  
+              <!-- =========================== -->
+              <!-- STORY CONTENT               -->
+              <!-- =========================== -->
+  
+              <div class="story-content">
+  
+                <div class="story-eyebrow">
+  
+                  <span>
+  
+                    {{ formatStoryNumber(index) }}
+  
+                  </span>
+  
+                  <span
+                    class="story-eyebrow-line"
+                    aria-hidden="true">
+                  </span>
+  
+                  <span>
+  
+                    {{ story.eyebrow }}
+  
+                  </span>
+  
+                </div>
+  
+                <h3>
+  
+                  {{ story.heading }}
+  
+                </h3>
+  
+                <p class="story-description">
+  
+                  {{ story.description }}
+  
+                </p>
+  
+                <!-- ========================= -->
+                <!-- STORY HIGHLIGHTS          -->
+                <!-- ========================= -->
+  
+                @if (story.highlights.length) {
+  
+                  <ul class="story-highlights">
+  
+                    @for (
+                      highlight of story.highlights;
+                      track highlight
+                    ) {
+  
+                      <li>
+  
+                        <span class="highlight-check">
+  
+                          <lucide-icon
+                            [img]="Check"
+                            [size]="14"
+                            aria-hidden="true" />
+  
+                        </span>
+  
+                        <span>
+  
+                          {{ highlight }}
+  
+                        </span>
+  
+                      </li>
+  
+                    }
+  
+                  </ul>
+  
+                }
+  
+                <!-- ========================= -->
+                <!-- CATEGORY ACTION           -->
+                <!-- ========================= -->
+  
+                @if (hasCategory(story.category)) {
+  
+                  <a
+                    routerLink="/location"
+                    [queryParams]="{
+                      category: story.category
+                    }"
+                    fragment="neighbourhood-heading"
+                    class="story-action">
+  
+                    {{ story.actionLabel }}
+  
+                    <lucide-icon
+                      [img]="ArrowUpRight"
+                      [size]="18"
+                      aria-hidden="true" />
+  
+                  </a>
+  
+                }
+  
+              </div>
+  
+            </article>
+  
+          }
+  
+        </div>
+  
+        <!-- ================================= -->
+        <!-- PREVIEW DISCLOSURE                -->
+        <!-- ================================= -->
+  
+        @if (previewMode) {
+  
+          <div class="experience-disclosure">
+  
+            <lucide-icon
+              [img]="Building2"
+              [size]="20"
+              aria-hidden="true" />
+  
+            <p>
+  
+              {{ content.previewDisclosure }}
+  
+            </p>
+  
+          </div>
+  
+        }
+  
+      </div>
+  
+    </section>
+  
+  }

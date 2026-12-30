@@ -18,3 +18,176 @@ body:has(dialog.lightbox[open]) {
     overflow: hidden;
   }
 
+  // =============================================
+// PROPERTY SHOWCASE — LEAFLET MAP
+// =============================================
+
+.property-map-marker-wrapper {
+    background: transparent !important;
+    border: 0 !important;
+  }
+  
+  // =============================================
+  // CUSTOM MAP PIN
+  // =============================================
+  
+  .property-map-pin {
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 36px;
+    height: 36px;
+  
+    color: #ffffff;
+  
+    background:
+      var(--marker-color, #527366);
+  
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+  
+    box-sizing: border-box;
+  
+    box-shadow:
+      0 4px 12px rgba(20, 45, 39, 0.22);
+  
+    &::after {
+      content: '';
+  
+      position: absolute;
+  
+      bottom: -8px;
+      left: 50%;
+  
+      transform: translateX(-50%);
+  
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+  
+      border-top: 9px solid
+        var(--marker-color, #527366);
+    }
+  
+    span {
+      position: relative;
+  
+      z-index: 1;
+  
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+  
+  // =============================================
+  // MAIN PROPERTY MARKER
+  // =============================================
+  
+  .property-map-pin-main {
+    width: 48px;
+    height: 48px;
+  
+    color: #c5a46d;
+  
+    background: #142d27;
+  
+    border: 2px solid #c5a46d;
+  
+    span {
+      font-size: 32px;
+      font-weight: 500;
+    }
+  }
+  
+  // =============================================
+  // POPUPS
+  // =============================================
+  
+  .property-map-popup {
+    min-width: 160px;
+  
+    padding: 4px;
+  
+    h3 {
+      margin: 8px 0;
+  
+      color: #142d27;
+  
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  }
+  
+  .property-map-popup-category {
+    color: #806332;
+  
+    font-size: 0.625rem;
+    font-weight: 600;
+  
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  
+  .property-map-popup-disclaimer {
+    margin: 8px 0 0 !important;
+  
+    color: #646161;
+  
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  
+  // =============================================
+  // LEAFLET CONTROLS
+  // =============================================
+  
+  .neighbourhood-map {
+    .leaflet-container {
+      font-family: inherit;
+    }
+  
+    .leaflet-bar {
+      overflow: hidden;
+  
+      border: 1px solid #e5e2d9;
+  
+      border-radius: 3px;
+  
+      box-shadow:
+        0 4px 12px rgba(20, 45, 39, 0.1);
+  
+      a {
+        color: #142d27;
+  
+        background: #ffffff;
+  
+        &:hover {
+          background: #f7f5f0;
+        }
+  
+        &:focus-visible {
+          outline: 2px solid #142d27;
+          outline-offset: -3px;
+        }
+      }
+    }
+  
+    .leaflet-popup-content-wrapper {
+      border-radius: 4px;
+    }
+  
+    .leaflet-marker-icon:focus-visible {
+      outline: 3px solid #142d27;
+      outline-offset: 4px;
+    }
+  
+    .leaflet-control-attribution {
+      font-size: 10px;
+    }
+  }
+

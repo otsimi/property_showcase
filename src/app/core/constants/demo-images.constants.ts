@@ -301,6 +301,73 @@ property: {
 
   },
 
+  location: {
+
+    hero: unsplashImage(
+      'photo-1486406146926-c627a92ad1ab',
+      2400,
+      85
+    ),
+  
+    neighbourhood: unsplashImage(
+      'photo-1449824913935-59a10b8d2000',
+      1600,
+      85
+    ),
+  
+    shopping: unsplashImage(
+      'photo-1519567241046-7f570eee3ce6',
+      1000,
+      80
+    ),
+  
+    education: unsplashImage(
+      'photo-1503676260728-1c00da094a0b',
+      1000,
+      80
+    ),
+  
+    healthcare: unsplashImage(
+      'photo-1519494026892-80bbd2d6fd0d',
+      1000,
+      80
+    ),
+  
+    transport: unsplashImage(
+      'photo-1544620347-c4fd4a3d5957',
+      1000,
+      80
+    ),
+  
+    dining: unsplashImage(
+      'photo-1517248135467-4c7edcad34c4',
+      1000,
+      80
+    ),
+  
+    recreation: unsplashImage(
+      'photo-1519331379826-f10be5486c6f',
+      1000,
+      80
+    ),
+  
+    business: unsplashImage(
+      'photo-1497366754035-f200968a6e72',
+      1000,
+      80
+    ),
+  
+    essentialServices: unsplashImage(
+      'photo-1542838132-92c53300491e',
+      1000,
+      80
+    )
+
+    
+  
+  },
+
+
   // =========================================
   // AMENITIES — PHASE 7 PREPARATION
   // =========================================
@@ -327,6 +394,37 @@ property: {
       'photo-1506521781263-d8722f1890a5'
     )
 
-  }
+  },
+
+  neighbourhoodMarketing: {
+
+    shopping: unsplashImage(
+      'photo-1519567241046-7f570eee3ce6',
+      1200
+    ),
+  
+    connectivity: unsplashImage(
+      'photo-1519501025264-65ba15a82390',
+      1200
+    ),
+  
+    recreation: unsplashImage(
+      'photo-1519331379826-f10be5486c6f',
+      1200
+    ),
+  
+    education: unsplashImage(
+      'photo-1523050854058-8df90110c9f1',
+      1200
+    ),
+  
+    healthcare: unsplashImage(
+      'photo-1519494026892-80bbd2d6fd0d',
+      1200
+    )
+  
+  },
+  
 
 } as const;
+

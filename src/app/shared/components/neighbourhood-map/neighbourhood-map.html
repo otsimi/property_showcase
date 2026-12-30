@@ -1,0 +1,245 @@
+<section
+  class="neighbourhood-map"
+  [attr.aria-label]="title()">
+
+  <!-- ===================================== -->
+  <!-- MAP HEADER                            -->
+  <!-- ===================================== -->
+
+  <div class="map-header">
+
+    <div class="map-heading">
+
+      <lucide-icon
+        [img]="MapPin"
+        [size]="23"
+        aria-hidden="true" />
+
+      <div>
+
+        <h3>{{ title() }}</h3>
+
+        <p>
+
+          Discover the surrounding neighbourhood.
+
+        </p>
+
+      </div>
+
+    </div>
+
+    @if (ready()) {
+
+      <div class="map-actions">
+
+        <button
+          type="button"
+          class="map-action"
+          (click)="resetView()"
+          aria-label="Reset map view">
+
+          <lucide-icon
+            [img]="LocateFixed"
+            [size]="17"
+            aria-hidden="true" />
+
+          <span>Reset View</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="map-action"
+          (click)="fitAllMarkers()"
+          aria-label="Show all visible map markers">
+
+          <lucide-icon
+            [img]="Maximize"
+            [size]="17"
+            aria-hidden="true" />
+
+          <span>Show All</span>
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- ===================================== -->
+  <!-- PREVIEW DISCLOSURE                    -->
+  <!-- ===================================== -->
+
+  @if (previewMode()) {
+
+    <div class="map-preview-notice">
+
+      <strong>Demonstration Map</strong>
+
+      <span>
+
+        Marker positions are illustrative.
+        The actual property location and
+        surrounding facilities have not
+        been confirmed.
+
+      </span>
+
+    </div>
+
+  }
+
+  <!-- ===================================== -->
+  <!-- MAP VIEWPORT                          -->
+  <!-- ===================================== -->
+
+  <div class="map-viewport">
+
+    <div
+      #mapContainer
+      class="map-container"
+      [class.map-container-visible]="ready()"
+      [attr.aria-hidden]="!ready()">
+    </div>
+
+    <!-- MAP UNAVAILABLE -->
+
+    @if (!enabled() || !center()) {
+
+      <div class="map-placeholder">
+
+        <lucide-icon
+          [img]="Map"
+          [size]="64"
+          [strokeWidth]="1"
+          aria-hidden="true" />
+
+        <h3>Discover the Location</h3>
+
+        <p>
+
+          The interactive property map will
+          be available once the location
+          has been confirmed.
+
+        </p>
+
+      </div>
+
+    } @else if (mapError()) {
+
+      <!-- ERROR STATE -->
+
+      <div
+        class="map-placeholder"
+        role="status">
+
+        <lucide-icon
+          [img]="Map"
+          [size]="56"
+          [strokeWidth]="1"
+          aria-hidden="true" />
+
+        <h3>Map Unavailable</h3>
+
+        <p>{{ mapError() }}</p>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="retryMap()">
+
+          <lucide-icon
+            [img]="RefreshCw"
+            [size]="17"
+            aria-hidden="true" />
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    } @else if (!ready()) {
+
+      <!-- LOADING STATE -->
+
+      <div
+        class="map-placeholder"
+        role="status">
+
+        <span
+          class="map-spinner"
+          aria-hidden="true">
+        </span>
+
+        <h3>Loading Neighbourhood</h3>
+
+        <p>
+
+          Preparing the interactive map.
+
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- TILE LOADING WARNING -->
+
+  @if (ready() && tileError()) {
+
+    <div
+      class="map-tile-warning"
+      role="status">
+
+      Some map imagery could not be loaded.
+      Please check your internet connection.
+
+    </div>
+
+  }
+
+  <!-- ===================================== -->
+  <!-- MAP FOOTER                            -->
+  <!-- ===================================== -->
+
+  <div class="map-footer">
+
+    <span>
+
+      <lucide-icon
+        [img]="MapPin"
+        [size]="16"
+        aria-hidden="true" />
+
+      @if (previewMode()) {
+
+        Illustrative neighbourhood markers
+
+      } @else {
+
+        Explore the surrounding facilities
+
+      }
+
+    </span>
+
+    @if (ready()) {
+
+      <span class="map-instructions">
+
+        Select a marker to view details.
+
+      </span>
+
+    }
+
+  </div>
+
+</section>

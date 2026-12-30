@@ -1,0 +1,339 @@
+<article
+  class="neighbourhood-card"
+  [class.neighbourhood-card-featured]="point().featured">
+
+  <!-- ===================================== -->
+  <!-- PHOTOGRAPHIC COVER                    -->
+  <!-- ===================================== -->
+
+  <div class="neighbourhood-media">
+
+    @if (hasImage()) {
+
+      <img
+        class="neighbourhood-image"
+        [src]="imageSrc()"
+        [alt]="imageAlt()"
+        loading="lazy"
+        decoding="async"
+        (error)="onImageError()">
+
+    } @else {
+
+      <div class="neighbourhood-placeholder">
+
+        <lucide-icon
+          [img]="categoryIcon()"
+          [size]="56"
+          [strokeWidth]="1"
+          aria-hidden="true" />
+
+        <span>
+          {{ categoryLabel() }}
+        </span>
+
+      </div>
+
+    }
+
+    <div
+      class="media-overlay"
+      aria-hidden="true">
+    </div>
+
+    <!-- PREVIEW BADGE -->
+
+    @if (point().isPreview) {
+
+      <span class="preview-badge">
+
+        Concept Preview
+
+      </span>
+
+    }
+
+    <!-- CATEGORY ICON -->
+
+    <div
+      class="media-category-icon"
+      aria-hidden="true">
+
+      <lucide-icon
+        [img]="categoryIcon()"
+        [size]="23"
+        [strokeWidth]="1.6" />
+
+    </div>
+
+  </div>
+
+  <!-- ===================================== -->
+  <!-- CARD CONTENT                          -->
+  <!-- ===================================== -->
+
+  <div class="neighbourhood-content">
+
+    <!-- CATEGORY -->
+
+    <span class="neighbourhood-category">
+
+      {{ categoryLabel() }}
+
+    </span>
+
+    <!-- TITLE -->
+
+    <h3 class="neighbourhood-title">
+
+      {{ point().name }}
+
+    </h3>
+
+    <!-- DESCRIPTION -->
+
+    <p class="neighbourhood-description">
+
+      {{ point().description }}
+
+    </p>
+
+    <!-- =================================== -->
+    <!-- FACILITY HIGHLIGHTS                 -->
+    <!-- =================================== -->
+
+    @if (showHighlights() && hasHighlights()) {
+
+      <ul
+        class="neighbourhood-highlights"
+        aria-label="Facility highlights">
+
+        @for (
+          highlight of highlights();
+          track $index
+        ) {
+
+          <li class="highlight-chip">
+
+            {{ highlight }}
+
+          </li>
+
+        }
+
+      </ul>
+
+    }
+
+    <!-- =================================== -->
+    <!-- TRAVEL INFORMATION                  -->
+    <!-- =================================== -->
+
+    @if (
+      showTravelInformation() &&
+      hasTravelInformation()
+    ) {
+
+      <div class="travel-information">
+
+        <span class="travel-heading">
+
+          <lucide-icon
+            [img]="Route"
+            [size]="16"
+            aria-hidden="true" />
+
+          Estimated Travel
+
+        </span>
+
+        <div class="travel-estimates">
+
+          @for (
+            estimate of travelEstimates();
+            track $index
+          ) {
+
+            <div class="travel-estimate">
+
+              <div class="travel-mode">
+
+                <lucide-icon
+                  [img]="getTravelModeIcon(
+                    estimate.mode
+                  )"
+                  [size]="18"
+                  aria-hidden="true" />
+
+                <span>
+
+                  {{ getTravelModeLabel(
+                    estimate.mode
+                  ) }}
+
+                </span>
+
+              </div>
+
+              <div class="travel-values">
+
+                @if (
+                  formatDistance(
+                    estimate.distanceKm
+                  );
+                  as distance
+                ) {
+
+                  <span class="travel-distance">
+
+                    {{ distance }}
+
+                  </span>
+
+                }
+
+                @if (
+                  formatDuration(
+                    estimate.durationMinutes
+                  );
+                  as duration
+                ) {
+
+                  <span class="travel-duration">
+
+                    <lucide-icon
+                      [img]="Clock"
+                      [size]="14"
+                      aria-hidden="true" />
+
+                    {{ duration }}
+
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+        <span class="travel-disclaimer">
+
+          @if (point().isPreview) {
+
+            Illustrative travel estimates.
+
+          } @else {
+
+            Travel times may vary.
+
+          }
+
+        </span>
+
+      </div>
+
+    }
+
+    <!-- =================================== -->
+    <!-- CARD FOOTER                         -->
+    <!-- =================================== -->
+
+    <div class="neighbourhood-footer">
+
+      <!-- ADDRESS -->
+
+      <div class="neighbourhood-location">
+
+        <lucide-icon
+          [img]="MapPin"
+          [size]="17"
+          aria-hidden="true" />
+
+        @if (formattedAddress(); as address) {
+
+          <span>{{ address }}</span>
+
+        } @else if (point().isPreview) {
+
+          <span>
+
+            Location to be confirmed
+
+          </span>
+
+        } @else {
+
+          <span>
+
+            Location details unavailable
+
+          </span>
+
+        }
+
+      </div>
+
+      <!-- ACTIONS -->
+
+      @if (canShowMap() || websiteUrl()) {
+
+        <div class="neighbourhood-actions">
+
+          @if (canShowMap()) {
+
+            <button
+              type="button"
+              class="neighbourhood-action"
+              [attr.aria-label]="
+                'View ' + point().name + ' on map'
+              "
+              (click)="requestMap()">
+
+              <lucide-icon
+                [img]="MapPin"
+                [size]="16"
+                aria-hidden="true" />
+
+              View on Map
+
+            </button>
+
+          }
+
+          @if (websiteUrl(); as url) {
+
+            <a
+              class="neighbourhood-action"
+              [href]="url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="
+                'Visit website for ' +
+                point().name +
+                ' (opens in a new tab)'
+              ">
+
+              Visit Website
+
+              <lucide-icon
+                [img]="ArrowUpRight"
+                [size]="16"
+                aria-hidden="true" />
+
+            </a>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</article>
